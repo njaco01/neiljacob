@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sufficient Depth · Neil Jacob</title>
+  <meta name="description" content="A daily LSAT vocabulary dive: the rarer your answer, the deeper you go.">
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    :root { --ink: #e6f2f8; --dim: #9fbfd1; --line: rgba(143,195,220,.25); }
+    html { background: #04121f; }
+    body {
+      background: linear-gradient(#0d3350 0%, #082238 600px, #04121f 1400px) no-repeat, #04121f;
+      color: var(--ink); min-height: 100vh;
+    }
+    .wrap { max-width: 640px; padding: 28px 20px 60px; }
+    .back { color: #8fd3f0; }
+    h1 { font-size: clamp(2.2rem, 8vw, 3.2rem); margin: 0; letter-spacing: -.02em; }
+    .tag { color: var(--dim); margin: 2px 0 0; }
+    .panel { margin-top: 22px; border: 1px solid var(--line); border-radius: 14px; padding: 20px; background: rgba(255,255,255,.04); }
+    .btn {
+      font: inherit; font-weight: 600; cursor: pointer; border: 0; border-radius: 999px;
+      padding: 11px 22px; background: #8fd3f0; color: #062033;
+    }
+    .btn.ghost { background: transparent; color: #cfe8f4; border: 1px solid var(--line); }
+    .btn:disabled { opacity: .5; cursor: default; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .tiers { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; }
+    .tiers li { display: flex; align-items: center; gap: 10px; font-size: .95rem; }
+    .dot { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+    .tiers .pts { margin-left: auto; color: var(--dim); font-variant-numeric: tabular-nums; }
+    .small { font-size: .85rem; color: var(--dim); }
+
+    /* play */
+    .hud { display: flex; justify-content: space-between; align-items: baseline; margin-top: 22px; color: var(--dim); font-size: .9rem; }
+    .hud b { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .prompt { font-size: clamp(1.35rem, 4.6vw, 1.8rem); font-weight: 700; line-height: 1.25; margin: 10px 0 16px; }
+    .timer { height: 6px; border-radius: 3px; background: rgba(255,255,255,.1); overflow: hidden; margin-bottom: 16px; }
+    .timer > div { height: 100%; background: #8fd3f0; width: 100%; transition: width .1s linear; }
+    .timer.low > div { background: #f08a6c; }
+    input[type=text] {
+      width: 100%; font: inherit; font-size: 1.1rem; padding: 13px 14px; border-radius: 10px;
+      border: 1px solid var(--line); background: rgba(0,0,0,.25); color: var(--ink); outline: none;
+    }
+    input[type=text]:focus { border-color: #8fd3f0; }
+    .feedback { min-height: 64px; margin-top: 14px; }
+    .verdict { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 10px; font-weight: 600; animation: pop .25s ease-out; }
+    @keyframes pop { from { transform: scale(.92); opacity: 0; } }
+
+    /* depth gauge */
+    .gauge { position: relative; height: 10px; border-radius: 5px; margin-top: 18px;
+      background: linear-gradient(90deg, #3b9ac4, #1c6b95 30%, #0b3a5c 60%, #041526); }
+    .gauge .diver { position: absolute; top: -9px; width: 26px; height: 26px; margin-left: -13px; transition: left .8s cubic-bezier(.2,.9,.3,1.2); font-size: 20px; line-height: 26px; text-align: center; }
+    .gauge-labels { display: flex; justify-content: space-between; font-size: .72rem; color: var(--dim); margin-top: 6px; }
+
+    /* results */
+    .bigdepth { font-size: clamp(2.6rem, 10vw, 3.6rem); font-weight: 800; letter-spacing: -.02em; margin: 4px 0 0; font-variant-numeric: tabular-nums; }
+    .zone { color: var(--dim); margin: 0 0 6px; }
+    .answers { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
+    .answers li { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+    .answers .q { font-size: .85rem; color: var(--dim); }
+    .answers .a { font-weight: 600; margin: 2px 0; display: flex; justify-content: space-between; gap: 10px; }
+    .answers .a > span:last-child { white-space: nowrap; }
+    .answers .deeper { font-size: .82rem; color: var(--dim); margin-top: 4px; }
+    .answers .deeper b { color: #f2c14e; font-weight: 600; }
+    .hidden { display: none !important; }
+    .toast { color: #8fd3f0; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="../../">← All projects</a>
+    <h1>Sufficient Depth</h1>
+    <p class="tag">The LSAT edition. Seven prompts on question types, flaws, and logic words. 25 seconds each. The rarer your answer, the deeper you dive.</p>
+
+    <!-- intro -->
+    <section id="intro" class="panel">
+      <p style="margin-top:0">Any correct answer counts, but obvious ones barely get you below the surface. Most answers come with a one-line study note, so even a shallow dive teaches you something.</p>
+      <ul class="tiers" id="tierList"></ul>
+      <p class="small">Max depth: 7,000 m. Rarity is our editorial call on how often an LSAT student would say it, not live player data (yet). Not affiliated with LSAC.</p>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="dailyBtn">Today's Dive</button>
+        <button class="btn ghost" id="practiceBtn">Practice Dive</button>
+      </div>
+      <p class="small" id="dailyNote" style="margin-bottom:0"></p>
+    </section>
+
+    <!-- play -->
+    <section id="play" class="hidden">
+      <div class="hud"><span>Prompt <b id="qnum">1</b> / 7</span><span>Depth <b id="depth">0 m</b></span></div>
+      <div class="gauge"><div class="diver" id="diver" style="left:0%">🤿</div></div>
+      <div class="gauge-labels"><span>Surface</span><span>3,500 m</span><span>7,000 m</span></div>
+      <div class="panel">
+        <div class="timer" id="timer"><div></div></div>
+        <div class="prompt" id="prompt"></div>
+        <form id="form" autocomplete="off">
+          <input type="text" id="answer" placeholder="Type your answer and press Enter" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+          <div class="row" style="margin-top:12px">
+            <button class="btn" type="submit" id="submitBtn">Submit</button>
+            <button class="btn ghost" type="button" id="passBtn">Pass</button>
+          </div>
+        </form>
+        <div class="feedback" id="feedback"></div>
+      </div>
+    </section>
+
+    <!-- results -->
+    <section id="results" class="hidden">
+      <div class="panel">
+        <div class="small" id="resultLabel"></div>
+        <div class="bigdepth" id="finalDepth"></div>
+        <p class="zone" id="zone"></p>
+        <div class="row">
+          <button class="btn" id="shareBtn">Copy result</button>
+          <button class="btn ghost" id="againBtn">Practice Dive</button>
+          <span class="toast" id="toast"></span>
+        </div>
+        <ul class="answers" id="answers"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script>window.DD_CONFIG = { key: 'sufficientdepth', name: 'Sufficient Depth', epoch: '2026-12-04' };</script>
+  <script src="data.js"></script>
+  <script src="../deep-dicta/engine.js"></script>
+</body>
+</html>
