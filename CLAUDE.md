@@ -12,3 +12,6 @@ This is Neil's personal site: a hub for small side projects that run in the brow
   to a custom domain at the root; relative links work in both places.
 - Everything must work on phones as well as desktop browsers.
 - Commit with a clear message after each finished change and push to `main`; pushing publishes the site.
+- Law Stuff tools share `/projects/law-tools.css`. Every legal tool must cite sources, show a "last checked" date,
+  and say it's general information, not legal advice. Re-verify rates and deadlines before changing them.
+- Deep Dicta and Sufficient Depth share `projects/deep-dicta/engine.js`; each has its own `data.js`.

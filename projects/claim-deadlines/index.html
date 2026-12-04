@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NY Employment Claim Deadlines · Neil Jacob</title>
+  <meta name="description" content="See the filing deadlines for common New York employment claims, with sources.">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../law-tools.css">
+  <style>
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chips button {
+      font: inherit; font-size: .9rem; padding: 7px 13px; border-radius: 999px; cursor: pointer;
+      border: 1px solid #cdbf9f; background: #fffdf8; color: var(--ink);
+    }
+    .chips button.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .deadlines { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 12px; }
+    .dl { background: #fff; border: 1px solid var(--line); border-left: 5px solid #2e8b57; border-radius: 10px; padding: 14px 16px; }
+    .dl.soon { border-left-color: #d98a1e; }
+    .dl.urgent { border-left-color: #c0392b; }
+    .dl.passed { border-left-color: #8a8f94; opacity: .75; }
+    .dl-top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+    .dl h3 { margin: 0; font-size: 1.05rem; color: var(--navy); }
+    .dl .when { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .dl .left { font-size: .85rem; color: var(--muted); }
+    .dl.urgent .left { color: #c0392b; font-weight: 600; }
+    .dl.passed .left { color: #6d7378; }
+    .dl p { margin: 6px 0 0; font-size: .92rem; }
+    .dl .src { font-size: .82rem; }
+    .dl .src a { color: var(--accent); }
+    .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .8rem; color: var(--muted); margin-top: 10px; }
+    .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; background: var(--c); }
+  </style>
+</head>
+<body class="tool">
+  <main class="wrap">
+    <a class="back" href="../../">← All projects</a>
+    <h1>New York Employment Claim Deadlines</h1>
+    <p class="lede">Enter the date something happened at work and see how long you may have to act under federal, New York State, and New York City law.</p>
+
+    <div class="notice"><b>General information, not legal advice.</b> Deadlines can depend on details this tool can't see, and missing one can end a claim for good. If a date here is close, or if your employer is a government agency, talk to a lawyer now rather than relying on this page.</div>
+
+    <form class="card-box" autocomplete="off" onsubmit="return false">
+      <div class="grid">
+        <div class="field">
+          <label for="date">Date of the most recent incident</label>
+          <input type="date" id="date">
+          <span class="hint">For example: the firing, the last act of harassment, or the last short paycheck.</span>
+        </div>
+        <div class="field">
+          <label>Where did you work?</label>
+          <div class="seg" id="where">
+            <button type="button" data-v="nyc" class="on">New York City</button>
+            <button type="button" data-v="ny">Elsewhere in NY</button>
+          </div>
+        </div>
+        <div class="field full">
+          <label>What happened? (pick all that apply)</label>
+          <div class="chips" id="kinds">
+            <button type="button" data-v="disc" class="on">Discrimination, harassment, or retaliation</button>
+            <button type="button" data-v="race">Race discrimination</button>
+            <button type="button" data-v="wages">Unpaid wages or overtime</button>
+            <button type="button" data-v="equalpay">Paid less because of sex</button>
+            <button type="button" data-v="fmla">Denied family or medical leave</button>
+            <button type="button" data-v="whistle">Punished for reporting wrongdoing</button>
+          </div>
+        </div>
+        <div class="field full">
+          <label class="check"><input type="checkbox" id="gender"> It involved sexual or gender-based harassment</label>
+          <label class="check" style="margin-top:8px"><input type="checkbox" id="gov"> My employer is a government agency (city, state, school district, etc.)</label>
+        </div>
+      </div>
+    </form>
+
+    <div id="results" class="hidden">
+      <ul class="deadlines" id="list"></ul>
+      <div class="legend">
+        <span style="--c:#2e8b57">More than 90 days left</span>
+        <span style="--c:#d98a1e">90 days or less</span>
+        <span style="--c:#c0392b">30 days or less</span>
+        <span style="--c:#8a8f94">Passed</span>
+      </div>
+    </div>
+
+    <h2>Things to know</h2>
+    <p><b>Each act can have its own clock.</b> A firing, a demotion, or a denied promotion each starts its own deadline. Ongoing harassment is different: as long as one incident falls inside the deadline, earlier incidents that are part of the same pattern can usually be included.</p>
+    <p><b>Picking one path can close another.</b> In New York, filing a complaint with the State Division of Human Rights or the City Commission on Human Rights generally means you can't also sue in court on the same facts under those laws.</p>
+    <p><b>Federal discrimination claims start with the EEOC.</b> For Title VII, ADA, and age claims, you file a charge first. Once the EEOC issues a Notice of Right to Sue, you generally have 90 days to file in court. The Equal Pay Act is an exception: you can go straight to court.</p>
+    <p><b>Wage claims run paycheck by paycheck.</b> Each short paycheck starts its own clock, so waiting means older paychecks drop out of reach.</p>
+    <p><b>Weekends and holidays.</b> Some rules push a deadline that lands on a weekend or holiday to the next business day. Don't plan around that.</p>
+
+    <h2>Sources</h2>
+    <ul class="sources">
+      <li><a href="https://www.eeoc.gov/field-office/newyork/timeliness" target="_blank" rel="noopener">EEOC New York District Office: Time Limits for Filing a Charge</a> (300 days in New York)</li>
+      <li><a href="https://www.eeoc.gov/filing-lawsuit" target="_blank" rel="noopener">EEOC: Filing a Lawsuit</a> (90 days after a Notice of Right to Sue; Equal Pay Act exception)</li>
+      <li><a href="https://dhr.ny.gov/report" target="_blank" rel="noopener">NYS Division of Human Rights: Report Discrimination</a> and <a href="https://www.governor.ny.gov/news/governor-hochul-announces-new-statute-limitations-unlawful-discrimination" target="_blank" rel="noopener">Governor's announcement</a> (three years for acts on or after Feb. 15, 2024)</li>
+      <li><a href="https://www.nyc.gov/site/cchr/enforcement/complaint-process.page" target="_blank" rel="noopener">NYC Commission on Human Rights: Complaint Process</a> and <a href="https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCadmin/0-0-0-219880" target="_blank" rel="noopener">N.Y.C. Admin. Code § 8-109(e)</a> (one year; three for gender-based harassment)</li>
+      <li><a href="https://www.nyc.gov/assets/cchr/downloads/pdf/publications/NoticeOfRights.pdf" target="_blank" rel="noopener">NYC Notice of Rights</a> (three years to sue in court under the City law)</li>
+      <li><a href="https://www.law.cornell.edu/uscode/text/29/255" target="_blank" rel="noopener">29 U.S.C. § 255(a)</a> (FLSA and Equal Pay Act: two years, three if willful)</li>
+      <li><a href="https://www.nysenate.gov/legislation/laws/LAB/198" target="_blank" rel="noopener">N.Y. Labor Law § 198(3)</a> (six years for wage claims under Article 6, including § 194 equal pay)</li>
+      <li><a href="https://www.law.cornell.edu/cfr/text/29/825.400" target="_blank" rel="noopener">29 C.F.R. § 825.400</a> (FMLA: two years, three if willful)</li>
+      <li><a href="https://www.nysenate.gov/legislation/laws/LAB/740" target="_blank" rel="noopener">N.Y. Labor Law § 740</a> (whistleblower retaliation: two years since the 2022 amendments)</li>
+      <li><a href="https://www.law.cornell.edu/supct/html/02-1205.ZO.html" target="_blank" rel="noopener">Jones v. R.R. Donnelley &amp; Sons Co., 541 U.S. 369 (2004)</a> (§ 1981: four years for most on-the-job claims; otherwise New York's three years)</li>
+      <li><a href="https://law.justia.com/cases/federal/appellate-courts/F2/816/45/137440/" target="_blank" rel="noopener">Okure v. Owens, 816 F.2d 45 (2d Cir. 1987)</a> (§ 1983 claims in New York: three years)</li>
+    </ul>
+
+    <p class="updated">Rules last checked December 4, 2026.</p>
+  </main>
+
+  <script>
+  (() => {
+    const $ = id => document.getElementById(id);
+    const DAY = 864e5;
+    const toUTC = s => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+    const fmt = t => new Date(t).toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+    const todayNY = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
+    const TODAY = toUTC(todayNY);
+    const addDays = (t, n) => t + n * DAY;
+    const addYears = (t, n) => { const d = new Date(t); const day = d.getUTCDate(); d.setUTCFullYear(d.getUTCFullYear() + n); if (d.getUTCDate() !== day) d.setUTCDate(0); return d.getTime(); };
+    const SHRL_CHANGE = toUTC('2024-02-15');
+
+    let where = 'nyc';
+    const kinds = new Set(['disc']);
+    $('where').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      [...$('where').children].forEach(x => x.classList.toggle('on', x === b));
+      where = b.dataset.v; render();
+    });
+    $('kinds').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const v = b.dataset.v;
+      kinds.has(v) ? kinds.delete(v) : kinds.add(v);
+      b.classList.toggle('on', kinds.has(v)); render();
+    });
+    ['date', 'gender', 'gov'].forEach(id => $(id).addEventListener('input', render));
+    $('date').max = todayNY;
+
+    function build(t) {
+      const out = [], gender = $('gender').checked, gov = $('gov').checked;
+      const add = (name, forum, deadline, rule, src) => out.push({ name, forum, deadline, rule, src });
+
+      if (kinds.has('disc') || kinds.has('race')) {
+        add('EEOC charge', 'U.S. Equal Employment Opportunity Commission', addDays(t, 300),
+          'Federal claims under Title VII, the ADA, and the ADEA (age) must start with an EEOC charge within 300 days in New York. After you get a Notice of Right to Sue, you generally have 90 days to file in court.',
+          'https://www.eeoc.gov/field-office/newyork/timeliness');
+        if (t >= SHRL_CHANGE) {
+          add('NY State Division of Human Rights complaint', 'NYS Division of Human Rights', addYears(t, 3),
+            'Three years for acts on or after February 15, 2024. Filing here generally means you can\'t also sue in court on the same claim under State law.',
+            'https://dhr.ny.gov/report');
+        } else {
+          add('NY State Division of Human Rights complaint', 'NYS Division of Human Rights', addYears(t, gender ? 3 : 1),
+            gender ? 'For acts before February 15, 2024, sexual harassment complaints had three years.' : 'For acts before February 15, 2024, the deadline was one year (sexual harassment complaints had three).',
+            'https://www.governor.ny.gov/news/governor-hochul-announces-new-statute-limitations-unlawful-discrimination');
+        }
+        add('Lawsuit under the NY State Human Rights Law', 'NY State court (or federal court with related claims)', addYears(t, 3),
+          'Three years to sue in court under the State Human Rights Law.', 'https://www.law.cornell.edu/gender-justice/resource/New_York_Human_Rights_Law');
+        if (where === 'nyc') {
+          add('NYC Commission on Human Rights complaint', 'NYC Commission on Human Rights', addYears(t, gender ? 3 : 1),
+            gender ? 'Three years for gender-based harassment (one year for other claims).' : 'One year for most claims (three years for gender-based harassment).',
+            'https://www.nyc.gov/site/cchr/enforcement/complaint-process.page');
+          add('Lawsuit under the NYC Human Rights Law', 'NY State court (or federal court with related claims)', addYears(t, 3),
+            'Three years to sue in court under the City Human Rights Law, often the most protective of the three anti-discrimination laws.',
+            'https://www.nyc.gov/assets/cchr/downloads/pdf/publications/NoticeOfRights.pdf');
+        }
+      }
+      if (kinds.has('race')) {
+        add('Section 1981 lawsuit (race), most on-the-job claims', 'Federal or state court', addYears(t, 4),
+          'Claims about how you were treated after being hired (firing, harassment, discipline) generally get four years under Jones v. R.R. Donnelley. No EEOC charge is needed.',
+          'https://www.law.cornell.edu/supct/html/02-1205.ZO.html');
+        add('Section 1981 lawsuit (race), hiring and contract-formation claims', 'Federal or state court', addYears(t, 3),
+          'Claims that existed before the 1991 amendments, like refusal to hire, borrow New York\'s three-year period.',
+          'https://www.law.cornell.edu/supct/html/02-1205.ZO.html');
+      }
+      if (kinds.has('wages')) {
+        add('FLSA wage claim (federal)', 'Federal or state court', addYears(t, 2),
+          'Two years from each short paycheck, or three years if the violation was willful.', 'https://www.law.cornell.edu/uscode/text/29/255');
+        add('FLSA wage claim, if willful', 'Federal or state court', addYears(t, 3),
+          'Three years if the employer knew or recklessly disregarded that it was breaking the law.', 'https://www.law.cornell.edu/uscode/text/29/255');
+        add('NY Labor Law wage claim', 'State court, federal court, or NY Department of Labor', addYears(t, 6),
+          'Six years from each short paycheck under N.Y. Labor Law § 198(3).', 'https://www.nysenate.gov/legislation/laws/LAB/198');
+      }
+      if (kinds.has('equalpay')) {
+        add('Equal Pay Act lawsuit (federal)', 'Federal or state court', addYears(t, 2),
+          'Two years (three if willful). You can go straight to court; no EEOC charge is required.', 'https://www.eeoc.gov/filing-lawsuit');
+        add('Equal Pay Act lawsuit, if willful', 'Federal or state court', addYears(t, 3),
+          'Three years if the pay violation was willful.', 'https://www.law.cornell.edu/uscode/text/29/255');
+        add('NY equal pay claim (Labor Law § 194)', 'State or federal court', addYears(t, 6),
+          'New York\'s equal pay law sits in Article 6 of the Labor Law, so the six-year period in § 198(3) applies.', 'https://www.nysenate.gov/legislation/laws/LAB/198');
+      }
+      if (kinds.has('fmla')) {
+        add('FMLA lawsuit', 'Federal or state court', addYears(t, 2),
+          'Two years after the last act that violated the FMLA.', 'https://www.law.cornell.edu/cfr/text/29/825.400');
+        add('FMLA lawsuit, if willful', 'Federal or state court', addYears(t, 3),
+          'Three years if the violation was willful.', 'https://www.law.cornell.edu/cfr/text/29/825.400');
+      }
+      if (kinds.has('whistle')) {
+        add('NY whistleblower retaliation (Labor Law § 740)', 'State court', addYears(t, 2),
+          'Two years from the retaliatory action, after the 2022 amendments (it used to be one year). Covers private-sector employees and contractors.',
+          'https://www.nysenate.gov/legislation/laws/LAB/740');
+      }
+      if (gov) {
+        add('Section 1983 lawsuit (government employer)', 'Federal or state court', addYears(t, 3),
+          'Constitutional claims against government employers and officials borrow New York\'s three-year personal-injury period. Watch for much shorter notice-of-claim deadlines (sometimes 90 days) for some claims against cities, counties, and school districts.',
+          'https://law.justia.com/cases/federal/appellate-courts/F2/816/45/137440/');
+      }
+      return out.sort((a, b) => a.deadline - b.deadline);
+    }
+
+    function render() {
+      const v = $('date').value;
+      if (!v || !kinds.size) { $('results').classList.add('hidden'); return; }
+      const t = toUTC(v);
+      const items = build(t);
+      $('list').innerHTML = items.map(it => {
+        const left = Math.round((it.deadline - TODAY) / DAY);
+        const cls = left < 0 ? 'passed' : left <= 30 ? 'urgent' : left <= 90 ? 'soon' : '';
+        const leftTxt = left < 0 ? `Passed ${-left} day${left === -1 ? '' : 's'} ago` : left === 0 ? 'Today' : `${left} day${left === 1 ? '' : 's'} left`;
+        return `<li class="dl ${cls}">
+          <div class="dl-top"><h3>${it.name}</h3><span class="when">${fmt(it.deadline)}</span></div>
+          <div class="dl-top"><span class="small">${it.forum}</span><span class="left">${leftTxt}</span></div>
+          <p>${it.rule}</p>
+          <div class="src"><a href="${it.src}" target="_blank" rel="noopener">Source</a></div>
+        </li>`;
+      }).join('');
+      $('results').classList.remove('hidden');
+    }
+    window.__dl = { build, addYears, toUTC };
+  })();
+  </script>
+</body>
+</html>

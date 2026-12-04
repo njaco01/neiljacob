@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NY Unpaid Wage Estimator · Neil Jacob</title>
+  <meta name="description" content="Estimate unpaid minimum wage and overtime under New York law, with sources.">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../law-tools.css">
+</head>
+<body class="tool">
+  <main class="wrap">
+    <a class="back" href="../../">← All projects</a>
+    <h1>New York Unpaid Wage Estimator</h1>
+    <p class="lede">A rough estimate of unpaid minimum wage and overtime under the New York Labor Law, for hourly workers who weren't paid time-and-a-half.</p>
+
+    <div class="notice"><b>General information, not legal advice.</b> This is a student project that gives a ballpark figure under simplified assumptions. Real claims depend on facts this tool can't see (exemptions, tips, records, what counts as "hours worked"). If you think you're owed wages, talk to a lawyer or contact the NY Department of Labor.</div>
+
+    <form id="form" class="card-box" autocomplete="off">
+      <div class="grid">
+        <div class="field full">
+          <label>Where did you work?</label>
+          <div class="seg" id="region">
+            <button type="button" data-v="nyc" class="on">New York City</button>
+            <button type="button" data-v="li">Long Island / Westchester</button>
+            <button type="button" data-v="rest">Rest of NY</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="start">First day of the pay problem</label>
+          <input type="date" id="start" required>
+          <span class="hint">NY claims reach back 6 years from filing.</span>
+        </div>
+        <div class="field">
+          <label for="end">Last day (or today)</label>
+          <input type="date" id="end" required>
+        </div>
+        <div class="field full">
+          <label>How were you paid?</label>
+          <div class="seg" id="mode">
+            <button type="button" data-v="hourly" class="on">By the hour</button>
+            <button type="button" data-v="weekly">Flat amount per week</button>
+          </div>
+        </div>
+        <div class="field" id="rateField">
+          <label for="rate">Hourly rate you were paid ($)</label>
+          <input type="number" id="rate" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 15.00">
+          <span class="hint">Paid the same rate for every hour, including over 40.</span>
+        </div>
+        <div class="field hidden" id="weeklyField">
+          <label for="weekly">Weekly pay ($)</label>
+          <input type="number" id="weekly" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 700">
+          <span class="hint">Assumes the weekly pay was meant to cover 40 hours.</span>
+        </div>
+        <div class="field">
+          <label for="hours">Hours worked in a typical week</label>
+          <input type="number" id="hours" min="0" max="168" step="0.5" inputmode="decimal" placeholder="e.g. 55">
+        </div>
+        <div class="field full">
+          <label class="check"><input type="checkbox" id="residential"> I lived where I worked (for example, a live-in home care or domestic worker). Overtime then starts after 44 hours instead of 40.</label>
+        </div>
+      </div>
+    </form>
+
+    <section id="out" class="card-box hidden" style="margin-top:18px" aria-live="polite">
+      <div class="small">Estimated total</div>
+      <div class="result-big" id="total">$0</div>
+      <div class="small" id="period"></div>
+      <table class="breakdown">
+        <tr><td>Unpaid minimum wage</td><td id="mw">$0</td></tr>
+        <tr><td>Unpaid overtime</td><td id="ot">$0</td></tr>
+        <tr><td>Back wages subtotal</td><td id="sub">$0</td></tr>
+        <tr><td>Liquidated damages (100% of back wages)</td><td id="liq">$0</td></tr>
+        <tr class="total"><td><b>Estimated total</b></td><td id="total2">$0</td></tr>
+      </table>
+      <ul class="flags" id="flags"></ul>
+      <p class="small" style="margin-bottom:0">Not included: 9% prejudgment interest, wage-notice and pay-stub penalties, spread-of-hours pay, unpaid tips, and attorney's fees, all of which can add to a real claim.</p>
+    </section>
+
+    <h2>How the estimate works</h2>
+    <p><b>Minimum wage.</b> For each week, the tool looks up the New York minimum wage that applied in your region on that date and checks whether your pay fell below it.</p>
+    <p><b>Overtime.</b> Most New York workers must get 1½ times their regular rate for every hour over 40 in a workweek; residential employees, over 44. If your rate was below the minimum wage, overtime is figured from the minimum wage instead.</p>
+    <p><b>Flat weekly pay.</b> The tool treats the weekly amount as covering the first 40 hours, divides it by 40 to get the regular rate, and owes time-and-a-half for hours beyond that. Federal law can treat salary differently, which is one reason this is only an estimate.</p>
+    <p><b>Liquidated damages.</b> New York law adds an amount equal to 100% of the unpaid wages unless the employer proves it had a good-faith basis to think it was paying correctly. Federal law (the FLSA) has a similar remedy, but courts don't award both for the same wages.</p>
+    <p><b>Six-year lookback.</b> Claims under the New York Labor Law can reach back six years. Federal FLSA claims reach back only two years (three if the violation was willful).</p>
+    <p><b>Assumes you were non-exempt.</b> Some workers (certain managers, professionals, and others) aren't owed overtime. This tool doesn't check for exemptions.</p>
+
+    <h2>Minimum wage rates used</h2>
+    <table class="breakdown" id="rateTable"></table>
+
+    <h2>Sources</h2>
+    <ul class="sources">
+      <li><a href="https://dol.ny.gov/history-minimum-wage-new-york-state" target="_blank" rel="noopener">NY DOL: History of the General Hourly Minimum Wage</a> (rates by region and date)</li>
+      <li><a href="https://governor.ny.gov/new-york-state-minimum-wage-2027" target="_blank" rel="noopener">NY Governor: Minimum Wage for 2027</a> (rates unchanged on Jan. 1, 2027; a proposed increase is pending)</li>
+      <li><a href="https://www.law.cornell.edu/regulations/new-york/12-NYCRR-142-2.2" target="_blank" rel="noopener">12 NYCRR § 142-2.2</a> (overtime after 40 hours; 44 for residential employees)</li>
+      <li><a href="https://dol.ny.gov/overtime-faq-1" target="_blank" rel="noopener">NY DOL: Overtime FAQ</a></li>
+      <li><a href="https://www.nysenate.gov/legislation/laws/LAB/198" target="_blank" rel="noopener">N.Y. Labor Law § 198</a> (100% liquidated damages; six-year limitations period)</li>
+      <li><a href="https://www.law.cornell.edu/uscode/text/29/255" target="_blank" rel="noopener">29 U.S.C. § 255(a)</a> (FLSA: two years, three if willful)</li>
+    </ul>
+
+    <p class="updated">Rates last checked December 4, 2026. If the Legislature approves the proposed March 2027 increase, this page will need updating.</p>
+  </main>
+
+  <script>
+  (() => {
+    // Minimum wage schedule: [effective date (YYYY-MM-DD), rate] per region, newest last.
+    const MW = {
+      nyc:  [['2016-12-31', 11.00], ['2017-12-31', 13.00], ['2018-12-31', 15.00], ['2024-01-01', 16.00], ['2025-01-01', 16.50], ['2026-01-01', 17.00]],
+      li:   [['2016-12-31', 10.00], ['2017-12-31', 11.00], ['2018-12-31', 12.00], ['2019-12-31', 13.00], ['2020-12-31', 14.00], ['2021-12-31', 15.00], ['2024-01-01', 16.00], ['2025-01-01', 16.50], ['2026-01-01', 17.00]],
+      rest: [['2016-12-31', 9.70],  ['2017-12-31', 10.40], ['2018-12-31', 11.10], ['2019-12-31', 11.80], ['2020-12-31', 12.50], ['2021-12-31', 13.20], ['2022-12-31', 14.20], ['2024-01-01', 15.00], ['2025-01-01', 15.50], ['2026-01-01', 16.00]],
+    };
+    const REGION_NAME = { nyc: 'New York City', li: 'Long Island / Westchester', rest: 'Rest of NY' };
+    // NYC note: large employers reached $15 on 12/31/2018 and small ones on 12/31/2019; both are outside the 6-year window now.
+
+    const $ = id => document.getElementById(id);
+    const money = n => n.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+    const DAY = 864e5;
+    const toUTC = s => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+    const fmt = t => new Date(t).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
+    const todayNY = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
+    const TODAY = toUTC(todayNY);
+    const lookback = (() => { const d = new Date(TODAY); d.setUTCFullYear(d.getUTCFullYear() - 6); return d.getTime(); })();
+
+    function rateOn(region, t) {
+      let r = null;
+      for (const [eff, v] of MW[region]) if (toUTC(eff) <= t) r = v;
+      return r;
+    }
+
+    let region = 'nyc', mode = 'hourly';
+    function seg(id, cb) {
+      $(id).addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return;
+        [...$(id).children].forEach(x => x.classList.toggle('on', x === b));
+        cb(b.dataset.v); calc();
+      });
+    }
+    seg('region', v => { region = v; drawRates(); });
+    seg('mode', v => { mode = v; $('rateField').classList.toggle('hidden', v !== 'hourly'); $('weeklyField').classList.toggle('hidden', v !== 'weekly'); });
+
+    $('end').value = todayNY;
+    $('end').max = todayNY; $('start').max = todayNY;
+
+    function calc() {
+      const s = $('start').value, e = $('end').value;
+      const hours = parseFloat($('hours').value);
+      const pay = parseFloat(mode === 'hourly' ? $('rate').value : $('weekly').value);
+      if (!s || !e || !(hours >= 0) || !(pay >= 0) || isNaN(hours) || isNaN(pay)) { $('out').classList.add('hidden'); return; }
+      const flags = [];
+      let start = toUTC(s), end = Math.min(toUTC(e), TODAY);
+      if (end < start) { $('out').classList.add('hidden'); return; }
+      if (start < lookback) { flags.push(`New York wage claims reach back six years from when a lawsuit is filed. Assuming you filed today, the estimate starts on ${fmt(lookback)} instead of ${fmt(start)}.`); start = lookback; }
+      if (start > end) { $('out').classList.add('hidden'); return; }
+
+      const threshold = $('residential').checked ? 44 : 40;
+      let mwOwed = 0, otOwed = 0, weeks = 0;
+      for (let t = start; t <= end; t += 7 * DAY) {
+        const days = Math.min(7, Math.floor((end - t) / DAY) + 1);
+        const frac = days / 7;                     // prorate a partial final week
+        const mw = rateOn(region, t);
+        const regHours = Math.min(hours, threshold), otHours = Math.max(0, hours - threshold);
+        let paid, regRate;
+        if (mode === 'hourly') {
+          paid = pay * hours;
+          regRate = pay;
+        } else {
+          paid = pay;
+          regRate = pay / 40;                      // weekly pay presumed to cover 40 hours
+        }
+        const due = Math.max(regRate, mw);
+        // Required pay: straight time at (at least) minimum wage, plus 1.5x for overtime hours.
+        // Split the shortfall into a minimum-wage part and an overtime part.
+        const mwPart = Math.max(0, mw * regHours - (mode === 'hourly' ? pay * regHours : Math.min(paid, regRate * regHours)));
+        const required = due * regHours + 1.5 * due * otHours;
+        const shortfall = Math.max(0, required - paid);
+        const mwShort = Math.min(mwPart, shortfall);
+        mwOwed += mwShort * frac;
+        otOwed += (shortfall - mwShort) * frac;
+        weeks += frac;
+      }
+      const sub = mwOwed + otOwed, liq = sub;
+      $('mw').textContent = money(mwOwed);
+      $('ot').textContent = money(otOwed);
+      $('sub').textContent = money(sub);
+      $('liq').textContent = money(liq);
+      $('total').textContent = $('total2').textContent = money(sub + liq);
+      $('period').textContent = `${REGION_NAME[region]} · ${fmt(start)} to ${fmt(end)} · about ${Math.round(weeks)} week${Math.round(weeks) === 1 ? '' : 's'}`;
+      if (hours > threshold) flags.push(`Overtime starts after ${threshold} hours a week, so ${hours - threshold} hours a week count as overtime.`);
+      if (sub === 0) flags.push('Based on these numbers, no unpaid minimum wage or overtime shows up.');
+      if (toUTC(e) > TODAY) flags.push('Dates after today are not counted.');
+      $('flags').innerHTML = flags.map(f => `<li>${f}</li>`).join('');
+      $('out').classList.remove('hidden');
+    }
+
+    function drawRates() {
+      const rows = MW[region].filter(([eff], i, a) => i === a.length - 1 || toUTC(a[i + 1][0]) > lookback);
+      $('rateTable').innerHTML = `<tr><td><b>${REGION_NAME[region]}</b></td><td></td></tr>` +
+        rows.map(([eff, v]) => `<tr><td>From ${fmt(toUTC(eff))}</td><td>${money(v)} / hr</td></tr>`).join('');
+    }
+
+    ['start', 'end', 'rate', 'weekly', 'hours', 'residential'].forEach(id => $(id).addEventListener('input', calc));
+    drawRates();
+    window.__wage = { rateOn, calc };
+  })();
+  </script>
+</body>
+</html>
