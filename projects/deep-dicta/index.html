@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deep Dicta · Neil Jacob</title>
+  <meta name="description" content="A daily law school trivia dive: the rarer your answer, the deeper you go.">
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    :root { --ink: #e6f2f8; --dim: #9fbfd1; --line: rgba(143,195,220,.25); }
+    html { background: #04121f; }
+    body {
+      background: linear-gradient(#0d3350 0%, #082238 600px, #04121f 1400px) no-repeat, #04121f;
+      color: var(--ink); min-height: 100vh;
+    }
+    .wrap { max-width: 640px; padding: 28px 20px 60px; }
+    .back { color: #8fd3f0; }
+    h1 { font-size: clamp(2.2rem, 8vw, 3.2rem); margin: 0; letter-spacing: -.02em; }
+    .tag { color: var(--dim); margin: 2px 0 0; }
+    .panel { margin-top: 22px; border: 1px solid var(--line); border-radius: 14px; padding: 20px; background: rgba(255,255,255,.04); }
+    .btn {
+      font: inherit; font-weight: 600; cursor: pointer; border: 0; border-radius: 999px;
+      padding: 11px 22px; background: #8fd3f0; color: #062033;
+    }
+    .btn.ghost { background: transparent; color: #cfe8f4; border: 1px solid var(--line); }
+    .btn:disabled { opacity: .5; cursor: default; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .tiers { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; }
+    .tiers li { display: flex; align-items: center; gap: 10px; font-size: .95rem; }
+    .dot { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+    .tiers .pts { margin-left: auto; color: var(--dim); font-variant-numeric: tabular-nums; }
+    .small { font-size: .85rem; color: var(--dim); }
+
+    /* play */
+    .hud { display: flex; justify-content: space-between; align-items: baseline; margin-top: 22px; color: var(--dim); font-size: .9rem; }
+    .hud b { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .prompt { font-size: clamp(1.35rem, 4.6vw, 1.8rem); font-weight: 700; line-height: 1.25; margin: 10px 0 16px; }
+    .timer { height: 6px; border-radius: 3px; background: rgba(255,255,255,.1); overflow: hidden; margin-bottom: 16px; }
+    .timer > div { height: 100%; background: #8fd3f0; width: 100%; transition: width .1s linear; }
+    .timer.low > div { background: #f08a6c; }
+    input[type=text] {
+      width: 100%; font: inherit; font-size: 1.1rem; padding: 13px 14px; border-radius: 10px;
+      border: 1px solid var(--line); background: rgba(0,0,0,.25); color: var(--ink); outline: none;
+    }
+    input[type=text]:focus { border-color: #8fd3f0; }
+    .feedback { min-height: 64px; margin-top: 14px; }
+    .verdict { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 10px; font-weight: 600; animation: pop .25s ease-out; }
+    @keyframes pop { from { transform: scale(.92); opacity: 0; } }
+
+    /* depth gauge */
+    .gauge { position: relative; height: 10px; border-radius: 5px; margin-top: 18px;
+      background: linear-gradient(90deg, #3b9ac4, #1c6b95 30%, #0b3a5c 60%, #041526); }
+    .gauge .diver { position: absolute; top: -9px; width: 26px; height: 26px; margin-left: -13px; transition: left .8s cubic-bezier(.2,.9,.3,1.2); font-size: 20px; line-height: 26px; text-align: center; }
+    .gauge-labels { display: flex; justify-content: space-between; font-size: .72rem; color: var(--dim); margin-top: 6px; }
+
+    /* results */
+    .bigdepth { font-size: clamp(2.6rem, 10vw, 3.6rem); font-weight: 800; letter-spacing: -.02em; margin: 4px 0 0; font-variant-numeric: tabular-nums; }
+    .zone { color: var(--dim); margin: 0 0 6px; }
+    .answers { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
+    .answers li { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+    .answers .q { font-size: .85rem; color: var(--dim); }
+    .answers .a { font-weight: 600; margin: 2px 0; display: flex; justify-content: space-between; gap: 10px; }
+    .answers .a > span:last-child { white-space: nowrap; }
+    .answers .deeper { font-size: .82rem; color: var(--dim); margin-top: 4px; }
+    .answers .deeper b { color: #f2c14e; font-weight: 600; }
+    .hidden { display: none !important; }
+    .toast { color: #8fd3f0; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="../../">← All projects</a>
+    <h1>Deep Dicta</h1>
+    <p class="tag">Seven law school prompts. 25 seconds each. The rarer your answer, the deeper you dive.</p>
+
+    <!-- intro -->
+    <section id="intro" class="panel">
+      <p style="margin-top:0">Any correct answer counts, but obvious ones barely get you below the surface. Dig for the answer nobody else in your section would think of.</p>
+      <ul class="tiers" id="tierList"></ul>
+      <p class="small">Max depth: 7,000 m. Rarity is our editorial call on how often a law student would say it, not live player data (yet).</p>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="dailyBtn">Today's Dive</button>
+        <button class="btn ghost" id="practiceBtn">Practice Dive</button>
+      </div>
+      <p class="small" id="dailyNote" style="margin-bottom:0"></p>
+    </section>
+
+    <!-- play -->
+    <section id="play" class="hidden">
+      <div class="hud"><span>Prompt <b id="qnum">1</b> / 7</span><span>Depth <b id="depth">0 m</b></span></div>
+      <div class="gauge"><div class="diver" id="diver" style="left:0%">🤿</div></div>
+      <div class="gauge-labels"><span>Surface</span><span>3,500 m</span><span>7,000 m</span></div>
+      <div class="panel">
+        <div class="timer" id="timer"><div></div></div>
+        <div class="prompt" id="prompt"></div>
+        <form id="form" autocomplete="off">
+          <input type="text" id="answer" placeholder="Type your answer and press Enter" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+          <div class="row" style="margin-top:12px">
+            <button class="btn" type="submit" id="submitBtn">Submit</button>
+            <button class="btn ghost" type="button" id="passBtn">Pass</button>
+          </div>
+        </form>
+        <div class="feedback" id="feedback"></div>
+      </div>
+    </section>
+
+    <!-- results -->
+    <section id="results" class="hidden">
+      <div class="panel">
+        <div class="small" id="resultLabel"></div>
+        <div class="bigdepth" id="finalDepth"></div>
+        <p class="zone" id="zone"></p>
+        <div class="row">
+          <button class="btn" id="shareBtn">Copy result</button>
+          <button class="btn ghost" id="againBtn">Practice Dive</button>
+          <span class="toast" id="toast"></span>
+        </div>
+        <ul class="answers" id="answers"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script>
+  (() => {
+    const TIERS = window.DD_TIERS, SECONDS = 25, ROUNDS = 7, EMOJI = ['⬛', '⬜', '🟦', '🟩', '🟪', '🟧', '🟨'];
+    const $ = id => document.getElementById(id);
+
+    // ---------- answer matching ----------
+    function norm(s) {
+      return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+        .replace(/&/g, ' and ').replace(/['’`.]/g, '').replace(/[^a-z0-9]+/g, ' ')
+        .replace(/\b(v|vs|versus)\b/g, ' ').replace(/\s+/g, ' ').trim()
+        .replace(/^(the|a|an|chief justice|justice|judge)\s+/, '').trim();
+    }
+    const ORD = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth',
+      'eleventh', 'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth', 'eighteenth',
+      'nineteenth', 'twentieth', 'twenty first', 'twenty second', 'twenty third', 'twenty fourth', 'twenty fifth',
+      'twenty sixth', 'twenty seventh'];
+    const suffix = n => n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th');
+
+    // Build entries: [{display, aliases[], tier}]
+    const PROMPTS = window.DD_PROMPTS.map(p => {
+      const entries = [];
+      if (p.amendments) {
+        p.amendments.forEach((list, i) => list.forEach(n => entries.push({
+          display: suffix(n) + ' Amendment', tier: i + 1,
+          aliases: [String(n), suffix(n), ORD[n]].map(norm),
+        })));
+      } else {
+        p.tiers.forEach((str, i) => str.split(';').forEach(e => {
+          const parts = e.split('|').map(x => x.trim()).filter(Boolean);
+          if (!parts.length) return;
+          entries.push({ display: parts[0], tier: i + 1, aliases: [...new Set(parts.map(norm))] });
+        }));
+      }
+      return { id: p.id, q: p.q, entries, amend: !!p.amendments };
+    });
+
+    function lev(a, b) {
+      if (Math.abs(a.length - b.length) > 2) return 9;
+      const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+      for (let j = 1; j <= b.length; j++) d[0][j] = j;
+      for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      return d[a.length][b.length];
+    }
+
+    function match(prompt, raw) {
+      let s = norm(raw);
+      if (!s) return null;
+      if (prompt.amend) s = s.replace(/\b(amendment|amend|to|of|constitution|us)\b/g, ' ').replace(/\s+/g, ' ').trim();
+      const E = prompt.entries;
+      // 1) exact
+      for (const e of E) if (e.aliases.includes(s)) return e;
+      // 2) answer starts with a known alias ("miranda arizona 1966")
+      let best = null, bestLen = 0;
+      for (const e of E) for (const a of e.aliases)
+        if (a.length >= 3 && s.startsWith(a + ' ') && a.length > bestLen) { best = e; bestLen = a.length; }
+      if (best) return best;
+      // 3) last word matches a one-word alias ("justice ruth ginsburg")
+      const last = s.split(' ').pop();
+      if (last.length >= 4) for (const e of E) if (e.aliases.includes(last)) return e;
+      // 4) small typos
+      for (const e of E) for (const a of e.aliases) {
+        const tol = a.length >= 9 ? 2 : a.length >= 5 ? 1 : 0;
+        if (tol && lev(s, a) <= tol) return e;
+      }
+      return null;
+    }
+
+    // ---------- daily selection (same prompts for everyone, keyed to New York date) ----------
+    const nyDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date()); // YYYY-MM-DD
+    const dayNum = Math.floor((Date.parse(nyDate) - Date.parse('2026-12-04')) / 864e5) + 1;
+    function seeded(seed) { return () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }; }
+    function shuffle(arr, rnd) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+    const store = {
+      get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+      set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+    };
+    const DAILY_KEY = 'deepdicta-' + nyDate;
+
+    // ---------- UI ----------
+    $('tierList').innerHTML = TIERS.slice(1).map(t =>
+      `<li><span class="dot" style="background:${t.color}"></span>${t.name}<span class="pts">+${t.pts * 10} m</span></li>`).join('');
+
+    const done = store.get(DAILY_KEY);
+    $('dailyNote').textContent = done ? `You've already dived today (#${dayNum}). Tap Today's Dive to see your result, or practice.` : `Dive #${dayNum}. New prompts every day at midnight New York time.`;
+
+    let run = null, timerId = null, deadline = 0, locked = false;
+
+    function show(id) { ['intro', 'play', 'results'].forEach(x => $(x).classList.toggle('hidden', x !== id)); window.scrollTo(0, 0); }
+
+    function start(mode) {
+      if (mode === 'daily' && store.get(DAILY_KEY)) return showResults(store.get(DAILY_KEY));
+      const rnd = mode === 'daily' ? seeded(dayNum * 7919 + 17) : Math.random;
+      run = { mode, prompts: shuffle(PROMPTS, rnd).slice(0, ROUNDS), i: 0, picks: [], total: 0 };
+      show('play');
+      nextPrompt();
+    }
+
+    function nextPrompt() {
+      const p = run.prompts[run.i];
+      $('qnum').textContent = run.i + 1;
+      $('prompt').textContent = p.q;
+      $('answer').value = '';
+      $('answer').disabled = false; $('submitBtn').disabled = false; $('passBtn').disabled = false;
+      $('feedback').innerHTML = '';
+      locked = false;
+      $('answer').focus();
+      deadline = performance.now() + SECONDS * 1000;
+      clearInterval(timerId);
+      timerId = setInterval(tick, 100);
+      tick();
+    }
+
+    function tick() {
+      const left = Math.max(0, deadline - performance.now());
+      const bar = $('timer');
+      bar.firstElementChild.style.width = (left / (SECONDS * 1000) * 100) + '%';
+      bar.classList.toggle('low', left < 6000);
+      if (left <= 0) submit(true);
+    }
+
+    function submit(timeUp) {
+      if (locked) return;
+      locked = true;
+      clearInterval(timerId);
+      const p = run.prompts[run.i];
+      const raw = $('answer').value.trim();
+      const hit = raw ? match(p, raw) : null;
+      const tier = hit ? hit.tier : 0;
+      const pts = tier ? TIERS[tier].pts : 0;
+      run.total += pts;
+      run.picks.push({ id: p.id, raw, display: hit ? hit.display : null, tier, pts });
+      $('answer').disabled = true; $('submitBtn').disabled = true; $('passBtn').disabled = true;
+
+      let html;
+      if (hit) {
+        const t = TIERS[tier];
+        html = `<span class="verdict" style="background:${t.color}22;border:1px solid ${t.color};color:${t.color}">${t.name} · ${hit.display} · +${pts * 10} m</span>`;
+      } else if (raw) {
+        html = `<span class="verdict" style="border:1px solid #7c8a96;color:#c9d6de">Not in the record · +0 m</span><div class="small" style="margin-top:6px">If you think "${escapeHtml(raw)}" should count, it might just be one we haven't added yet.</div>`;
+      } else {
+        html = `<span class="verdict" style="border:1px solid #7c8a96;color:#c9d6de">${timeUp ? "Time's up" : 'Passed'} · +0 m</span>`;
+      }
+      $('feedback').innerHTML = html;
+      updateDepth();
+      setTimeout(() => {
+        run.i++;
+        if (run.i < ROUNDS) nextPrompt(); else finish();
+      }, hit ? 1500 : 1900);
+    }
+
+    function updateDepth() {
+      const m = run.total * 10;
+      $('depth').textContent = m.toLocaleString() + ' m';
+      $('diver').style.left = Math.min(100, m / 70) + '%';
+    }
+
+    function zoneFor(m) {
+      if (m >= 6000) return 'Hadal Zone. Cert granted.';
+      if (m >= 4000) return 'Abyssal Zone. Law review material.';
+      if (m >= 2000) return 'Midnight Zone. Solid footnotes.';
+      if (m >= 800)  return 'Twilight Zone. Getting somewhere.';
+      if (m >= 200)  return 'Sunlight Zone. Still in the shallows.';
+      return 'Wading. Everyone said that one too.';
+    }
+
+    function finish() {
+      const result = { mode: run.mode, day: dayNum, total: run.total, picks: run.picks };
+      if (run.mode === 'daily') store.set(DAILY_KEY, result);
+      showResults(result);
+    }
+
+    function escapeHtml(s) { return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+    function showResults(r) {
+      show('results');
+      const m = r.total * 10;
+      $('resultLabel').textContent = r.mode === 'daily' ? `Daily Dive #${r.day}` : 'Practice Dive';
+      $('finalDepth').textContent = m.toLocaleString() + ' m';
+      $('zone').textContent = zoneFor(m);
+      $('answers').innerHTML = r.picks.map(pk => {
+        const p = PROMPTS.find(x => x.id === pk.id);
+        const deep = p.entries.filter(e => e.tier >= 5);
+        const ex = shuffle(deep, Math.random).slice(0, 2).map(e => e.display).join(', ');
+        const t = TIERS[pk.tier];
+        const badge = t ? `<span style="color:${t.color}">${t.name} +${pk.pts * 10} m</span>` : `<span class="small">+0 m</span>`;
+        const said = pk.display || (pk.raw ? escapeHtml(pk.raw) + ' (not in the record)' : '(no answer)');
+        return `<li><div class="q">${p.q}</div><div class="a"><span>${said}</span>${badge}</div>` +
+               (ex ? `<div class="deeper">Deeper cuts: <b>${ex}</b></div>` : '') + `</li>`;
+      }).join('');
+      $('shareBtn').onclick = () => {
+        const text = `Deep Dicta ${r.mode === 'daily' ? '#' + r.day : '(practice)'}: ${m.toLocaleString()} m\n` +
+          r.picks.map(pk => EMOJI[pk.tier]).join('') + '\n' + location.href.split('?')[0];
+        const ok = () => { $('toast').textContent = 'Copied!'; setTimeout(() => $('toast').textContent = '', 2000); };
+        if (navigator.clipboard) navigator.clipboard.writeText(text).then(ok, () => prompt('Copy your result:', text));
+        else prompt('Copy your result:', text);
+      };
+    }
+
+    $('form').addEventListener('submit', e => { e.preventDefault(); submit(false); });
+    $('passBtn').addEventListener('click', () => { $('answer').value = ''; submit(false); });
+    $('dailyBtn').addEventListener('click', () => start('daily'));
+    $('practiceBtn').addEventListener('click', () => start('practice'));
+    $('againBtn').addEventListener('click', () => start('practice'));
+
+    // expose for testing
+    window.__dd = { match, PROMPTS };
+  })();
+  </script>
+</body>
+</html>
