@@ -236,3 +236,37 @@ html { scroll-behavior: smooth; }
 .hero.dark .scene-toggle { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.25); }
 .hero.dark .scene-toggle button { color: #dfe7ff; }
 .hero.dark .scene-toggle button.on { background: rgba(255,255,255,.22); color: #fff; }
+
+/* ---------- Press clipping (Villanova) ---------- */
+.press-pill {
+  display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-style: normal;
+  font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 800;
+  background: #10324a; color: #f4e6c8; vertical-align: 1px;
+}
+.stat-link { text-decoration: none; color: inherit; position: relative; transition: transform .15s, box-shadow .15s; }
+.stat-link:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(16,50,74,.12); }
+.stat-link .press-pill { margin: 8px 0 0; }
+.clipping {
+  position: relative; margin: 6px 0 4px; padding: 22px 22px 18px;
+  background: #f6f1e3; color: #23201a; font-family: Georgia, "Times New Roman", serif;
+  box-shadow: 0 10px 24px rgba(60, 40, 10, .18);
+  transform: rotate(-1.2deg); transform-origin: top center;
+  clip-path: polygon(0 2%, 4% 0, 9% 1.5%, 15% 0, 22% 1.2%, 30% 0, 38% 1.6%, 46% .2%, 54% 1.4%, 62% 0, 70% 1.5%, 78% .3%, 86% 1.6%, 93% 0, 100% 1.4%,
+                     100% 98%, 95% 100%, 88% 98.4%, 80% 100%, 72% 98.6%, 63% 100%, 55% 98.2%, 47% 100%, 38% 98.5%, 30% 100%, 21% 98.3%, 13% 100%, 6% 98.6%, 0 100%);
+  background-image: repeating-linear-gradient(0deg, rgba(0,0,0,.018) 0 1px, transparent 1px 3px);
+}
+details[open] .clipping { animation: drop .45s cubic-bezier(.2,.9,.3,1.2); }
+@keyframes drop { from { opacity: 0; transform: translateY(-14px) rotate(-4deg); } }
+@media (prefers-reduced-motion: reduce) { details[open] .clipping { animation: none; } }
+.tape {
+  position: absolute; top: 4px; left: 50%; width: 90px; height: 20px; margin-left: -45px;
+  background: rgba(255, 236, 170, .75); transform: rotate(2deg); box-shadow: 0 1px 2px rgba(0,0,0,.08);
+}
+.clip-masthead { font-variant: small-caps; letter-spacing: .14em; font-size: .78rem; color: #6a5d45; border-bottom: 2px solid #23201a; padding: 6px 0 4px; text-align: center; }
+.clip-date { font-size: .74rem; color: #6a5d45; text-align: center; margin: 4px 0 10px; font-style: italic; }
+.clip-head { font-size: 1.18rem; line-height: 1.25; margin: 0 0 10px; font-weight: 700; }
+.clip-quote { margin: 0; padding: 8px 0 8px 14px; border-left: 3px solid #c9952b; font-size: 1.02rem; line-height: 1.45; }
+.clip-foot { font-size: .8rem; color: #6a5d45; margin-top: 10px; }
+.clip-foot a { color: #1f5f8b; }
+.ecard .more .clipping { margin-left: -58px; }
+@media (max-width: 640px) { .ecard .more .clipping { margin-left: 0; } }

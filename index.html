@@ -241,7 +241,7 @@
 
       <div class="stats">
         <div class="stat"><b>J.D. '28</b><span>Hofstra Law, full academic merit scholarship</span></div>
-        <div class="stat"><b>Top 8</b><span>Villanova Pro Sports Negotiation Competition</span></div>
+        <a class="stat stat-link" href="#villanova" id="statVillanova"><b>Top 8</b><span>Villanova Pro Sports Negotiation Competition</span><em class="press-pill">In the news &darr;</em></a>
         <div class="stat"><b>2</b><span>NYC Bar Association committees</span></div>
         <div class="stat"><b>$25K</b><span>Raised in charity sponsorships</span></div>
       </div>
@@ -255,14 +255,25 @@
       </nav>
 
       <ol class="entries">
-        <li class="entry star" data-kind="honors">
+        <li class="entry star" data-kind="honors" id="villanova">
           <div class="when">Nov 2026</div>
-          <div class="ecard">
-            <div class="summary">
+          <details class="ecard">
+            <summary>
               <span class="badge k-honors" aria-hidden="true">VU</span>
-              <span class="etext"><span class="tag">Honors</span><span class="org">Villanova Pro Sports Negotiation Competition</span><span class="role">Top 8 finish</span></span>
+              <span class="etext"><span class="tag">Honors <span class="press-pill">In the news</span></span><span class="org">Villanova Pro Sports Negotiation Competition</span><span class="role">Quarterfinalist, top 8 teams · with Sophia Lamendola</span></span>
+              <span class="chev" aria-hidden="true"></span>
+            </summary>
+            <div class="more">
+              <figure class="clipping">
+                <span class="tape" aria-hidden="true"></span>
+                <div class="clip-masthead">From Hofstra Law News</div>
+                <div class="clip-date">November 23, 2026 · Students</div>
+                <h5 class="clip-head">Hofstra Law&rsquo;s Dispute Resolution Society Earns Strong Results in Recent Competitions</h5>
+                <blockquote class="clip-quote">&ldquo;Sophia Lamendola and Neil Jacob reached the quarterfinals, finishing among the top eight teams.&rdquo;</blockquote>
+                <figcaption class="clip-foot">By Danielle Collins Groner · <a href="https://lawnews.hofstra.edu/2026/11/23/hofstra-laws-dispute-resolution-society-earns-strong-results-in-recent-competitions/" target="_blank" rel="noopener">Read the full story &rarr;</a></figcaption>
+              </figure>
             </div>
-          </div>
+          </details>
         </li>
         <li class="entry " data-kind="experience">
           <div class="when">Jun – Dec 2026</div>
@@ -601,6 +612,15 @@
         `animation-duration:${8 + Math.random() * 10}s;animation-delay:${-Math.random() * 18}s`;
       bubbleBox.appendChild(b);
     }
+
+    // ---- "In the news" stat opens the Villanova card with the clipping ----
+    document.getElementById('statVillanova').addEventListener('click', e => {
+      e.preventDefault();
+      const card = document.querySelector('#villanova details');
+      document.querySelectorAll('.filters button')[0].click();
+      card.open = true;
+      document.getElementById('villanova').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
 
     // ---- Resume filter ----
     const filterBtns = document.querySelectorAll('.filters button');
