@@ -1,12 +1,12 @@
 /* Shared look for the "Law Stuff" tools: light, document-like, easy to read and print. */
-:root { --paper: #fbf6ea; --ink: #1d2a33; --muted: #5d6b74; --line: #e2d8c2; --navy: #10324a; --accent: #1f5f8b; --warn: #9a4b16; }
+:root { --paper: #f1f5f3; --ink: #1a2b33; --muted: #5a6c73; --line: #d5e0db; --navy: #12324a; --accent: #1f5f8b; --warn: #9a4b16; --glass: #3f7d70; }
 html { background: var(--paper); }
 body.tool { background: var(--paper); color: var(--ink); }
 .tool .wrap { max-width: 760px; padding: 32px 20px 70px; }
 .tool .back { color: var(--accent); }
 .tool h1 { font-size: clamp(1.9rem, 6vw, 2.6rem); letter-spacing: -.02em; margin: 0 0 6px; color: var(--navy); }
 .tool .lede { color: var(--muted); margin: 0 0 18px; }
-.tool h2 { text-transform: none; letter-spacing: -.01em; font-size: 1.25rem; color: var(--navy); margin: 34px 0 10px; }
+.tool h2 { text-transform: none; letter-spacing: 0; font-size: 1.5rem; font-weight: 400; color: var(--navy); margin: 38px 0 10px; }
 .notice {
   border: 1px solid #e7c9a0; background: #fff4e0; color: #5a3a12; border-radius: 10px;
   padding: 12px 14px; font-size: .92rem; margin: 0 0 22px;
@@ -18,13 +18,13 @@ body.tool { background: var(--paper); color: var(--ink); }
 .field .hint { display: block; font-size: .8rem; color: var(--muted); margin-top: 4px; }
 .field input[type=number], .field input[type=date], .field select {
   width: 100%; font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 8px;
-  border: 1px solid #cdbf9f; background: #fffdf8; color: var(--ink);
+  border: 1px solid #b9cbc4; background: #fbfdfc; color: var(--ink);
 }
 .field input:focus, .field select:focus { outline: 2px solid #9cc7e4; border-color: var(--accent); }
 .check { display: flex; gap: 10px; align-items: flex-start; font-size: .95rem; }
 .check input { margin-top: 4px; width: 18px; height: 18px; }
-.seg { display: flex; border: 1px solid #cdbf9f; border-radius: 8px; overflow: hidden; }
-.seg button { flex: 1; font: inherit; font-size: .9rem; padding: 9px 8px; border: 0; background: #fffdf8; color: var(--ink); cursor: pointer; }
+.seg { display: flex; border: 1px solid #b9cbc4; border-radius: 8px; overflow: hidden; }
+.seg button { flex: 1; font: inherit; font-size: .9rem; padding: 9px 8px; border: 0; background: #fbfdfc; color: var(--ink); cursor: pointer; }
 .seg button.on { background: var(--navy); color: #fff; }
 .full { grid-column: 1 / -1; }
 .result-big { font-size: clamp(2rem, 7vw, 2.8rem); font-weight: 800; color: var(--navy); letter-spacing: -.02em; }

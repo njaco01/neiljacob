@@ -197,74 +197,61 @@
 
     <div class="wrap ocean-inner">
       <h2 class="section-title">Projects</h2>
-      <nav class="chips" aria-label="Project categories">
-        <a href="#games">Games</a>
-        <a href="#law-stuff">Law Stuff</a>
-      </nav>
 
-      <div class="category" id="games">
-        <h3>Games</h3>
-        <ul class="cards">
-          <li>
-            <a class="card" href="projects/deep-dicta/">
-              <span class="card-title">Deep Dicta</span>
-              <span class="card-desc">A daily law school trivia dive. The rarer your answer, the deeper you go.</span>
-            </a>
-          </li>
-          <li>
-            <a class="card" href="projects/sufficient-depth/">
-              <span class="card-title">Sufficient Depth</span>
-              <span class="card-desc">The LSAT edition of Deep Dicta: question types, reasoning flaws, and logic words, with a study note for each answer.</span>
-            </a>
-          </li>
-          <li>
-            <a class="card" href="projects/name-that-case/">
-              <span class="card-title">Name That Case</span>
-              <span class="card-desc">Three famous cases a day, revealed one clue at a time. Guess early for more points.</span>
-            </a>
-          </li>
-          <li>
-            <a class="card" href="projects/negotiation-sim/">
-              <span class="card-title">The Extension</span>
-              <span class="card-desc">Negotiate a pro football contract extension against a GM who reacts to every offer.</span>
-            </a>
-          </li>
+      <div class="shelf" id="games">
+        <h3 class="shelf-title">Games</h3>
+        <ul class="index">
+          <li><a class="item" href="projects/deep-dicta/">
+            <span class="item-title">Deep Dicta</span>
+            <span class="item-fact" data-fact="dive">Today’s dive is #1</span>
+            <span class="item-desc">Seven law school prompts a day. The rarer your answer, the deeper you dive.</span>
+          </a></li>
+          <li><a class="item" href="projects/sufficient-depth/">
+            <span class="item-title">Sufficient Depth</span>
+            <span class="item-fact" data-fact="dive">Today’s dive is #1</span>
+            <span class="item-desc">The LSAT edition: question types, reasoning flaws, and logic words, each with a study note.</span>
+          </a></li>
+          <li><a class="item" href="projects/name-that-case/">
+            <span class="item-title">Name That Case</span>
+            <span class="item-fact" data-fact="set">Today’s set is #1</span>
+            <span class="item-desc">Three famous cases a day, one clue at a time. Guess early for more points.</span>
+          </a></li>
+          <li><a class="item" href="projects/negotiation-sim/">
+            <span class="item-title">The Extension</span>
+            <span class="item-fact">Six rounds to close a deal</span>
+            <span class="item-desc">Negotiate a pro football contract extension against a GM who reacts to every offer.</span>
+          </a></li>
         </ul>
       </div>
 
-      <div class="category" id="law-stuff">
-        <h3>Law Stuff</h3>
-        <ul class="cards">
-          <li>
-            <a class="card" href="projects/ny-wage-calculator/">
-              <span class="card-title">NY Unpaid Wage Estimator</span>
-              <span class="card-desc">Ballpark unpaid minimum wage, overtime, and liquidated damages under the New York Labor Law, with sources.</span>
-            </a>
-          </li>
-          <li>
-            <a class="card" href="projects/claim-deadlines/">
-              <span class="card-title">NY Employment Claim Deadlines</span>
-              <span class="card-desc">Enter a date and see the filing deadlines for federal, New York State, and NYC employment claims.</span>
-            </a>
-          </li>
-          <li>
-            <a class="card" href="projects/coverage-checker/">
-              <span class="card-title">Who Does This Law Cover?</span>
-              <span class="card-desc">Enter an employer's size and see which federal, state, and NYC workplace laws likely apply.</span>
-            </a>
-          </li>
-          <li>
-            <a class="card" href="projects/protected-classes/">
-              <span class="card-title">Protected Classes, Side by Side</span>
-              <span class="card-desc">Compare what federal, New York State, and NYC law protect, and see where the City goes furthest.</span>
-            </a>
-          </li>
-          <li>
-            <a class="card" href="projects/oath-explainer/">
-              <span class="card-title">TLC Cases at OATH, Explained</span>
-              <span class="card-desc">A step-by-step guide to how Taxi and Limousine Commission cases move through the city's tribunal.</span>
-            </a>
-          </li>
+      <div class="shelf" id="law-stuff">
+        <h3 class="shelf-title">Law stuff</h3>
+        <ul class="index">
+          <li><a class="item" href="projects/ny-wage-calculator/">
+            <span class="item-title">NY Unpaid Wage Estimator</span>
+            <span class="item-fact">NYC minimum wage is $17.00 an hour</span>
+            <span class="item-desc">Ballpark unpaid minimum wage, overtime, and liquidated damages under New York law.</span>
+          </a></li>
+          <li><a class="item" href="projects/claim-deadlines/">
+            <span class="item-title">Employment Claim Deadlines</span>
+            <span class="item-fact" data-fact="eeoc">Fired today? File with the EEOC by Sep 30, 2027</span>
+            <span class="item-desc">Enter a date and see the filing deadlines for federal, state, and city claims.</span>
+          </a></li>
+          <li><a class="item" href="projects/coverage-checker/">
+            <span class="item-title">Who Does This Law Cover?</span>
+            <span class="item-fact">Title VII starts at 15 employees</span>
+            <span class="item-desc">Enter an employer’s size and see which workplace laws likely apply.</span>
+          </a></li>
+          <li><a class="item" href="projects/protected-classes/">
+            <span class="item-title">Protected Classes, Side by Side</span>
+            <span class="item-fact">24 traits compared</span>
+            <span class="item-desc">What federal, New York State, and NYC law protect, compared trait by trait.</span>
+          </a></li>
+          <li><a class="item" href="projects/oath-explainer/">
+            <span class="item-title">TLC Cases at OATH, Explained</span>
+            <span class="item-fact">Appeals are due within 30 days</span>
+            <span class="item-desc">How Taxi and Limousine Commission cases move through the city’s tribunal.</span>
+          </a></li>
         </ul>
       </div>
     </div>
@@ -275,154 +262,84 @@
     <svg class="shore-edge" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 0 H1440 V40 C 1080 90 720 30 360 70 C 220 86 100 80 0 60Z" fill="#081f33"/>
     </svg>
-    <div class="wrap">
-      <h2 class="section-title">Resume</h2>
-
-      <div class="stats">
-        <div class="stat"><b>J.D. '28</b><span>Hofstra Law, full academic merit scholarship</span></div>
-        <a class="stat stat-link" href="#villanova" id="statVillanova"><b>Top 8</b><span>Villanova Pro Sports Negotiation Competition</span><em class="press-pill">In the news &darr;</em></a>
-        <div class="stat"><b>2</b><span>NYC Bar Association committees</span></div>
-        <div class="stat"><b>$25K</b><span>Raised in charity sponsorships</span></div>
+    <div class="wrap resume">
+      <div class="resume-top">
+        <h2 class="section-title">Resume</h2>
+        <button type="button" class="print-btn" id="printBtn">Print or save as PDF</button>
       </div>
 
       <div class="print-head" aria-hidden="true">
         <div class="ph-name">Neil Jacob</div>
-        <div class="ph-contact">njacob10@pride.hofstra.edu · njaco01.github.io/neiljacob</div>
+        <div class="ph-contact"><span>njacob10@pride.hofstra.edu</span><span>njaco01.github.io/neiljacob</span></div>
       </div>
 
-      <div class="resume-actions">
-        <button type="button" class="print-btn" id="printBtn">
-          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-          Print or save as PDF
-        </button>
-      </div>
+      <section class="r-section">
+        <h3 class="r-heading">Education</h3>
+        <details class="r-entry">
+          <summary><span class="r-org">Maurice A. Deane School of Law at Hofstra University</span><span class="r-date">J.D. expected May 2028</span><span class="r-role">Juris Doctor candidate, Hempstead, New York</span><span class="r-toggle" aria-hidden="true"></span></summary>
+          <div class="r-body"><p><b>Honors:</b> Dispute Resolution Society, Interscholastic Team; Full Academic Merit Scholarship</p><p><b>Activities:</b> Dispute Resolution Society, Internal Competitor and Member; Hofstra Trial Advocacy Association, Internal Competitor; South Asian Law Students Association; Hofstra Law Student Ambassador</p></div>
+        </details>
+        <details class="r-entry">
+          <summary><span class="r-org">University of Louisville</span><span class="r-date">August 2024</span><span class="r-role">B.S. in Political Science (Law and Public Policy), Louisville, Kentucky</span><span class="r-toggle" aria-hidden="true"></span></summary>
+          <div class="r-body"><p><b>Honors:</b> Dean’s List</p><p><b>Activities:</b> Spin for Steven; Pi Kappa Alpha Fraternity; Pre-Law Society</p></div>
+        </details>
+      </section>
 
-      <nav class="chips filters" aria-label="Filter resume">
-        <button class="on" data-filter="all">All</button>
-        <button data-filter="experience">Experience</button>
-        <button data-filter="education">Education</button>
-        <button data-filter="leadership">Leadership</button>
-        <button data-filter="honors">Honors</button>
-      </nav>
+      <section class="r-section">
+        <h3 class="r-heading">Experience</h3>
+        <details class="r-entry">
+          <summary><span class="r-org">New York City Taxi and Limousine Commission</span><span class="r-date">June – December 2026</span><span class="r-role">Legal Extern (fall 2026) and Legal Intern (summer 2026), Prosecution Department, Hearings Unit</span><span class="r-toggle" aria-hidden="true"></span></summary>
+          <div class="r-body"><ul><li>Assist with administrative enforcement actions against TLC licensees before judges at the Office of Administrative Trials and Hearings (OATH), regularly appearing opposite retained counsel and industry representatives.</li><li>Prepare consumer-complainant witnesses for direct examination and argue for sanctions ranging from monetary fines to license revocation, under attorney supervision.</li><li>Drafted an appeal to the OATH Appeals Unit from an adverse hearing decision. <a class="sample-link" href="mailto:njacob10@pride.hofstra.edu?subject=Writing%20sample%20request">Writing sample available on request.</a></li></ul></div>
+        </details>
+        <details class="r-entry">
+          <summary><span class="r-org">Long Beach Clean Up</span><span class="r-date">June 2025 – present</span><span class="r-role">Event Staff, Long Beach, New York</span><span class="r-toggle" aria-hidden="true"></span></summary>
+          <div class="r-body"><ul><li>Handle event operations for weekly community cleanup events, including setup, supply distribution to participating volunteers, and breakdown.</li><li>Assist with periodic special community projects organized by the group.</li></ul></div>
+        </details>
+        <details class="r-entry">
+          <summary><span class="r-org">Breakwater Import Group</span><span class="r-date">April 2023 – February 2025</span><span class="r-role">Founder, Louisville, Kentucky</span><span class="r-toggle" aria-hidden="true"></span></summary>
+          <div class="r-body"><ul><li>Founded an arbitrage business connecting overseas suppliers of finished home improvement products with local distributors.</li><li>Traveled to Pune and Chennai, India in July 2023 to meet with manufacturers and wholesalers.</li></ul></div>
+        </details>
+      </section>
 
-      <ol class="entries">
-        <li class="entry star" data-kind="honors" id="villanova">
-          <div class="when">Nov 2026</div>
-          <details class="ecard">
-            <summary>
-              <span class="badge k-honors" aria-hidden="true">VU</span>
-              <span class="etext"><span class="tag">Honors <span class="press-pill">In the news</span></span><span class="org">Villanova Pro Sports Negotiation Competition</span><span class="role">Quarterfinalist, top 8 teams · with Sophia Lamendola</span></span>
-              <span class="chev" aria-hidden="true"></span>
-            </summary>
-            <div class="more">
-              <figure class="clipping">
-                <span class="tape" aria-hidden="true"></span>
-                <div class="clip-masthead">From Hofstra Law News</div>
-                <div class="clip-date">November 23, 2026 · Students</div>
-                <h5 class="clip-head">Hofstra Law&rsquo;s Dispute Resolution Society Earns Strong Results in Recent Competitions</h5>
-                <blockquote class="clip-quote">&ldquo;Sophia Lamendola and Neil Jacob reached the quarterfinals, finishing among the top eight teams.&rdquo;</blockquote>
-                <figcaption class="clip-foot">By Danielle Collins Groner · <a href="https://lawnews.hofstra.edu/2026/11/23/hofstra-laws-dispute-resolution-society-earns-strong-results-in-recent-competitions/" target="_blank" rel="noopener">Read the full story &rarr;</a></figcaption>
-              </figure>
-            </div>
-          </details>
-        </li>
-        <li class="entry " data-kind="experience">
-          <div class="when">Jun – Dec 2026</div>
-          <details class="ecard">
-            <summary>
-              <span class="badge k-experience" aria-hidden="true">TLC</span>
-              <span class="etext"><span class="tag">Experience</span><span class="org">NYC Taxi and Limousine Commission</span><span class="role">Legal Extern (Sept – Dec 2026) and Legal Intern (Jun – Aug 2026), Prosecution Department – Hearings Unit</span></span>
-              <span class="chev" aria-hidden="true"></span>
-            </summary>
-            <div class="more"><ul><li>Assist with administrative enforcement actions against TLC licensees before judges at the Office of Administrative Trials and Hearings (OATH), regularly appearing opposite retained counsel and industry representatives.</li><li>Prepare consumer-complainant witnesses for direct examination and argue for sanctions ranging from monetary fines to license revocation, under attorney supervision.</li><li>Drafted an appeal to the OATH Appeals Unit from an adverse hearing decision. <a class="sample-link" href="mailto:njacob10@pride.hofstra.edu?subject=Writing%20sample%20request">Writing sample available on request.</a></li></ul></div>
-          </details>
-        </li>
-        <li class="entry " data-kind="leadership">
-          <div class="when">2026 – 2027</div>
-          <details class="ecard">
-            <summary>
-              <span class="badge k-leadership" aria-hidden="true">NYC</span>
-              <span class="etext"><span class="tag">Leadership</span><span class="org">New York City Bar Association</span><span class="role">Student Member, Antitrust and Trade Regulation Committee and Law Student Perspectives Committee</span></span>
-              <span class="chev" aria-hidden="true"></span>
-            </summary>
-            <div class="more"><ul><li>Appointed to committee terms involving reports, legislative commentary, briefs, continuing legal education programming, and public service projects affecting the legal profession.</li><li>Attend monthly committee meetings. Antitrust and Trade Regulation (Aug 2026 – Jul 2027); Law Student Perspectives (May 2026 – Jul 2027). Non-voting.</li></ul></div>
-          </details>
-        </li>
-        <li class="entry " data-kind="education">
-          <div class="when">2025 – 2028</div>
-          <details class="ecard">
-            <summary>
-              <span class="badge k-education" aria-hidden="true">HL</span>
-              <span class="etext"><span class="tag">Education</span><span class="org">Maurice A. Deane School of Law at Hofstra University</span><span class="role">J.D. Candidate, May 2028 · Hempstead, NY</span></span>
-              <span class="chev" aria-hidden="true"></span>
-            </summary>
-            <div class="more"><p><b>Honors:</b> Dispute Resolution Society, Interscholastic Team; Full Academic Merit Scholarship</p><p><b>Activities:</b> Dispute Resolution Society, Internal Competitor &amp; Member; Hofstra Trial Advocacy Association, Internal Competitor; South Asian Law Students Association; Hofstra Law Student Ambassador</p></div>
-          </details>
-        </li>
-        <li class="entry " data-kind="experience">
-          <div class="when">2025 – Present</div>
-          <details class="ecard">
-            <summary>
-              <span class="badge k-experience" aria-hidden="true">LBC</span>
-              <span class="etext"><span class="tag">Experience</span><span class="org">Long Beach Clean Up</span><span class="role">Event Staff · Long Beach, NY</span></span>
-              <span class="chev" aria-hidden="true"></span>
-            </summary>
-            <div class="more"><ul><li>Handle event operations for weekly community cleanup events, including setup, supply distribution to participating volunteers, and breakdown.</li><li>Assist with periodic special community projects organized by the group.</li></ul></div>
-          </details>
-        </li>
-        <li class="entry " data-kind="education">
-          <div class="when">Aug 2024</div>
-          <details class="ecard">
-            <summary>
-              <span class="badge k-education" aria-hidden="true">UofL</span>
-              <span class="etext"><span class="tag">Education</span><span class="org">University of Louisville</span><span class="role">B.S. in Political Science (Law and Public Policy) · Louisville, KY</span></span>
-              <span class="chev" aria-hidden="true"></span>
-            </summary>
-            <div class="more"><p><b>Honors:</b> Dean's List</p><p><b>Activities:</b> Spin for Steven; Pi Kappa Alpha Fraternity; Pre-Law Society</p></div>
-          </details>
-        </li>
-        <li class="entry " data-kind="experience">
-          <div class="when">2023 – 2025</div>
-          <details class="ecard">
-            <summary>
-              <span class="badge k-experience" aria-hidden="true">BIG</span>
-              <span class="etext"><span class="tag">Experience</span><span class="org">Breakwater Import Group</span><span class="role">Founder · Louisville, KY</span></span>
-              <span class="chev" aria-hidden="true"></span>
-            </summary>
-            <div class="more"><ul><li>Founded an arbitrage business connecting overseas suppliers of finished home improvement products with local distributors.</li><li>Traveled to Pune and Chennai, India in July 2023 to meet with manufacturers and wholesalers.</li></ul></div>
-          </details>
-        </li>
-        <li class="entry " data-kind="leadership">
-          <div class="when">2023</div>
-          <details class="ecard">
-            <summary>
-              <span class="badge k-leadership" aria-hidden="true">PLS</span>
-              <span class="etext"><span class="tag">Leadership</span><span class="org">University of Louisville Pre-Law Society</span><span class="role">President</span></span>
-              <span class="chev" aria-hidden="true"></span>
-            </summary>
-            <div class="more"><ul><li>Led bi-monthly meetings for 70+ pre-law students, presenting on application strategy and advising members on school selection.</li><li>Coordinated with Brandeis School of Law admissions personnel to host info sessions and Q&amp;A panels for chapter members.</li><li>Founded the organization's weekly LSAT study group.</li></ul></div>
-          </details>
-        </li>
-        <li class="entry " data-kind="leadership">
-          <div class="when">2020 – 2024</div>
-          <details class="ecard">
-            <summary>
-              <span class="badge k-leadership" aria-hidden="true">S4S</span>
-              <span class="etext"><span class="tag">Leadership</span><span class="org">Spin for Steven</span><span class="role">Head of Local Sponsorship · Louisville, KY</span></span>
-              <span class="chev" aria-hidden="true"></span>
-            </summary>
-            <div class="more"><ul><li>Raised sponsorship funds for the University of Louisville's largest independent student-run charity, founded in memory of Steven Vanover, a Louisville Pi Kappa Alpha brother.</li><li>Closed local-business sponsors through in-person pitches, door-to-door outreach, and phone calls; negotiated a recurring restaurant percentage-night partnership.</li><li>Brought in about $25,000 in sponsorships over four years, helping the event raise roughly $250,000 in that span.</li></ul></div>
-          </details>
-        </li>
-      </ol>
+      <section class="r-section">
+        <h3 class="r-heading">Competitions</h3>
+        <details class="r-entry r-star" id="villanova">
+          <summary><span class="r-org">Villanova Pro Sports Negotiation Competition</span><span class="r-date">November 2026</span><span class="r-role">Quarterfinalist (top eight teams), with Sophia Lamendola. Featured in Hofstra Law News.</span><span class="r-toggle" aria-hidden="true"></span></summary>
+          <div class="r-body"><figure class="clipping">
+              <span class="tape" aria-hidden="true"></span>
+              <div class="clip-masthead">From Hofstra Law News</div>
+              <div class="clip-date">November 23, 2026</div>
+              <h5 class="clip-head">Hofstra Law’s Dispute Resolution Society Earns Strong Results in Recent Competitions</h5>
+              <blockquote class="clip-quote">“Sophia Lamendola and Neil Jacob reached the quarterfinals, finishing among the top eight teams.”</blockquote>
+              <figcaption class="clip-foot">By Danielle Collins Groner. <a href="https://lawnews.hofstra.edu/2026/11/23/hofstra-laws-dispute-resolution-society-earns-strong-results-in-recent-competitions/" target="_blank" rel="noopener">Read the full story</a></figcaption>
+            </figure></div>
+        </details>
+      </section>
+
+      <section class="r-section">
+        <h3 class="r-heading">Leadership</h3>
+        <details class="r-entry">
+          <summary><span class="r-org">New York City Bar Association</span><span class="r-date">May 2026 – July 2027</span><span class="r-role">Student Member, Antitrust and Trade Regulation Committee and Law Student Perspectives Committee</span><span class="r-toggle" aria-hidden="true"></span></summary>
+          <div class="r-body"><ul><li>Appointed to committee terms involving reports, legislative commentary, briefs, continuing legal education programming, and public service projects affecting the legal profession.</li><li>Attend monthly committee meetings as a non-voting student member: Antitrust and Trade Regulation (August 2026 – July 2027) and Law Student Perspectives (May 2026 – July 2027).</li></ul></div>
+        </details>
+        <details class="r-entry">
+          <summary><span class="r-org">University of Louisville Pre-Law Society</span><span class="r-date">January – December 2023</span><span class="r-role">President</span><span class="r-toggle" aria-hidden="true"></span></summary>
+          <div class="r-body"><ul><li>Led bi-monthly meetings for 70+ pre-law students, presenting on application strategy and advising members on school selection.</li><li>Coordinated with Brandeis School of Law admissions personnel to host info sessions and Q&amp;A panels for chapter members.</li><li>Founded the organization’s weekly LSAT study group.</li></ul></div>
+        </details>
+        <details class="r-entry">
+          <summary><span class="r-org">Spin for Steven</span><span class="r-date">August 2020 – May 2024</span><span class="r-role">Head of Local Sponsorship, Louisville, Kentucky</span><span class="r-toggle" aria-hidden="true"></span></summary>
+          <div class="r-body"><ul><li>Raised sponsorship funds for the University of Louisville’s largest independent student-run charity, founded in memory of Steven Vanover, a Louisville Pi Kappa Alpha brother.</li><li>Closed local-business sponsors through in-person pitches, door-to-door outreach, and phone calls, and negotiated a recurring restaurant percentage-night partnership.</li><li>Brought in about $25,000 in sponsorships over four years, helping the event raise roughly $250,000 in that span.</li></ul></div>
+        </details>
+      </section>
     </div>
+
     <div class="wrap contact" id="contact">
-      <h3>Get in touch</h3>
-      <p>The best way to reach me is my school email. Writing samples are available on request.</p>
-      <a class="contact-btn" href="mailto:njacob10@pride.hofstra.edu">njacob10@pride.hofstra.edu</a>
+      <h3>Contact</h3>
+      <p>Email is the best way to reach me. Writing samples are available on request.</p>
+      <a class="contact-mail" href="mailto:njacob10@pride.hofstra.edu">njacob10@pride.hofstra.edu</a>
     </div>
     <footer class="foot">
-      <a href="#top">Back to the top ↑</a>
+      <a href="#top">Back to the top</a>
     </footer>
   </section>
 
@@ -664,41 +581,31 @@
       bubbleBox.appendChild(b);
     }
 
-    // ---- "In the news" stat opens the Villanova card with the clipping ----
-    document.getElementById('statVillanova').addEventListener('click', e => {
-      e.preventDefault();
-      const card = document.querySelector('#villanova details');
-      document.querySelectorAll('.filters button')[0].click();
-      card.open = true;
-      document.getElementById('villanova').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
-
     // ---- Print / save resume as PDF: open every entry, show everything, then restore ----
     let printState = null;
     function beforePrint() {
-      const ds = [...document.querySelectorAll('.entries details')];
-      printState = { open: ds.map(d => d.open), hidden: [...document.querySelectorAll('.entries .entry.hidden')] };
+      const ds = [...document.querySelectorAll('.resume details')];
+      printState = { open: ds.map(d => d.open) };
       ds.forEach(d => d.open = true);
-      printState.hidden.forEach(li => li.classList.remove('hidden'));
     }
     function afterPrint() {
       if (!printState) return;
-      document.querySelectorAll('.entries details').forEach((d, i) => d.open = printState.open[i]);
-      printState.hidden.forEach(li => li.classList.add('hidden'));
+      document.querySelectorAll('.resume details').forEach((d, i) => d.open = printState.open[i]);
       printState = null;
     }
     window.addEventListener('beforeprint', beforePrint);
     window.addEventListener('afterprint', afterPrint);
     document.getElementById('printBtn').addEventListener('click', () => window.print());
 
-    // ---- Resume filter ----
-    const filterBtns = document.querySelectorAll('.filters button');
-    const items = document.querySelectorAll('.entries .entry');
-    filterBtns.forEach(btn => btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.toggle('on', b === btn));
-      const f = btn.dataset.filter;
-      items.forEach(li => li.classList.toggle('hidden', f !== 'all' && li.dataset.kind !== f));
-    }));
+    // ---- Live facts on the project list ----
+    (() => {
+      const ny = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
+      const day = Math.floor((Date.parse(ny) - Date.parse('2026-12-04')) / 864e5) + 1;
+      document.querySelectorAll('[data-fact="dive"]').forEach(e => e.textContent = `Today’s dive is #${day}`);
+      document.querySelectorAll('[data-fact="set"]').forEach(e => e.textContent = `Today’s set is #${day}`);
+      const due = new Date(Date.parse(ny) + 300 * 864e5).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
+      document.querySelectorAll('[data-fact="eeoc"]').forEach(e => e.textContent = `Fired today? File with the EEOC by ${due}`);
+    })();
   </script>
 </body>
 </html>

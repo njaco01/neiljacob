@@ -20,3 +20,7 @@ This is Neil's personal site: a hub for small side projects that run in the brow
 - Link previews: og.png at the root, and og:image/og:url tags use absolute URLs on njaco01.github.io/neiljacob.
   When the custom domain goes live, update those URLs in every page.
 - The resume prints cleanly (Print or save as PDF button); print styles live at the bottom of home.css.
+- Design system (Dec 2026 refresh): Libre Caslon (headings; self-hosted in /fonts) + Public Sans (body).
+  Palette: ink #12324a, deep water #0a2234, sea-foam paper #eef3f0, sun #f2b84b (sparing accent), sea glass #3f7d70.
+  Avoid generic tells: no all-caps eyebrow labels, no middle-dot meta strings, no arrows tacked onto links,
+  no big-number stat tiles, no identical rounded cards for lists. Pre-refresh version: commit d346471.
