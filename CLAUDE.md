@@ -24,3 +24,4 @@ This is Neil's personal site: a hub for small side projects that run in the brow
   Palette: ink #12324a, deep water #0a2234, sea-foam paper #eef3f0, sun #f2b84b (sparing accent), sea glass #3f7d70.
   Avoid generic tells: no all-caps eyebrow labels, no middle-dot meta strings, no arrows tacked onto links,
   no big-number stat tiles, no identical rounded cards for lists. Pre-refresh version: commit d346471.
+- Cache busting: every local CSS/JS link carries ?v=VERSION. Bump it in all pages whenever CSS or JS changes, or visitors may see new HTML with old styles (GitHub Pages caches files ~10 minutes).
