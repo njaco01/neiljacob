@@ -95,9 +95,10 @@ html { scroll-behavior: smooth; }
 @keyframes bob { 50% { transform: translateY(5px); } }
 
 /* ---------- Scene switch (beach / Manhattan) ---------- */
-.hero:not(.scene-city) .city-only { display: none; }
-.hero.scene-city .beach-only { display: none; }
-.hero.scene-city .tint { display: none; }
+.hero:not([data-scene="beach"]) .beach-only,
+.hero:not([data-scene="city"]) .city-only,
+.hero:not([data-scene="derby"]) .derby-only,
+.hero:not([data-scene="beach"]) .tint { display: none; }
 .scene-toggle {
   position: absolute; right: 18px; top: 16px; z-index: 3; display: flex; padding: 3px; gap: 2px;
   border-radius: 999px; background: rgba(255,255,255,.35); backdrop-filter: blur(6px);
@@ -111,6 +112,12 @@ html { scroll-behavior: smooth; }
 .hero.dark .scene-toggle { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.25); }
 .hero.dark .scene-toggle button { color: #dfe7ff; }
 .hero.dark .scene-toggle button.on { background: rgba(255,255,255,.22); color: #fff; }
+@media (max-width: 560px) {
+  .clock { left: 0; right: 0; margin: 0 auto; width: max-content; max-width: calc(100% - 32px); text-align: center; top: 14px; }
+  .scene-toggle { left: 0; right: 0; margin: 0 auto; width: max-content; top: 46px; }
+  .scene-toggle button { padding: 5px 10px; }
+  .hero-text { top: 23%; }
+}
 
 
 /* ---------- Projects: under the water ---------- */
@@ -265,3 +272,26 @@ details[open] .clipping { animation: drop .45s cubic-bezier(.2,.9,.3,1.2); }
   .r-star .r-org::after { display: none; }
   a { color: inherit; text-decoration: none; }
 }
+
+/* ---------- Weather ---------- */
+.wx-clouds { opacity: 0; transition: opacity 2s; }
+.overcast { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 2s, background 2s; }
+.precip { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.fog {
+  --fog: #dfe5ea;
+  position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 2s;
+  background: linear-gradient(transparent 22%, color-mix(in srgb, var(--fog) 45%, transparent) 50%, color-mix(in srgb, var(--fog) 80%, transparent) 100%);
+}
+.fog::before, .fog::after {
+  content: ""; position: absolute; left: -20%; right: -20%; top: 35%; bottom: 0;
+  background: radial-gradient(ellipse 30% 18% at 25% 60%, var(--fog), transparent 70%),
+              radial-gradient(ellipse 35% 20% at 70% 45%, var(--fog), transparent 70%),
+              radial-gradient(ellipse 25% 14% at 50% 80%, var(--fog), transparent 70%);
+  opacity: .7; animation: fogdrift 40s ease-in-out infinite alternate;
+}
+.fog::after { top: 20%; opacity: .5; animation-duration: 60s; animation-direction: alternate-reverse; }
+@keyframes fogdrift { to { transform: translateX(10%); } }
+@media (prefers-reduced-motion: reduce) { .fog::before, .fog::after { animation: none; } }
+.foot .credit { margin: 10px 0 0; font-size: .78rem; color: var(--mist); }
+.foot .credit a { color: var(--mist); font-size: inherit; }

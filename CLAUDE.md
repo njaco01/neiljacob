@@ -15,7 +15,12 @@ This is Neil's personal site: a hub for small side projects that run in the brow
 - Law Stuff tools share `/projects/law-tools.css`. Every legal tool must cite sources, show a "last checked" date,
   and say it's general information, not legal advice. Re-verify rates and deadlines before changing them.
 - Deep Dicta and Sufficient Depth share `projects/deep-dicta/engine.js`; each has its own `data.js`.
-- Homepage hero has two scenes (beach, Manhattan) that share the sky/sun/moon time-of-day code; the city is drawn by script in index.html.
+- Homepage hero has three scenes (Long Beach, Manhattan, Churchill Downs) that share the sky/sun/moon time-of-day code.
+  The city and the racetrack are drawn by script in index.html; each scene has its own lat/lon in SCENES (Churchill Downs
+  uses Louisville sun times). Preview with ?scene=beach|city|derby and ?t=HH:MM.
+- Live weather comes from Open-Meteo (free, no key, attribution required: keep the footer credit). It is per scene,
+  cached 15 minutes in sessionStorage, and fails quietly to just the time. Preview with ?wx=clear|cloudy|overcast|fog|drizzle|rain|heavy|snow|storm.
+- 404.html is the message-in-a-bottle page. It is self-contained and sets <base> by script so links work at any depth.
 - Every page links /favicon.svg and /analytics.js (GoatCounter; off until a code is set in analytics.js).
 - Link previews: og.png at the root, and og:image/og:url tags use absolute URLs on njaco01.github.io/neiljacob.
   When the custom domain goes live, update those URLs in every page.
