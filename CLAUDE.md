@@ -1,0 +1,13 @@
+# Site rules
+
+This is Neil's personal site: a hub for small side projects that run in the browser.
+
+- Static site only: plain HTML/CSS/JS. No build step, no frameworks or npm unless Neil asks.
+- Every project lives in `projects/<name>/` with its own `index.html`, and links back to the homepage.
+- Add each new project to the homepage list with a one-line description.
+- Shared look lives in `/styles.css`; project-specific styles go inside the project.
+- Use RELATIVE links only (`projects/x/`, `../../styles.css`), never ones starting with `/`.
+  The site is currently served from a subpath (njaco01.github.io/neiljacob/) and will later move
+  to a custom domain at the root; relative links work in both places.
+- Everything must work on phones as well as desktop browsers.
+- Commit with a clear message after each finished change and push to `main`; pushing publishes the site.
