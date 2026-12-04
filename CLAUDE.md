@@ -6,7 +6,7 @@ This is Neil's personal site: a hub for small side projects that run in the brow
 - Every project lives in `projects/<name>/` with its own `index.html`, and links back to the homepage.
 - Add each new project to the homepage list with a one-line description.
 - Shared look lives in `/styles.css`; homepage-only styles live in `/home.css`; project-specific styles go inside the project.
-- Homepage: projects are grouped by category (Games, Legal Tools); add new projects to the right category, and add a chip + section for any new category.
+- Homepage: projects are grouped by category (Games, Law Stuff); add new projects to the right category, and add a chip + section for any new category.
 - Use RELATIVE links only (`projects/x/`, `../../styles.css`), never ones starting with `/`.
   The site is currently served from a subpath (njaco01.github.io/neiljacob/) and will later move
   to a custom domain at the root; relative links work in both places.
@@ -15,3 +15,4 @@ This is Neil's personal site: a hub for small side projects that run in the brow
 - Law Stuff tools share `/projects/law-tools.css`. Every legal tool must cite sources, show a "last checked" date,
   and say it's general information, not legal advice. Re-verify rates and deadlines before changing them.
 - Deep Dicta and Sufficient Depth share `projects/deep-dicta/engine.js`; each has its own `data.js`.
+- Homepage hero has two scenes (beach, Manhattan) that share the sky/sun/moon time-of-day code; the city is drawn by script in index.html.

@@ -153,43 +153,62 @@ html { scroll-behavior: smooth; }
 }
 .shore .chips button.on { background: #10324a; color: #f4e6c8; border-color: #10324a; }
 
-.timeline { list-style: none; padding: 0; margin: 28px 0 0; border-left: 2px solid #d8c294; }
-.timeline li {
-  position: relative; padding: 4px 0 26px 26px;
-  transition: opacity .25s, transform .25s;
-}
-.timeline li::before {
-  content: ""; position: absolute; left: -7px; top: 10px;
-  width: 12px; height: 12px; border-radius: 50%;
-  background: #f4e6c8; border: 2px solid #10324a;
-}
-.timeline li.hidden { display: none; }
-.timeline h4 { margin: 4px 0 2px; font-size: 1.1rem; }
-.timeline p { margin: 0; color: #5c4a2a; }
-.tag {
-  font-size: .7rem; text-transform: uppercase; letter-spacing: .12em; color: #a0783a; font-weight: 600;
-}
-
 .foot { text-align: center; padding: 30px 0 50px; }
 .foot a { color: #10324a; font-size: .9rem; }
 
-/* Expandable resume entries */
-.shore .hint { color: #8a7346; font-size: .85rem; margin: 14px 0 0; }
-.timeline details summary { list-style: none; cursor: pointer; padding-right: 28px; position: relative; }
-.timeline details summary::-webkit-details-marker { display: none; }
-.timeline details summary::after {
-  content: "+"; position: absolute; right: 0; top: 18px;
-  font-size: 1.3rem; color: #a0783a; transition: transform .2s;
+/* ---------- Resume ---------- */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 6px 0 26px; }
+@media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+.stat {
+  background: #fffaf0; border: 1px solid #e6d3a8; border-radius: 14px; padding: 16px 14px;
+  box-shadow: 0 1px 0 rgba(160,120,58,.08);
 }
-.timeline details[open] summary::after { transform: rotate(45deg); }
-.timeline summary:hover h4 { color: #1f5f8b; }
-.timeline .more { margin-top: 10px; color: #3d3220; font-size: .95rem; }
-.timeline .more p { color: #3d3220; margin: 0 0 6px; }
-.timeline .more ul { margin: 0; padding-left: 18px; }
-.timeline .more li { padding: 0 0 6px; }
-.timeline .more li::before { display: none; }
-.timeline li.highlight::before { background: #f2b544; border-color: #a0783a; }
+.stat b { display: block; font-size: 1.7rem; line-height: 1.1; color: #10324a; letter-spacing: -.02em; }
+.stat span { display: block; font-size: .82rem; color: #6b5532; margin-top: 4px; line-height: 1.35; }
 
+.entries { list-style: none; padding: 0; margin: 22px 0 0; position: relative; }
+.entries::before { content: ""; position: absolute; left: 129px; top: 8px; bottom: 8px; width: 2px; background: #e2cd9e; }
+.entry { display: grid; grid-template-columns: 112px 1fr; gap: 34px; padding: 0 0 14px; position: relative; }
+.entry.hidden { display: none; }
+.entry::before {
+  content: ""; position: absolute; left: 123px; top: 24px; width: 14px; height: 14px; border-radius: 50%;
+  background: #f4e6c8; border: 3px solid var(--k, #10324a); box-sizing: border-box;
+}
+.entry .when { text-align: right; font-size: .8rem; font-weight: 600; color: #8a6a35; padding-top: 22px; letter-spacing: .02em; }
+.ecard {
+  background: #fffaf0; border: 1px solid #e6d3a8; border-radius: 14px; overflow: hidden;
+  transition: box-shadow .2s, border-color .2s;
+}
+.ecard:hover { border-color: #d4b77a; box-shadow: 0 6px 18px rgba(16,50,74,.08); }
+.ecard summary, .ecard .summary { display: flex; align-items: center; gap: 14px; padding: 14px 16px; list-style: none; }
+.ecard summary { cursor: pointer; }
+.ecard summary::-webkit-details-marker { display: none; }
+.badge {
+  flex: none; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center;
+  font-size: .72rem; font-weight: 800; letter-spacing: .02em; color: #fff; background: var(--k);
+}
+.etext { flex: 1; min-width: 0; }
+.etext .tag { display: block; font-size: .68rem; text-transform: uppercase; letter-spacing: .12em; color: var(--k); font-weight: 700; }
+.etext .org { display: block; font-weight: 700; font-size: 1.02rem; color: #1c1c1a; margin: 1px 0; }
+.etext .role { display: block; font-size: .9rem; color: #5c4a2a; }
+.chev { flex: none; width: 10px; height: 10px; border-right: 2px solid #a0783a; border-bottom: 2px solid #a0783a; transform: rotate(45deg); margin: 0 4px 4px; transition: transform .2s; }
+.ecard[open] .chev { transform: rotate(-135deg); margin-bottom: -4px; }
+.ecard .more { padding: 0 18px 16px 76px; color: #3d3220; font-size: .93rem; }
+.ecard .more p { margin: 0 0 6px; color: #3d3220; }
+.ecard .more ul { margin: 0; padding-left: 18px; }
+.ecard .more li { margin-bottom: 6px; }
+.entry[data-kind="experience"] { --k: #1f5f8b; }
+.entry[data-kind="education"]  { --k: #2a8a77; }
+.entry[data-kind="leadership"] { --k: #b5762a; }
+.entry[data-kind="honors"]     { --k: #c9952b; }
+.entry.star .ecard { background: linear-gradient(135deg, #fff6dc, #fffaf0 60%); border-color: #e5c370; }
+@media (max-width: 640px) {
+  .entries::before { left: 7px; }
+  .entry { grid-template-columns: 1fr; gap: 4px; padding-left: 26px; }
+  .entry::before { left: 1px; top: 4px; }
+  .entry .when { text-align: left; padding-top: 0; }
+  .ecard .more { padding-left: 18px; }
+}
 /* Contact */
 .contact { padding-top: 0 !important; padding-bottom: 10px !important; }
 .contact h3 { margin: 10px 0 4px; font-size: 1.3rem; }
@@ -199,3 +218,21 @@ html { scroll-behavior: smooth; }
   background: #10324a; color: #f4e6c8; padding: 10px 20px; border-radius: 999px;
 }
 .contact-btn:hover { background: #1f5f8b; }
+
+/* ---------- Scene switch (beach / Manhattan) ---------- */
+.hero:not(.scene-city) .city-only { display: none; }
+.hero.scene-city .beach-only { display: none; }
+.hero.scene-city .tint { display: none; }
+.scene-toggle {
+  position: absolute; right: 18px; top: 16px; z-index: 3; display: flex; padding: 3px; gap: 2px;
+  border-radius: 999px; background: rgba(255,255,255,.35); backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,.6);
+}
+.scene-toggle button {
+  font: inherit; font-size: .78rem; font-weight: 600; border: 0; cursor: pointer;
+  padding: 5px 12px; border-radius: 999px; background: transparent; color: #1f4a66;
+}
+.scene-toggle button.on { background: rgba(255,255,255,.85); color: #10324a; }
+.hero.dark .scene-toggle { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.25); }
+.hero.dark .scene-toggle button { color: #dfe7ff; }
+.hero.dark .scene-toggle button.on { background: rgba(255,255,255,.22); color: #fff; }

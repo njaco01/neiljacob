@@ -62,8 +62,9 @@
       </svg>
     </div>
 
+    <!-- ===== Beach scene ===== -->
     <!-- far sea -->
-    <div class="layer" data-speed="0.38">
+    <div class="layer beach-only" data-speed="0.38">
       <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <defs>
           <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
@@ -83,7 +84,7 @@
     </div>
 
     <!-- mid waves -->
-    <div class="layer wide" data-speed="0.22">
+    <div class="layer wide beach-only" data-speed="0.22">
       <svg viewBox="0 0 1728 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" class="sway">
         <path fill="#2a84b0" d="M0 640 Q 72 620 144 640 T 288 640 T 432 640 T 576 640 T 720 640 T 864 640 T 1008 640 T 1152 640 T 1296 640 T 1440 640 T 1584 640 T 1728 640 V900 H0Z"/>
         <path fill="#3aa0c8" d="M0 712 Q 96 688 192 712 T 384 712 T 576 712 T 768 712 T 960 712 T 1152 712 T 1344 712 T 1536 712 T 1728 712 V900 H0Z"/>
@@ -92,7 +93,7 @@
     </div>
 
     <!-- sand foreground (moves with the page) -->
-    <div class="layer" data-speed="0">
+    <div class="layer beach-only" data-speed="0">
       <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <path fill="#e9cf98" d="M0 790 C 380 742 820 792 1440 730 V900 H0Z"/>
         <path fill="#f4dfb1" d="M0 812 C 420 770 860 812 1440 758 V900 H0Z"/>
@@ -107,9 +108,61 @@
       </svg>
     </div>
 
+
+    <!-- ===== Manhattan scene (buildings are drawn by script) ===== -->
+    <div class="layer city-only" data-speed="0.45">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <g transform="translate(0 640) scale(1 .66) translate(0 -640)"><g id="cityFar"></g></g>
+      </svg>
+    </div>
+    <div class="layer city-only" data-speed="0.3">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <g transform="translate(0 640) scale(1 .66) translate(0 -640)">
+          <g id="cityMid"></g>
+          <g id="winDay" fill="#dcebf6"></g>
+          <g id="winLit" fill="#ffd98a"></g>
+        </g>
+      </svg>
+    </div>
+    <div class="layer city-only" data-speed="0.16">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="river" x1="0" y1="0" x2="0" y2="1">
+            <stop id="riverTop" offset="0%" stop-color="#4f86a8"/>
+            <stop id="riverBot" offset="100%" stop-color="#2a5d80"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="638" width="1440" height="262" fill="url(#river)"/>
+        <g id="glint2" fill="#ffe9b8" opacity=".5">
+          <rect x="800" y="652" width="70" height="3" rx="1.5"/>
+          <rect x="812" y="668" width="48" height="3" rx="1.5"/>
+          <rect x="822" y="686" width="28" height="2" rx="1"/>
+        </g>
+        <g id="riverLights" fill="#ffd98a"></g>
+        <g fill="none" stroke="#e8f4ff" stroke-opacity=".35" stroke-width="2" class="sway">
+          <path d="M60 700 h60 M300 724 h90 M560 706 h50 M980 716 h80 M1240 702 h60 M150 760 h70 M760 752 h90 M1120 770 h70"/>
+        </g>
+      </svg>
+    </div>
+    <div class="layer city-only" data-speed="0">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <rect id="walk" x="0" y="800" width="1440" height="100" fill="#8f9aa3"/>
+        <rect id="walkEdge" x="0" y="796" width="1440" height="8" fill="#6c7882"/>
+        <g id="rail" stroke="#33414d" stroke-width="3" fill="none">
+          <path d="M0 770 H1440 M0 786 H1440"/>
+        </g>
+        <g id="posts" stroke="#33414d" stroke-width="3"></g>
+        <g id="lamps"></g>
+      </svg>
+    </div>
+
     <div class="tint" id="tint"></div>
 
     <div class="clock" id="clock" data-fade></div>
+    <div class="scene-toggle" data-fade role="group" aria-label="Choose scene">
+      <button type="button" data-scene="beach" class="on">Beach</button>
+      <button type="button" data-scene="city">Manhattan</button>
+    </div>
 
     <div class="hero-text" data-fade>
       <h1>Neil Jacob</h1>
@@ -144,15 +197,15 @@
         <h3>Games</h3>
         <ul class="cards">
           <li>
-            <a class="card" href="projects/reaction-test/">
-              <span class="card-title">Reaction Test</span>
-              <span class="card-desc">Click when the screen turns green. See how fast you are.</span>
-            </a>
-          </li>
-          <li>
             <a class="card" href="projects/deep-dicta/">
               <span class="card-title">Deep Dicta</span>
               <span class="card-desc">A daily law school trivia dive. The rarer your answer, the deeper you go.</span>
+            </a>
+          </li>
+          <li>
+            <a class="card" href="projects/sufficient-depth/">
+              <span class="card-title">Sufficient Depth</span>
+              <span class="card-desc">The LSAT edition of Deep Dicta: question types, reasoning flaws, and logic words, with a study note for each answer.</span>
             </a>
           </li>
         </ul>
@@ -173,12 +226,6 @@
               <span class="card-desc">Enter a date and see the filing deadlines for federal, New York State, and NYC employment claims.</span>
             </a>
           </li>
-          <li>
-            <a class="card" href="projects/sufficient-depth/">
-              <span class="card-title">Sufficient Depth</span>
-              <span class="card-desc">The LSAT edition of Deep Dicta: question types, reasoning flaws, and logic words, with a study note for each answer.</span>
-            </a>
-          </li>
         </ul>
       </div>
     </div>
@@ -192,146 +239,117 @@
     <div class="wrap">
       <h2 class="section-title">Resume</h2>
 
+      <div class="stats">
+        <div class="stat"><b>J.D. '28</b><span>Hofstra Law, full academic merit scholarship</span></div>
+        <div class="stat"><b>Top 8</b><span>Villanova Pro Sports Negotiation Competition</span></div>
+        <div class="stat"><b>2</b><span>NYC Bar Association committees</span></div>
+        <div class="stat"><b>$25K</b><span>Raised in charity sponsorships</span></div>
+      </div>
+
       <nav class="chips filters" aria-label="Filter resume">
         <button class="on" data-filter="all">All</button>
-        <button data-filter="education">Education</button>
         <button data-filter="experience">Experience</button>
+        <button data-filter="education">Education</button>
         <button data-filter="leadership">Leadership</button>
         <button data-filter="honors">Honors</button>
       </nav>
-      <p class="hint">Tap any entry for details.</p>
 
-      <ol class="timeline">
-        <li data-kind="honors" class="highlight">
-          <span class="tag">Honors · Nov 2026</span>
-          <h4>Villanova Pro Sports Negotiation Competition</h4>
-          <p>Top 8 finish</p>
-        </li>
-
-        <li data-kind="experience">
-          <details>
-            <summary>
-              <span class="tag">Experience · Jun 2026 – Dec 2026</span>
-              <h4>New York City Taxi and Limousine Commission</h4>
-              <p>Legal Extern (Sept – Dec 2026) and Legal Intern (Jun – Aug 2026), Prosecution Department – Hearings Unit</p>
-            </summary>
-            <div class="more">
-              <ul>
-                <li>Assist with administrative enforcement actions against TLC licensees before judges at the Office of Administrative Trials and Hearings (OATH), regularly appearing opposite retained counsel and industry representatives.</li>
-                <li>Prepare consumer-complainant witnesses for direct examination and argue for sanctions ranging from monetary fines to license revocation, under attorney supervision.</li>
-                <li>Will draft an appellate brief from an adverse OATH determination.</li>
-              </ul>
+      <ol class="entries">
+        <li class="entry star" data-kind="honors">
+          <div class="when">Nov 2026</div>
+          <div class="ecard">
+            <div class="summary">
+              <span class="badge k-honors" aria-hidden="true">VU</span>
+              <span class="etext"><span class="tag">Honors</span><span class="org">Villanova Pro Sports Negotiation Competition</span><span class="role">Top 8 finish</span></span>
             </div>
+          </div>
+        </li>
+        <li class="entry " data-kind="experience">
+          <div class="when">Jun – Dec 2026</div>
+          <details class="ecard">
+            <summary>
+              <span class="badge k-experience" aria-hidden="true">TLC</span>
+              <span class="etext"><span class="tag">Experience</span><span class="org">NYC Taxi and Limousine Commission</span><span class="role">Legal Extern (Sept – Dec 2026) and Legal Intern (Jun – Aug 2026), Prosecution Department – Hearings Unit</span></span>
+              <span class="chev" aria-hidden="true"></span>
+            </summary>
+            <div class="more"><ul><li>Assist with administrative enforcement actions against TLC licensees before judges at the Office of Administrative Trials and Hearings (OATH), regularly appearing opposite retained counsel and industry representatives.</li><li>Prepare consumer-complainant witnesses for direct examination and argue for sanctions ranging from monetary fines to license revocation, under attorney supervision.</li><li>Will draft an appellate brief from an adverse OATH determination.</li></ul></div>
           </details>
         </li>
-
-        <li data-kind="leadership">
-          <details>
+        <li class="entry " data-kind="leadership">
+          <div class="when">2026 – 2027</div>
+          <details class="ecard">
             <summary>
-              <span class="tag">Leadership · May 2026 – Jul 2027</span>
-              <h4>New York City Bar Association</h4>
-              <p>Student Member, Antitrust and Trade Regulation Committee and Law Student Perspectives Committee</p>
+              <span class="badge k-leadership" aria-hidden="true">NYC</span>
+              <span class="etext"><span class="tag">Leadership</span><span class="org">New York City Bar Association</span><span class="role">Student Member, Antitrust and Trade Regulation Committee and Law Student Perspectives Committee</span></span>
+              <span class="chev" aria-hidden="true"></span>
             </summary>
-            <div class="more">
-              <ul>
-                <li>Appointed to committee terms involving reports, legislative commentary, briefs, continuing legal education programming, and public service projects affecting the legal profession.</li>
-                <li>Attend monthly committee meetings. Antitrust and Trade Regulation (Aug 2026 – Jul 2027); Law Student Perspectives (May 2026 – Jul 2027). Non-voting.</li>
-              </ul>
-            </div>
+            <div class="more"><ul><li>Appointed to committee terms involving reports, legislative commentary, briefs, continuing legal education programming, and public service projects affecting the legal profession.</li><li>Attend monthly committee meetings. Antitrust and Trade Regulation (Aug 2026 – Jul 2027); Law Student Perspectives (May 2026 – Jul 2027). Non-voting.</li></ul></div>
           </details>
         </li>
-
-        <li data-kind="education">
-          <details>
+        <li class="entry " data-kind="education">
+          <div class="when">2025 – 2028</div>
+          <details class="ecard">
             <summary>
-              <span class="tag">Education · J.D. expected May 2028</span>
-              <h4>Maurice A. Deane School of Law at Hofstra University</h4>
-              <p>Juris Doctor Candidate · Hempstead, NY</p>
+              <span class="badge k-education" aria-hidden="true">HL</span>
+              <span class="etext"><span class="tag">Education</span><span class="org">Maurice A. Deane School of Law at Hofstra University</span><span class="role">J.D. Candidate, May 2028 · Hempstead, NY</span></span>
+              <span class="chev" aria-hidden="true"></span>
             </summary>
-            <div class="more">
-              <p><b>Honors:</b> Dispute Resolution Society, Interscholastic Team; Full Academic Merit Scholarship</p>
-              <p><b>Activities:</b> Dispute Resolution Society, Internal Competitor &amp; Member; Hofstra Trial Advocacy Association, Internal Competitor; South Asian Law Students Association; Hofstra Law Student Ambassador</p>
-            </div>
+            <div class="more"><p><b>Honors:</b> Dispute Resolution Society, Interscholastic Team; Full Academic Merit Scholarship</p><p><b>Activities:</b> Dispute Resolution Society, Internal Competitor &amp; Member; Hofstra Trial Advocacy Association, Internal Competitor; South Asian Law Students Association; Hofstra Law Student Ambassador</p></div>
           </details>
         </li>
-
-        <li data-kind="experience">
-          <details>
+        <li class="entry " data-kind="experience">
+          <div class="when">2025 – Present</div>
+          <details class="ecard">
             <summary>
-              <span class="tag">Experience · Jun 2025 – Present</span>
-              <h4>Long Beach Clean Up</h4>
-              <p>Event Staff · Long Beach, NY</p>
+              <span class="badge k-experience" aria-hidden="true">LBC</span>
+              <span class="etext"><span class="tag">Experience</span><span class="org">Long Beach Clean Up</span><span class="role">Event Staff · Long Beach, NY</span></span>
+              <span class="chev" aria-hidden="true"></span>
             </summary>
-            <div class="more">
-              <ul>
-                <li>Handle event operations for weekly community cleanup events, including setup, supply distribution to participating volunteers, and breakdown.</li>
-                <li>Assist with periodic special community projects organized by the group.</li>
-              </ul>
-            </div>
+            <div class="more"><ul><li>Handle event operations for weekly community cleanup events, including setup, supply distribution to participating volunteers, and breakdown.</li><li>Assist with periodic special community projects organized by the group.</li></ul></div>
           </details>
         </li>
-
-        <li data-kind="education">
-          <details>
+        <li class="entry " data-kind="education">
+          <div class="when">Aug 2024</div>
+          <details class="ecard">
             <summary>
-              <span class="tag">Education · Aug 2024</span>
-              <h4>University of Louisville</h4>
-              <p>B.S. in Political Science (Law and Public Policy) · Louisville, KY</p>
+              <span class="badge k-education" aria-hidden="true">UofL</span>
+              <span class="etext"><span class="tag">Education</span><span class="org">University of Louisville</span><span class="role">B.S. in Political Science (Law and Public Policy) · Louisville, KY</span></span>
+              <span class="chev" aria-hidden="true"></span>
             </summary>
-            <div class="more">
-              <p><b>Honors:</b> Dean's List</p>
-              <p><b>Activities:</b> Spin for Steven; Pi Kappa Alpha Fraternity; Pre-Law Society</p>
-            </div>
+            <div class="more"><p><b>Honors:</b> Dean's List</p><p><b>Activities:</b> Spin for Steven; Pi Kappa Alpha Fraternity; Pre-Law Society</p></div>
           </details>
         </li>
-
-        <li data-kind="experience">
-          <details>
+        <li class="entry " data-kind="experience">
+          <div class="when">2023 – 2025</div>
+          <details class="ecard">
             <summary>
-              <span class="tag">Experience · Apr 2023 – Feb 2025</span>
-              <h4>Breakwater Import Group</h4>
-              <p>Founder · Louisville, KY</p>
+              <span class="badge k-experience" aria-hidden="true">BIG</span>
+              <span class="etext"><span class="tag">Experience</span><span class="org">Breakwater Import Group</span><span class="role">Founder · Louisville, KY</span></span>
+              <span class="chev" aria-hidden="true"></span>
             </summary>
-            <div class="more">
-              <ul>
-                <li>Founded an arbitrage business connecting overseas suppliers of finished home improvement products with local distributors.</li>
-                <li>Traveled to Pune and Chennai, India in July 2023 to meet with manufacturers and wholesalers.</li>
-              </ul>
-            </div>
+            <div class="more"><ul><li>Founded an arbitrage business connecting overseas suppliers of finished home improvement products with local distributors.</li><li>Traveled to Pune and Chennai, India in July 2023 to meet with manufacturers and wholesalers.</li></ul></div>
           </details>
         </li>
-
-        <li data-kind="leadership">
-          <details>
+        <li class="entry " data-kind="leadership">
+          <div class="when">2023</div>
+          <details class="ecard">
             <summary>
-              <span class="tag">Leadership · Jan 2023 – Dec 2023</span>
-              <h4>University of Louisville Pre-Law Society</h4>
-              <p>President</p>
+              <span class="badge k-leadership" aria-hidden="true">PLS</span>
+              <span class="etext"><span class="tag">Leadership</span><span class="org">University of Louisville Pre-Law Society</span><span class="role">President</span></span>
+              <span class="chev" aria-hidden="true"></span>
             </summary>
-            <div class="more">
-              <ul>
-                <li>Led bi-monthly meetings for 70+ pre-law students, presenting on application strategy and advising members on school selection.</li>
-                <li>Coordinated with Brandeis School of Law admissions personnel to host info sessions and Q&amp;A panels for chapter members.</li>
-                <li>Founded the organization's weekly LSAT study group.</li>
-              </ul>
-            </div>
+            <div class="more"><ul><li>Led bi-monthly meetings for 70+ pre-law students, presenting on application strategy and advising members on school selection.</li><li>Coordinated with Brandeis School of Law admissions personnel to host info sessions and Q&amp;A panels for chapter members.</li><li>Founded the organization's weekly LSAT study group.</li></ul></div>
           </details>
         </li>
-
-        <li data-kind="leadership">
-          <details>
+        <li class="entry " data-kind="leadership">
+          <div class="when">2020 – 2024</div>
+          <details class="ecard">
             <summary>
-              <span class="tag">Leadership · Aug 2020 – May 2024</span>
-              <h4>Spin for Steven</h4>
-              <p>Head of Local Sponsorship · Louisville, KY</p>
+              <span class="badge k-leadership" aria-hidden="true">S4S</span>
+              <span class="etext"><span class="tag">Leadership</span><span class="org">Spin for Steven</span><span class="role">Head of Local Sponsorship · Louisville, KY</span></span>
+              <span class="chev" aria-hidden="true"></span>
             </summary>
-            <div class="more">
-              <ul>
-                <li>Raised sponsorship funds for the University of Louisville's largest independent student-run charity, founded in memory of Steven Vanover, a Louisville Pi Kappa Alpha brother.</li>
-                <li>Closed local-business sponsors through in-person pitches, door-to-door outreach, and phone calls; negotiated a recurring restaurant percentage-night partnership.</li>
-                <li>Raised approximately $25,000 across tenure; the event raised approximately $250,000 over the four-year span.</li>
-              </ul>
-            </div>
+            <div class="more"><ul><li>Raised sponsorship funds for the University of Louisville's largest independent student-run charity, founded in memory of Steven Vanover, a Louisville Pi Kappa Alpha brother.</li><li>Closed local-business sponsors through in-person pitches, door-to-door outreach, and phone calls; negotiated a recurring restaurant percentage-night partnership.</li><li>Brought in about $25,000 in sponsorships over four years, helping the event raise roughly $250,000 in that span.</li></ul></div>
           </details>
         </li>
       </ol>
@@ -342,7 +360,7 @@
       <a class="contact-btn" href="mailto:njacob10@pride.hofstra.edu">njacob10@pride.hofstra.edu</a>
     </div>
     <footer class="foot">
-      <a href="#top">Back to the beach ↑</a>
+      <a href="#top">Back to the top ↑</a>
     </footer>
   </section>
 
@@ -376,7 +394,7 @@
     // Preview any time with ?t=HH:MM, e.g. ?t=20:15
     const LAT = 40.59, LON = -73.66; // Long Beach, NY
     const sunG = document.getElementById('sun'), sunDisc = document.getElementById('sun-disc');
-    const moonG = document.getElementById('moon'), glint = document.getElementById('glint');
+    const moonG = document.getElementById('moon'), glint = document.getElementById('glint'), glint2 = document.getElementById('glint2');
     const tint = document.getElementById('tint'), clockEl = document.getElementById('clock');
     const starsG = document.getElementById('stars');
     for (let i = 0; i < 90; i++) {
@@ -423,6 +441,106 @@
       return { rise: noon - H / 15, set: noon + H / 15 };
     }
 
+    // ---- Manhattan skyline (generated once, recolored with the time of day) ----
+    const SVGNS = 'http://www.w3.org/2000/svg';
+    const el = (tag, attrs, parent) => { const n = document.createElementNS(SVGNS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; };
+    const seeded = seed => () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296;
+    const BASE = 640;
+    const cityFar = document.getElementById('cityFar'), cityMid = document.getElementById('cityMid');
+    const winDay = document.getElementById('winDay'), winLit = document.getElementById('winLit');
+    (function buildCity() {
+      const r = seeded(42);
+      // far row: hazy blocks
+      for (let x = -20; x < 1460;) {
+        const w = 28 + r() * 46, hgt = 70 + r() * 150;
+        el('rect', { x, y: BASE - hgt, width: w + 1, height: hgt }, cityFar);
+        if (r() < .25) el('rect', { x: x + w / 2 - 1, y: BASE - hgt - 18, width: 2, height: 18 }, cityFar);
+        x += w;
+      }
+      const windows = (x, top, w, h) => {
+        for (let wy = top + 10; wy < top + h - 8; wy += 15) for (let wx = x + 7; wx < x + w - 9; wx += 11) {
+          el('rect', { x: wx, y: wy, width: 4, height: 6 }, winDay);
+          if (r() < .38) el('rect', { x: wx, y: wy, width: 4, height: 6 }, winLit);
+        }
+      };
+      // mid row: ordinary buildings, leaving gaps for the landmark towers
+      const skip = [[195, 325], [640, 760], [905, 960], [1030, 1130]];
+      for (let x = -10; x < 1450;) {
+        const w = 48 + r() * 64, hgt = 90 + r() * 170;
+        const clash = skip.some(([a, b]) => x + w > a && x < b);
+        if (!clash) { el('rect', { x, y: BASE - hgt, width: w, height: hgt }, cityMid); windows(x, BASE - hgt, w, hgt); }
+        x += w + 4 + r() * 10;
+      }
+      // landmark: art-deco spire tower
+      const deco = (cx) => {
+        const tiers = [[120, 0, 190], [92, 190, 300], [64, 300, 345], [40, 345, 372], [12, 372, 398]];
+        tiers.forEach(([w, a, b]) => el('rect', { x: cx - w / 2, y: BASE - b, width: w, height: b - a + 1 }, cityMid));
+        el('rect', { x: cx - 2, y: BASE - 450, width: 4, height: 54 }, cityMid);
+        windows(cx - 60, BASE - 190, 120, 190); windows(cx - 46, BASE - 300, 92, 110);
+      };
+      // landmark: tapered glass tower with a spire
+      const glass = (cx) => {
+        el('polygon', { points: `${cx - 46},${BASE} ${cx + 46},${BASE} ${cx + 26},${BASE - 420} ${cx - 26},${BASE - 420}` }, cityMid);
+        el('rect', { x: cx - 2, y: BASE - 520, width: 4, height: 102 }, cityMid);
+        for (let wy = BASE - 405; wy < BASE - 8; wy += 15) {
+          const half = 26 + (46 - 26) * (wy - (BASE - 420)) / 420 - 8;
+          for (let wx = cx - half; wx < cx + half - 4; wx += 11) {
+            el('rect', { x: wx, y: wy, width: 4, height: 6 }, winDay);
+            if (r() < .45) el('rect', { x: wx, y: wy, width: 4, height: 6 }, winLit);
+          }
+        }
+      };
+      // landmark: tower with a stepped, pointed crown
+      const crown = (cx) => {
+        el('rect', { x: cx - 42, y: BASE - 300, width: 84, height: 300 }, cityMid);
+        el('polygon', { points: `${cx - 34},${BASE - 299} ${cx - 34},${BASE - 322} ${cx - 24},${BASE - 340} ${cx - 16},${BASE - 356} ${cx - 8},${BASE - 372} ${cx},${BASE - 430} ${cx + 8},${BASE - 372} ${cx + 16},${BASE - 356} ${cx + 24},${BASE - 340} ${cx + 34},${BASE - 322} ${cx + 34},${BASE - 299}` }, cityMid);
+        windows(cx - 42, BASE - 300, 84, 300);
+      };
+      // landmark: pencil-thin supertall
+      const pencil = (cx) => { el('rect', { x: cx - 13, y: BASE - 380, width: 26, height: 380 }, cityMid); windows(cx - 13, BASE - 380, 26, 380); };
+      deco(260); glass(700); pencil(932); crown(1080);
+
+      // river light reflections and promenade lamps
+      const rl = document.getElementById('riverLights');
+      for (let x = 30; x < 1440; x += 46 + r() * 40) for (let i = 0; i < 4; i++)
+        el('rect', { x: x + (r() - .5) * 6, y: 650 + i * 14 + r() * 6, width: 10 + r() * 14, height: 2, rx: 1, opacity: (.9 - i * .2).toFixed(2) }, rl);
+      const posts = document.getElementById('posts'), lamps = document.getElementById('lamps');
+      for (let x = 110; x < 1440; x += 240) {
+        el('line', { x1: x, y1: 798, x2: x, y2: 722 }, posts);
+        el('circle', { cx: x, cy: 716, r: 26, fill: '#ffd98a', class: 'lampglow' }, lamps);
+        el('circle', { cx: x, cy: 718, r: 6, fill: '#f3e6c4', class: 'lampbulb' }, lamps);
+      }
+      for (let x = 0; x < 1440; x += 30) el('line', { x1: x, y1: 770, x2: x, y2: 798 }, posts);
+    })();
+
+    function paintCity(n) {
+      cityFar.setAttribute('fill', mix('#a9bccd', '#1d2646', n));
+      cityMid.setAttribute('fill', mix('#5f7a93', '#111933', n));
+      winDay.style.opacity = (1 - n) * .35;
+      winLit.style.opacity = Math.max(0, n * 1.1 - .1);
+      document.getElementById('riverTop').setAttribute('stop-color', mix('#4f86a8', '#14233f', n));
+      document.getElementById('riverBot').setAttribute('stop-color', mix('#2a5d80', '#0b162b', n));
+      document.getElementById('riverLights').style.opacity = n * .8;
+      document.getElementById('walk').setAttribute('fill', mix('#9aa4ac', '#2b3038', n));
+      document.getElementById('walkEdge').setAttribute('fill', mix('#76828c', '#1e232a', n));
+      document.querySelectorAll('.lampglow').forEach(c => c.style.opacity = n * .35);
+      document.querySelectorAll('.lampbulb').forEach(c => c.setAttribute('fill', n > .3 ? '#ffe7a8' : '#d9dde0'));
+    }
+
+    // ---- Scene toggle (beach / Manhattan), remembered per browser ----
+    const sceneBtns = document.querySelectorAll('.scene-toggle button');
+    function setScene(sc) {
+      hero.classList.toggle('scene-city', sc === 'city');
+      sceneBtns.forEach(b => b.classList.toggle('on', b.dataset.scene === sc));
+      try { localStorage.setItem('nj-scene', sc); } catch (e) {}
+    }
+    sceneBtns.forEach(b => b.addEventListener('click', () => setScene(b.dataset.scene)));
+    (() => {
+      let sc = new URLSearchParams(location.search).get('scene');
+      if (!sc) { try { sc = localStorage.getItem('nj-scene'); } catch (e) {} }
+      setScene(sc === 'city' ? 'city' : 'beach');
+    })();
+
     function paintSky() {
       const { h, offset, doy } = nyNow();
       const { rise, set } = sunTimes(doy, offset);
@@ -443,6 +561,7 @@
       document.getElementById('clouds').style.filter = `brightness(${1 - k.tint * .9})`;
       starsG.style.opacity = k.stars;
       hero.classList.toggle('dark', k.tint > .25);
+      paintCity(Math.min(1, k.tint / .55));
 
       // sun arc from sunrise to sunset; moon arc across the night
       const arc = t => ({ x: 160 + t * 1120, y: 560 - Math.sin(Math.PI * t) * 420 });
@@ -452,6 +571,8 @@
         sunDisc.setAttribute('fill', mix('#ffb06a', '#ffe3a3', Math.min(1, Math.max(0, m / 90))));
         glint.setAttribute('transform', `translate(${p.x - 840} 0)`);
         glint.style.opacity = p.y < 540 ? .55 : 0;
+        glint2.setAttribute('transform', `translate(${p.x - 835} 0)`);
+        glint2.style.opacity = p.y < 520 ? .5 : 0;
         sunG.style.display = ''; moonG.style.display = 'none';
       } else {
         const nightLen = 24 - (set - rise);
@@ -460,6 +581,8 @@
         moonG.setAttribute('transform', `translate(${p.x} ${p.y})`);
         glint.setAttribute('transform', `translate(${p.x - 840} 0)`);
         glint.style.opacity = .3;
+        glint2.setAttribute('transform', `translate(${p.x - 835} 0)`);
+        glint2.style.opacity = .25;
         sunG.style.display = 'none'; moonG.style.display = '';
       }
       const hh = Math.floor(h), mm = Math.round((h - hh) * 60) % 60;
@@ -481,7 +604,7 @@
 
     // ---- Resume filter ----
     const filterBtns = document.querySelectorAll('.filters button');
-    const items = document.querySelectorAll('.timeline li');
+    const items = document.querySelectorAll('.entries .entry');
     filterBtns.forEach(btn => btn.addEventListener('click', () => {
       filterBtns.forEach(b => b.classList.toggle('on', b === btn));
       const f = btn.dataset.filter;
