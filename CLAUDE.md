@@ -14,7 +14,10 @@ This is Neil's personal site: a hub for small side projects that run in the brow
 - Commit with a clear message after each finished change and push to `main`; pushing publishes the site.
 - Law Stuff tools share `/projects/law-tools.css`. Every legal tool must cite sources, show a "last checked" date,
   and say it's general information, not legal advice. Re-verify rates and deadlines before changing them.
-- Deep Dicta and Sufficient Depth share `projects/deep-dicta/engine.js`; each has its own `data.js`.
+- Deep Dicta and Sufficient Depth share `projects/deep-dicta/engine.js`; each has its own `data.js`. The engine's newer
+  features (topics, wrong-way `nope` answers, logbook, dive profile, Enter to advance) switch on only when the page has the
+  matching elements, so Deep Dicta keeps working without them. Sufficient Depth also has `drills.js` (conditional-logic decks).
+  Its LSAT facts (format, the August 2027 change, test centers, Score Preview) were checked against lsac.org on Dec 4, 2026.
 - Homepage hero has three scenes (Long Beach, Manhattan, Churchill Downs) that share the sky/sun/moon time-of-day code.
   The city and the racetrack are drawn by script in index.html; each scene has its own lat/lon in SCENES (Churchill Downs
   uses Louisville sun times). Preview with ?scene=beach|city|derby and ?t=HH:MM.

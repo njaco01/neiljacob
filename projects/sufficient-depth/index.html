@@ -4,131 +4,353 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sufficient Depth · Neil Jacob</title>
-  <meta name="description" content="A daily LSAT vocabulary dive: the rarer your answer, the deeper you go.">
-  <link rel="stylesheet" href="../../styles.css?v=20261204d">
+  <meta name="description" content="A daily LSAT dive: name an answer, and the rarer it is, the deeper you go. Plus logic drills and a logbook of every answer.">
+  <link rel="stylesheet" href="../../styles.css?v=20261204e">
   <style>
-    :root { --ink: #e6f2f8; --dim: #9fbfd1; --line: rgba(143,195,220,.25); }
-    html { background: #04121f; }
-    body {
-      background: linear-gradient(#0d3350 0%, #082238 600px, #04121f 1400px) no-repeat, #04121f;
-      color: var(--ink); min-height: 100vh;
+    :root {
+      --ink: #e8f1f3; --dim: #b3c8d2; --line: rgba(179, 200, 210, .22);
+      --foam: #eef3f0; --deep: #0a2234; --sun: #f2b84b; --glass: #3f7d70;
+      --sea: #0f4565; --p: .15;
     }
-    .wrap { max-width: 640px; padding: 28px 20px 60px; }
-    .back { color: #8fd3f0; }
-    h1 { font-size: clamp(2.2rem, 8vw, 3.2rem); margin: 0; letter-spacing: -.02em; }
-    .tag { color: var(--dim); margin: 2px 0 0; }
-    .panel { margin-top: 22px; border: 1px solid var(--line); border-radius: 14px; padding: 20px; background: rgba(255,255,255,.04); }
+    html { background: #01080f; }
+    body {
+      background: var(--sea); color: var(--ink); min-height: 100vh;
+      transition: background-color 1.4s ease;
+      position: relative; overflow-x: hidden;
+    }
+    /* sunlight from above, fading out as you go down */
+    body::before {
+      content: ""; position: fixed; inset: 0 0 auto 0; height: 70vh; pointer-events: none; z-index: 0;
+      background:
+        linear-gradient(180deg, rgba(190, 230, 245, .22), transparent 70%),
+        repeating-linear-gradient(100deg, transparent 0 60px, rgba(220, 245, 255, .05) 60px 90px, transparent 90px 170px);
+      opacity: calc(1 - var(--p) * 2.2); transition: opacity 1.4s ease;
+      mask-image: linear-gradient(#000, transparent);
+    }
+    /* marine snow, showing up in the deep */
+    body::after {
+      content: ""; position: fixed; inset: -20vh 0 0 0; pointer-events: none; z-index: 0;
+      background-image:
+        radial-gradient(1.4px 1.4px at 12% 18%, rgba(255,255,255,.55), transparent),
+        radial-gradient(1px 1px at 38% 62%, rgba(255,255,255,.45), transparent),
+        radial-gradient(1.6px 1.6px at 71% 33%, rgba(200,240,255,.5), transparent),
+        radial-gradient(1px 1px at 86% 80%, rgba(255,255,255,.4), transparent),
+        radial-gradient(1.2px 1.2px at 55% 8%, rgba(255,255,255,.4), transparent),
+        radial-gradient(1px 1px at 24% 88%, rgba(160,255,230,.5), transparent);
+      background-size: 320px 320px;
+      opacity: calc(var(--p) * 1.3 - .3); transition: opacity 1.4s ease;
+      animation: snow 40s linear infinite;
+    }
+    @keyframes snow { to { transform: translateY(20vh); } }
+    @media (prefers-reduced-motion: reduce) { body::after { animation: none; } body, body::before, body::after { transition: none; } }
+
+    .wrap { position: relative; z-index: 1; max-width: 680px; padding: 26px 20px 72px; }
+    a { color: #bfe6f5; }
+    .back { color: var(--dim); }
+    h1 { font-size: clamp(2.5rem, 9vw, 3.6rem); margin: 6px 0 0; color: var(--ink); }
+    .tag { color: var(--dim); margin: 6px 0 0; max-width: 34em; }
+    h2 { font-family: "Caslon", Georgia, serif; font-weight: 400; font-size: 1.45rem; margin: 30px 0 10px; color: var(--ink); }
+    h3 { font-family: "Caslon", Georgia, serif; font-weight: 400; font-size: 1.15rem; margin: 26px 0 8px; color: var(--ink); }
+    .small { font-size: .86rem; color: var(--dim); }
+    .hidden { display: none !important; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
     .btn {
       font: inherit; font-weight: 600; cursor: pointer; border: 0; border-radius: 999px;
-      padding: 11px 22px; background: #8fd3f0; color: #062033;
+      padding: 11px 22px; background: var(--foam); color: var(--deep);
     }
-    .btn.ghost { background: transparent; color: #cfe8f4; border: 1px solid var(--line); }
-    .btn:disabled { opacity: .5; cursor: default; }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    .tiers { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; }
-    .tiers li { display: flex; align-items: center; gap: 10px; font-size: .95rem; }
-    .dot { width: 12px; height: 12px; border-radius: 3px; flex: none; }
-    .tiers .pts { margin-left: auto; color: var(--dim); font-variant-numeric: tabular-nums; }
-    .small { font-size: .85rem; color: var(--dim); }
+    .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(232, 241, 243, .45); }
+    .btn:hover { filter: brightness(1.06); }
+    .btn:disabled { opacity: .45; cursor: default; }
+    :focus-visible { outline: 2px solid var(--sun); outline-offset: 3px; }
 
-    /* play */
-    .hud { display: flex; justify-content: space-between; align-items: baseline; margin-top: 22px; color: var(--dim); font-size: .9rem; }
+    /* ---------- intro ---------- */
+    .lede { margin: 22px 0 0; max-width: 36em; }
+    .sounding { list-style: none; margin: 18px 0 0; padding: 0 0 0 18px; border-left: 2px solid rgba(232,241,243,.35); display: grid; gap: 7px; max-width: 360px; }
+    .sounding li { position: relative; display: flex; gap: 10px; align-items: baseline; font-size: .95rem; }
+    .sounding li::before { content: ""; position: absolute; left: -18px; top: .62em; width: 12px; height: 2px; background: var(--tier); }
+    .sounding .dot { display: none; }
+    .sounding .pts { margin-left: auto; color: var(--dim); font-variant-numeric: tabular-nums; }
+    .start { margin-top: 30px; display: grid; gap: 26px; }
+    .start section { border-top: 1px solid var(--line); padding-top: 18px; }
+    .start h2 { margin: 0 0 6px; font-size: 1.3rem; }
+    .start p { margin: 0 0 12px; color: var(--dim); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+    .chip input { position: absolute; opacity: 0; pointer-events: none; }
+    .chip span { display: inline-block; padding: 7px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; font-size: .92rem; }
+    .chip small { color: var(--dim); font-size: .8rem; margin-left: 2px; }
+    .chip input:checked + span { background: rgba(238, 243, 240, .14); box-shadow: inset 0 0 0 1px rgba(238,243,240,.75); }
+    .chip input:focus-visible + span { outline: 2px solid var(--sun); outline-offset: 2px; }
+    .logline { margin: 26px 0 0; padding-left: 14px; border-left: 3px solid var(--sun); font-family: "Caslon", Georgia, serif; font-size: 1.08rem; }
+    .fine { margin-top: 30px; }
+
+    /* ---------- play ---------- */
+    .dive { display: grid; grid-template-columns: 44px 1fr; gap: 16px; margin-top: 22px; }
+    .rail { position: relative; min-height: 360px; }
+    .cable { position: absolute; left: 50%; top: 0; width: 2px; margin-left: -1px; background: rgba(232,241,243,.55); height: calc(var(--p) * (100% - 40px) + 4px); transition: height 1s cubic-bezier(.2,.8,.2,1); }
+    .sphere { position: absolute; left: 50%; margin-left: -19px; top: calc(var(--p) * (100% - 40px)); width: 38px; height: 38px; transition: top 1s cubic-bezier(.2,.8,.2,1); }
+    .sphere .port { fill: #12324a; transition: fill 1s; }
+    .deepish .sphere .port { fill: var(--sun); }
+    .deepish .sphere svg { filter: drop-shadow(0 0 8px rgba(242,184,75,.55)); }
+    .hud { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; color: var(--dim); font-size: .92rem; }
     .hud b { color: var(--ink); font-variant-numeric: tabular-nums; }
-    .prompt { font-size: clamp(1.35rem, 4.6vw, 1.8rem); font-weight: 700; line-height: 1.25; margin: 10px 0 16px; }
-    .timer { height: 6px; border-radius: 3px; background: rgba(255,255,255,.1); overflow: hidden; margin-bottom: 16px; }
-    .timer > div { height: 100%; background: #8fd3f0; width: 100%; transition: width .1s linear; }
+    .zone-name { margin-left: 6px; }
+    .timer { height: 4px; border-radius: 2px; background: rgba(255,255,255,.12); overflow: hidden; margin: 12px 0 18px; }
+    .timer > div { height: 100%; background: var(--foam); width: 100%; transition: width .1s linear; }
     .timer.low > div { background: #f08a6c; }
+    .prompt { font-family: "Caslon", Georgia, serif; font-size: clamp(1.4rem, 4.8vw, 1.8rem); line-height: 1.25; margin: 0 0 18px; }
     input[type=text] {
       width: 100%; font: inherit; font-size: 1.1rem; padding: 13px 14px; border-radius: 10px;
-      border: 1px solid var(--line); background: rgba(0,0,0,.25); color: var(--ink); outline: none;
+      border: 1px solid rgba(232,241,243,.35); background: rgba(1, 10, 18, .35); color: var(--ink); outline: none;
     }
-    input[type=text]:focus { border-color: #8fd3f0; }
-    .feedback { min-height: 64px; margin-top: 14px; }
-    .verdict { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 10px; font-weight: 600; animation: pop .25s ease-out; }
-    @keyframes pop { from { transform: scale(.92); opacity: 0; } }
+    input[type=text]:focus { border-color: var(--foam); }
+    input[type=text][readonly] { opacity: .6; }
+    input[type=text]::placeholder { color: #8ea8b5; }
+    .feedback { min-height: 92px; margin-top: 16px; }
+    .verdict { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 8px 14px; border-radius: 10px; animation: pop .25s ease-out; }
+    .verdict b { font-weight: 700; }
+    .verdict.miss { border: 1px solid rgba(232,241,243,.35); color: var(--ink); }
+    .verdict.wrongway { border: 1px solid #f08a6c; color: #ffb59f; background: rgba(240,138,108,.12); }
+    @keyframes pop { from { transform: scale(.94); opacity: 0; } }
+    .feedback .note { margin: 10px 0 0; max-width: 36em; }
+    .feedback .prior { margin: 6px 0 0; color: var(--dim); font-size: .9rem; }
+    .next { margin-top: 12px; font: inherit; font-size: .9rem; background: none; border: 0; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; padding: 4px 0; }
 
-    /* depth gauge */
-    .gauge { position: relative; height: 10px; border-radius: 5px; margin-top: 18px;
-      background: linear-gradient(90deg, #3b9ac4, #1c6b95 30%, #0b3a5c 60%, #041526); }
-    .gauge .diver { position: absolute; top: -9px; width: 26px; height: 26px; margin-left: -13px; transition: left .8s cubic-bezier(.2,.9,.3,1.2); font-size: 20px; line-height: 26px; text-align: center; }
-    .gauge-labels { display: flex; justify-content: space-between; font-size: .72rem; color: var(--dim); margin-top: 6px; }
+    /* ---------- results ---------- */
+    .bigdepth { font-family: "Caslon Display", "Caslon", Georgia, serif; font-size: clamp(3rem, 13vw, 4.4rem); line-height: 1; margin: 6px 0 4px; font-variant-numeric: lining-nums; }
+    .zone { margin: 0 0 14px; color: var(--dim); }
+    #profile svg { width: 100%; height: auto; display: block; margin: 8px 0 16px; border-radius: 6px; }
+    #profile .band0 { fill: rgba(80, 170, 210, .28); } #profile .band1 { fill: rgba(30, 110, 160, .3); }
+    #profile .band2 { fill: rgba(10, 60, 100, .4); } #profile .band3 { fill: rgba(4, 30, 52, .55); } #profile .band4 { fill: rgba(1, 10, 20, .75); }
+    #profile .bandlabel { fill: var(--dim); font: 12px "Public Sans", sans-serif; }
+    #profile .surface { stroke: rgba(232,241,243,.7); stroke-width: 1.5; }
+    #profile .line { fill: none; stroke: var(--foam); stroke-width: 2.5; stroke-linejoin: round; }
+    #profile .pt { stroke: #04121e; stroke-width: 2; } #profile .pt.zero { fill: #5d6f79; }
+    #profile .num { fill: var(--dim); font: 11px "Public Sans", sans-serif; }
+    #profile .endlabel { fill: var(--ink); font: 600 13px "Public Sans", sans-serif; }
+    .toast { color: var(--foam); font-size: .9rem; }
+    .answers { list-style: none; padding: 0; margin: 6px 0 0; }
+    .answers li { padding: 14px 0 14px 14px; border-top: 1px solid var(--line); border-left: 3px solid var(--tier); }
+    .answers .q { font-size: .86rem; color: var(--dim); }
+    .answers .a { font-weight: 600; margin: 3px 0; display: flex; justify-content: space-between; gap: 10px; }
+    .answers .badge { white-space: nowrap; font-weight: 600; font-size: .9rem; }
+    .answers .deeper { font-size: .86rem; color: var(--dim); margin-top: 4px; }
+    .answers .deeper b { color: var(--ink); font-weight: 600; }
+    details.all { margin-top: 8px; }
+    details.all summary, .g-prompt summary { cursor: pointer; }
+    details.all summary { font-size: .86rem; color: #bfe6f5; }
+    .tierset { margin: 10px 0 0; padding-left: 12px; border-left: 2px solid var(--tier); }
+    .tiername { font-size: .8rem; color: var(--tier); font-weight: 600; }
+    .tierset ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; }
+    .tierset li { font-size: .9rem; color: var(--dim); }
+    .tierset li b { color: var(--ink); font-weight: 600; }
+    .tierset li.found b::after { content: " (found)"; font-weight: 400; color: var(--tier); font-size: .8rem; }
+    .hiddencount { margin: 4px 0 0; font-size: .85rem; color: var(--dim); font-style: italic; }
 
-    /* results */
-    .bigdepth { font-size: clamp(2.6rem, 10vw, 3.6rem); font-weight: 800; letter-spacing: -.02em; margin: 4px 0 0; font-variant-numeric: tabular-nums; }
-    .zone { color: var(--dim); margin: 0 0 6px; }
-    .answers { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
-    .answers li { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
-    .answers .q { font-size: .85rem; color: var(--dim); }
-    .answers .a { font-weight: 600; margin: 2px 0; display: flex; justify-content: space-between; gap: 10px; }
-    .answers .a > span:last-child { white-space: nowrap; }
-    .answers .deeper { font-size: .82rem; color: var(--dim); margin-top: 4px; }
-    .answers .deeper b { color: #f2c14e; font-weight: 600; }
-    .hidden { display: none !important; }
-    .toast { color: #8fd3f0; font-size: .9rem; }
+    /* ---------- logbook ---------- */
+    .switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; margin: 6px 0 6px; }
+    .switch input { width: 18px; height: 18px; accent-color: var(--sun); }
+    .g-prompt { border-top: 1px solid var(--line); padding: 10px 0; }
+    .g-prompt summary { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: baseline; list-style: none; }
+    .g-prompt summary::-webkit-details-marker { display: none; }
+    .g-q { font-size: .98rem; }
+    .g-count { font-size: .85rem; color: var(--dim); font-variant-numeric: tabular-nums; }
+    .g-bar { grid-column: 1 / -1; height: 3px; background: rgba(255,255,255,.1); border-radius: 2px; overflow: hidden; }
+    .g-bar i { display: block; height: 100%; background: var(--sun); }
+    .g-body { padding: 4px 0 8px; }
+
+    /* ---------- drills ---------- */
+    .drill-hud { display: flex; justify-content: space-between; gap: 10px; color: var(--dim); font-size: .88rem; margin-top: 18px; flex-wrap: wrap; }
+    .drill-hud b { color: var(--ink); }
+    .drill-s { font-family: "Caslon", Georgia, serif; font-size: clamp(1.3rem, 4.6vw, 1.65rem); line-height: 1.3; margin: 18px 0 6px; }
+    .drill-ask { color: var(--dim); margin: 0 0 14px; }
+    .opts { display: grid; gap: 10px; }
+    .opt {
+      display: flex; gap: 12px; align-items: baseline; text-align: left; font: inherit; color: var(--ink); cursor: pointer;
+      background: rgba(1, 10, 18, .3); border: 1px solid rgba(232,241,243,.3); border-radius: 10px; padding: 12px 14px;
+    }
+    .opt:hover:not(:disabled) { border-color: var(--foam); }
+    .opt .key { font-size: .8rem; color: var(--dim); min-width: 1ch; }
+    .opt:disabled { cursor: default; opacity: .65; }
+    .opt.right { opacity: 1; border-color: #4fd1a5; background: rgba(79, 209, 165, .14); }
+    .opt.wrong { opacity: 1; border-color: #f08a6c; background: rgba(240, 138, 108, .14); }
+    .drill-why { margin-top: 16px; }
+    .drill-why p { margin: 0 0 12px; max-width: 36em; }
+    .drill-score { font-family: "Caslon Display", "Caslon", Georgia, serif; font-size: 3rem; margin: 22px 0 0; }
+    .deckpick { margin: 16px 0 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+
+    @media (max-width: 520px) {
+      .dive { grid-template-columns: 30px 1fr; gap: 12px; }
+      .sphere { width: 30px; height: 30px; margin-left: -15px; top: calc(var(--p) * (100% - 32px)); }
+      .zone-name { display: block; margin: 0; text-align: right; font-size: .82rem; }
+    }
   </style>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-  <script src="../../analytics.js?v=20261204d" defer></script>
+  <script src="../../analytics.js?v=20261204e" defer></script>
   <meta property="og:title" content="Sufficient Depth · Neil Jacob">
-  <meta property="og:description" content="A daily LSAT vocabulary dive: the rarer your answer, the deeper you go.">
+  <meta property="og:description" content="A daily LSAT dive: the rarer your answer, the deeper you go. Plus logic drills and a logbook of every answer.">
   <meta property="og:image" content="https://njaco01.github.io/neiljacob/og.png">
   <meta property="og:url" content="https://njaco01.github.io/neiljacob/projects/sufficient-depth/">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0f4565">
 </head>
 <body>
   <main class="wrap">
     <a class="back" href="../../">← All projects</a>
     <h1>Sufficient Depth</h1>
-    <p class="tag">The LSAT edition. Seven prompts on question types, flaws, and logic words. 25 seconds each. The rarer your answer, the deeper you dive.</p>
+    <p class="tag">An LSAT dive. Seven prompts, 25 seconds each. Any right answer counts, and the rarer it is, the deeper you go.</p>
 
     <!-- intro -->
-    <section id="intro" class="panel">
-      <p style="margin-top:0">Any correct answer counts, but obvious ones barely get you below the surface. Most answers come with a one-line study note, so even a shallow dive teaches you something.</p>
-      <ul class="tiers" id="tierList"></ul>
-      <p class="small">Max depth: 7,000 m. Rarity is our editorial call on how often an LSAT student would say it, not live player data (yet). Not affiliated with LSAC.</p>
-      <div class="row" style="margin-top:16px">
-        <button class="btn" id="dailyBtn">Today's Dive</button>
-        <button class="btn ghost" id="practiceBtn">Practice Dive</button>
+    <section id="intro">
+      <p class="lede">Name a flaw, a question type, a logic word, a tone. Obvious answers barely break the surface. The ones a 175 scorer would think of take you to the bottom. Every answer comes with a one-line study note.</p>
+      <ul class="sounding" id="tierList" aria-label="How deep each kind of answer takes you"></ul>
+      <p class="logline" id="logLine"></p>
+
+      <div class="start">
+        <section>
+          <h2>Today's dive</h2>
+          <p id="dailyNote"></p>
+          <button class="btn" id="dailyBtn">Start today's dive</button>
+        </section>
+        <section>
+          <h2>Practice</h2>
+          <p>Seven random prompts, as many times as you like. Pick a topic to work on a weak spot.</p>
+          <div class="chips" id="topics" role="radiogroup" aria-label="Practice topic"></div>
+          <button class="btn ghost" id="practiceBtn">Start a practice dive</button>
+        </section>
+        <section>
+          <h2>Logic drills</h2>
+          <p>Ten cards on conditionals: find the necessary condition, pick what must follow, negate the claim.</p>
+          <button class="btn ghost" id="drillsBtn">Open the drills</button>
+        </section>
+        <section>
+          <h2>Logbook</h2>
+          <p>Every answer you've found, by topic, with the rest waiting below. Turn on study mode to see them all.</p>
+          <button class="btn ghost" id="guideBtn">Open the logbook</button>
+        </section>
       </div>
-      <p class="small" id="dailyNote" style="margin-bottom:0"></p>
+
+      <p class="small fine">Rarity is our call on how often an LSAT student would say each answer, not live player data. Facts about the test were last checked December 4, 2026, against lsac.org. The current format runs through June 2027, and the new one starts in August 2027. Not affiliated with LSAC.</p>
     </section>
 
     <!-- play -->
     <section id="play" class="hidden">
-      <div class="hud"><span>Prompt <b id="qnum">1</b> / 7</span><span>Depth <b id="depth">0 m</b></span></div>
-      <div class="gauge"><div class="diver" id="diver" style="left:0%">🤿</div></div>
-      <div class="gauge-labels"><span>Surface</span><span>3,500 m</span><span>7,000 m</span></div>
-      <div class="panel">
-        <div class="timer" id="timer"><div></div></div>
-        <div class="prompt" id="prompt"></div>
-        <form id="form" autocomplete="off">
-          <input type="text" id="answer" placeholder="Type your answer and press Enter" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
-          <div class="row" style="margin-top:12px">
-            <button class="btn" type="submit" id="submitBtn">Submit</button>
-            <button class="btn ghost" type="button" id="passBtn">Pass</button>
+      <div class="dive" id="dive">
+        <div class="rail" aria-hidden="true">
+          <div class="cable"></div>
+          <div class="sphere">
+            <svg viewBox="0 0 38 38" width="100%" height="100%">
+              <rect x="16" y="0" width="6" height="5" rx="1" fill="#9fb3bd"/>
+              <circle cx="19" cy="21" r="16" fill="#d7e2e6" stroke="#7f949e" stroke-width="2"/>
+              <circle cx="19" cy="21" r="7.5" fill="#7f949e"/>
+              <circle class="port" cx="19" cy="21" r="5.5"/>
+              <circle cx="9" cy="14" r="1.3" fill="#7f949e"/><circle cx="29" cy="14" r="1.3" fill="#7f949e"/>
+              <circle cx="9" cy="28" r="1.3" fill="#7f949e"/><circle cx="29" cy="28" r="1.3" fill="#7f949e"/>
+            </svg>
           </div>
-        </form>
-        <div class="feedback" id="feedback"></div>
+        </div>
+        <div>
+          <div class="hud"><span>Prompt <b id="qnum">1</b> of <span id="qtotal">7</span></span><span><b id="depth">0 m</b><span class="zone-name" id="zoneName">Sunlight zone</span></span></div>
+          <div class="timer" id="timer"><div></div></div>
+          <p class="prompt" id="prompt" aria-live="polite"></p>
+          <form id="form" autocomplete="off">
+            <label for="answer" class="hidden">Your answer</label>
+            <input type="text" id="answer" placeholder="Type an answer and press Enter" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+            <div class="row" style="margin-top:12px">
+              <button class="btn" type="submit" id="submitBtn">Submit</button>
+              <button class="btn ghost" type="button" id="passBtn">Pass</button>
+            </div>
+          </form>
+          <div class="feedback" id="feedback" aria-live="polite"></div>
+        </div>
       </div>
     </section>
 
     <!-- results -->
     <section id="results" class="hidden">
-      <div class="panel">
-        <div class="small" id="resultLabel"></div>
-        <div class="bigdepth" id="finalDepth"></div>
-        <p class="zone" id="zone"></p>
-        <div class="row">
-          <button class="btn" id="shareBtn">Copy result</button>
-          <button class="btn ghost" id="againBtn">Practice Dive</button>
-          <span class="toast" id="toast"></span>
-        </div>
-        <ul class="answers" id="answers"></ul>
+      <p class="small" id="resultLabel" style="margin:26px 0 0"></p>
+      <div class="bigdepth" id="finalDepth"></div>
+      <p class="zone" id="zone"></p>
+      <div id="profile"></div>
+      <div class="row">
+        <button class="btn" id="shareBtn">Copy result</button>
+        <button class="btn ghost" id="againBtn">New practice dive</button>
+        <button class="btn ghost" data-home>Back to start</button>
+        <span class="toast" id="toast" aria-live="polite"></span>
       </div>
+      <h2>Dive log</h2>
+      <ul class="answers" id="answers"></ul>
+    </section>
+
+    <!-- logbook -->
+    <section id="guide" class="hidden">
+      <h2 style="margin-top:26px">Logbook</h2>
+      <p id="guideProgress"></p>
+      <label class="switch"><input type="checkbox" id="studyMode"> Study mode: show the answers I haven't found</label>
+      <div id="guideList"></div>
+      <div class="row" style="margin-top:22px"><button class="btn ghost" id="guideBack">Back to start</button></div>
+    </section>
+
+    <!-- drills -->
+    <section id="drills" class="hidden">
+      <h2 style="margin-top:26px">Logic drills</h2>
+      <div id="drillStage"></div>
+      <div class="row" style="margin-top:26px"><button class="btn ghost" data-home>Back to start</button></div>
     </section>
   </main>
 
-  <script>window.DD_CONFIG = { key: 'sufficientdepth', name: 'Sufficient Depth', epoch: '2026-12-04' };</script>
-  <script src="data.js?v=20261204d"></script>
-  <script src="../deep-dicta/engine.js?v=20261204d"></script>
+  <script>
+    window.DD_CONFIG = {
+      key: 'sufficientdepth', name: 'Sufficient Depth', epoch: '2026-12-04', customGauge: true,
+      // the ocean's real zones, in meters
+      zones: [[6000, 'Hadal zone. Perfect-180 instincts.'], [4000, 'Abyssal zone. You know the prep books cold.'],
+              [1000, 'Midnight zone. Well past the obvious answers.'], [200, 'Twilight zone. Getting below the surface.'],
+              [0, 'Sunlight zone. Everyone said those too.']],
+    };
+  </script>
+  <script src="data.js?v=20261204e"></script>
+  <script src="../deep-dicta/engine.js?v=20261204e"></script>
+  <script src="drills.js?v=20261204e"></script>
+  <script>
+    // The water darkens with depth. --p runs 0 (surface) to 1 (7,000 m) on a square-root scale,
+    // the same one the dive profile uses, so the real zones get room.
+    (() => {
+      const root = document.documentElement, dive = document.getElementById('dive');
+      const STOPS = [[0, '#14597a'], [.17, '#0f4565'], [.38, '#0a3150'], [.76, '#04192a'], [1, '#01080f']];
+      const ZONES = [[6000, 'Hadal zone'], [4000, 'Abyssal zone'], [1000, 'Midnight zone'], [200, 'Twilight zone'], [0, 'Sunlight zone']];
+      const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+      function sea(p) {
+        for (let i = 1; i < STOPS.length; i++) if (p <= STOPS[i][0]) {
+          const [p0, c0] = STOPS[i - 1], [p1, c1] = STOPS[i], t = (p - p0) / (p1 - p0);
+          const a = hex(c0), b = hex(c1);
+          return '#' + a.map((v, k) => Math.round(v + (b[k] - v) * t).toString(16).padStart(2, '0')).join('');
+        }
+        return STOPS[STOPS.length - 1][1];
+      }
+      function setP(p) {
+        p = Math.max(0, Math.min(1, p));
+        root.style.setProperty('--p', p.toFixed(3));
+        document.body.style.setProperty('--sea', sea(p));
+        document.querySelector('meta[name=theme-color]').content = sea(p);
+      }
+      const pFor = m => Math.sqrt(Math.min(m, 7000) / 7000);
+      document.addEventListener('dd:depth', e => {
+        const { m } = e.detail;
+        setP(pFor(m));
+        dive.classList.toggle('deepish', m >= 1000);
+        document.getElementById('zoneName').textContent = ZONES.find(([min]) => m >= min)[1];
+      });
+      document.addEventListener('dd:screen', e => {
+        const id = e.detail.id;
+        if (id === 'intro') setP(.15);
+        if (id === 'guide' || id === 'drills') setP(.3);
+        if (id === 'results') {
+          const m = parseInt(document.getElementById('finalDepth').textContent.replace(/\D/g, ''), 10) || 0;
+          setTimeout(() => setP(Math.max(.15, pFor(m))), 0);
+        }
+      });
+      setP(.15);
+    })();
+  </script>
 </body>
 </html>
