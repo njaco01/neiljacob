@@ -16,3 +16,7 @@ This is Neil's personal site: a hub for small side projects that run in the brow
   and say it's general information, not legal advice. Re-verify rates and deadlines before changing them.
 - Deep Dicta and Sufficient Depth share `projects/deep-dicta/engine.js`; each has its own `data.js`.
 - Homepage hero has two scenes (beach, Manhattan) that share the sky/sun/moon time-of-day code; the city is drawn by script in index.html.
+- Every page links /favicon.svg and /analytics.js (GoatCounter; off until a code is set in analytics.js).
+- Link previews: og.png at the root, and og:image/og:url tags use absolute URLs on njaco01.github.io/neiljacob.
+  When the custom domain goes live, update those URLs in every page.
+- The resume prints cleanly (Print or save as PDF button); print styles live at the bottom of home.css.

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Name That Case · Neil Jacob</title>
+  <meta name="description" content="A daily law school game: guess the famous case from as few clues as possible.">
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    :root { --ink: #e6f2f8; --dim: #9fbfd1; --line: rgba(143,195,220,.25); --acc: #8fd3f0; }
+    html { background: #04121f; }
+    body { background: linear-gradient(#0d3350 0%, #082238 600px, #04121f 1400px) no-repeat, #04121f; color: var(--ink); min-height: 100vh; }
+    .wrap { max-width: 640px; padding: 28px 20px 60px; }
+    .back { color: var(--acc); }
+    h1 { font-size: clamp(2.1rem, 8vw, 3rem); margin: 0; letter-spacing: -.02em; }
+    .tag { color: var(--dim); margin: 4px 0 0; }
+    .panel { margin-top: 18px; border: 1px solid var(--line); border-radius: 14px; padding: 18px; background: rgba(255,255,255,.04); }
+    .btn { font: inherit; font-weight: 600; cursor: pointer; border: 0; border-radius: 999px; padding: 10px 20px; background: var(--acc); color: #062033; }
+    .btn.ghost { background: transparent; color: #cfe8f4; border: 1px solid var(--line); }
+    .btn:disabled { opacity: .45; cursor: default; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .small { font-size: .85rem; color: var(--dim); }
+    .hud { display: flex; justify-content: space-between; color: var(--dim); font-size: .9rem; margin-top: 18px; }
+    .hud b { color: var(--ink); }
+    .subject { display: inline-block; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--acc); font-weight: 700; }
+    .clues { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+    .clue { display: flex; gap: 12px; align-items: flex-start; padding: 11px 13px; border-radius: 10px; background: rgba(255,255,255,.06); border: 1px solid var(--line); animation: in .3s ease-out; }
+    @keyframes in { from { opacity: 0; transform: translateY(6px); } }
+    .clue .n { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: .78rem; font-weight: 800; background: var(--acc); color: #062033; }
+    .clue.locked { color: var(--dim); background: transparent; border-style: dashed; animation: none; }
+    .clue.locked .n { background: rgba(255,255,255,.12); color: var(--dim); }
+    input[type=text] { width: 100%; font: inherit; font-size: 1.05rem; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: rgba(0,0,0,.25); color: var(--ink); outline: none; margin-top: 14px; }
+    input[type=text]:focus { border-color: var(--acc); }
+    .feedback { min-height: 26px; margin-top: 10px; font-size: .95rem; }
+    .reveal { margin-top: 12px; padding: 14px; border-radius: 12px; border: 1px solid; }
+    .reveal.win { border-color: #6fd3a8; background: rgba(111,211,168,.1); }
+    .reveal.loss { border-color: #f08a6c; background: rgba(240,138,108,.08); }
+    .reveal h3 { margin: 0 0 4px; font-size: 1.1rem; }
+    .reveal p { margin: 0; color: #cfe3ee; font-size: .93rem; }
+    .scales { font-size: 1.4rem; letter-spacing: 4px; }
+    .results-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+    .results-list li { display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+    .big { font-size: clamp(2.4rem, 9vw, 3.2rem); font-weight: 800; }
+    .hidden { display: none !important; }
+    .toast { color: var(--acc); font-size: .9rem; }
+  </style>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <script src="../../analytics.js" defer></script>
+  <meta property="og:title" content="Name That Case · Neil Jacob">
+  <meta property="og:description" content="A daily law school game: guess the famous case from as few clues as possible.">
+  <meta property="og:image" content="https://njaco01.github.io/neiljacob/og.png">
+  <meta property="og:url" content="https://njaco01.github.io/neiljacob/projects/name-that-case/">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="../../">← All projects</a>
+    <h1>Name That Case</h1>
+    <p class="tag">Three famous cases a day. Each starts with one vague clue. Guess early for more points.</p>
+
+    <section id="intro" class="panel">
+      <p style="margin-top:0">Each case has four clues, from vague to giveaway. A right answer on clue 1 is worth 4 points, clue 2 is 3, and so on. A wrong guess or a skip reveals the next clue. Last names and shorthand count (like "Palsgraf" or "Intl Shoe").</p>
+      <div class="row"><button class="btn" id="dailyBtn">Today's cases</button><button class="btn ghost" id="practiceBtn">Practice</button></div>
+      <p class="small" id="dailyNote" style="margin-bottom:0"></p>
+    </section>
+
+    <section id="play" class="hidden">
+      <div class="hud"><span>Case <b id="cnum">1</b> / 3</span><span>Score <b id="score">0</b></span></div>
+      <div class="panel">
+        <span class="subject" id="subject"></span>
+        <ul class="clues" id="clues"></ul>
+        <form id="form" autocomplete="off">
+          <input type="text" id="guess" placeholder="Name the case" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+          <div class="row" style="margin-top:10px">
+            <button class="btn" type="submit" id="guessBtn">Guess</button>
+            <button class="btn ghost" type="button" id="skipBtn">Next clue</button>
+          </div>
+        </form>
+        <div class="feedback" id="feedback"></div>
+        <div id="reveal"></div>
+        <div class="row hidden" id="nextRow" style="margin-top:12px"><button class="btn" id="nextBtn">Next case</button></div>
+      </div>
+    </section>
+
+    <section id="results" class="hidden">
+      <div class="panel">
+        <div class="small" id="resLabel"></div>
+        <div class="big" id="resScore"></div>
+        <div class="scales" id="resGrid"></div>
+        <ul class="results-list" id="resList"></ul>
+        <div class="row" style="margin-top:14px"><button class="btn" id="shareBtn">Copy result</button><button class="btn ghost" id="againBtn">Practice</button><span class="toast" id="toast"></span></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="cases.js"></script>
+  <script>
+  (() => {
+    const $ = id => document.getElementById(id);
+    const CASES = window.NTC_CASES, PER_DAY = 3;
+    const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/&/g, ' and ').replace(/['’`.]/g, '')
+      .replace(/[^a-z0-9]+/g, ' ').replace(/\b(v|vs|versus|co|corp|inc|the|of)\b/g, ' ').replace(/\s+/g, ' ').trim();
+    function lev(a, b) {
+      if (Math.abs(a.length - b.length) > 2) return 9;
+      const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+      for (let j = 1; j <= b.length; j++) d[0][j] = j;
+      for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      return d[a.length][b.length];
+    }
+    function isRight(c, raw) {
+      const s = norm(raw); if (!s) return false;
+      const al = [...c.aliases, c.name].map(norm);
+      if (al.includes(s)) return true;
+      if (al.some(a => a.length >= 4 && (s.startsWith(a + ' ') || s.split(' ')[0] === a))) return true;
+      return al.some(a => a.length >= 6 && lev(s, a) <= (a.length >= 10 ? 2 : 1));
+    }
+
+    const nyDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
+    const dayNum = Math.floor((Date.parse(nyDate) - Date.parse('2026-12-04')) / 864e5) + 1;
+    const KEY = 'ntc-' + nyDate;
+    const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+    function seeded(seed) { return () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296; }
+    function shuffle(a, r) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+    // Daily: walk through a fixed shuffled order so cases don't repeat until the bank runs out.
+    function dailyCases() {
+      const order = shuffle(CASES.map((_, i) => i), seeded(20261204));
+      const start = ((dayNum - 1) * PER_DAY) % order.length;
+      return [0, 1, 2].map(k => CASES[order[(start + k) % order.length]]);
+    }
+
+    $('dailyNote').textContent = store.get(KEY) ? `You've played today's set (#${dayNum}). Tap to see your result, or practice.` : `Set #${dayNum}. New cases at midnight New York time.`;
+
+    let run;
+    function show(id) { ['intro', 'play', 'results'].forEach(x => $(x).classList.toggle('hidden', x !== id)); window.scrollTo(0, 0); }
+    function start(mode) {
+      if (mode === 'daily' && store.get(KEY)) return showResults(store.get(KEY));
+      run = { mode, cases: mode === 'daily' ? dailyCases() : shuffle(CASES, Math.random).slice(0, PER_DAY), i: 0, picks: [], score: 0 };
+      show('play'); load();
+    }
+    function load() {
+      const c = run.cases[run.i];
+      run.shown = 1; run.done = false;
+      $('cnum').textContent = run.i + 1; $('score').textContent = run.score;
+      $('subject').textContent = c.subject;
+      $('feedback').textContent = ''; $('reveal').innerHTML = '';
+      $('nextRow').classList.add('hidden');
+      ['guess', 'guessBtn', 'skipBtn'].forEach(id => $(id).disabled = false);
+      $('guess').value = ''; $('guess').focus();
+      drawClues();
+    }
+    function drawClues() {
+      const c = run.cases[run.i];
+      $('clues').innerHTML = c.clues.map((t, i) => i < run.shown
+        ? `<li class="clue"><span class="n">${i + 1}</span><span>${t}</span></li>`
+        : `<li class="clue locked"><span class="n">${i + 1}</span><span>Locked: worth ${4 - i} point${4 - i === 1 ? '' : 's'} if you guess here</span></li>`).join('');
+    }
+    function advance(msg) {
+      if (run.shown >= 4) return end(false);
+      run.shown++; drawClues();
+      $('feedback').textContent = msg;
+    }
+    function end(win) {
+      const c = run.cases[run.i];
+      run.done = true;
+      const pts = win ? 5 - run.shown : 0;
+      run.score += pts;
+      run.picks.push({ name: c.name, pts, clue: win ? run.shown : 0 });
+      ['guess', 'guessBtn', 'skipBtn'].forEach(id => $(id).disabled = true);
+      run.shown = 4; drawClues();
+      $('feedback').textContent = '';
+      $('reveal').innerHTML = `<div class="reveal ${win ? 'win' : 'loss'}"><h3>${win ? `Got it on clue ${5 - pts}! +${pts}` : 'The answer:'} ${win ? '' : ''}</h3><p><b>${c.name}</b></p><p style="margin-top:6px">${c.why}</p></div>`;
+      $('score').textContent = run.score;
+      $('nextBtn').textContent = run.i + 1 < run.cases.length ? 'Next case' : 'See results';
+      $('nextRow').classList.remove('hidden');
+    }
+    $('form').addEventListener('submit', e => {
+      e.preventDefault(); if (run.done) return;
+      const g = $('guess').value.trim(); if (!g) return;
+      if (isRight(run.cases[run.i], g)) end(true);
+      else { $('guess').value = ''; advance(`Not "${g.replace(/[<>&]/g, '')}". Here's another clue.`); }
+    });
+    $('skipBtn').addEventListener('click', () => { if (!run.done) advance(''); });
+    $('nextBtn').addEventListener('click', () => {
+      run.i++;
+      if (run.i < run.cases.length) return load();
+      const r = { mode: run.mode, day: dayNum, score: run.score, picks: run.picks };
+      if (run.mode === 'daily') store.set(KEY, r);
+      showResults(r);
+    });
+    const ICON = p => p === 4 ? '🟩' : p === 3 ? '🟨' : p === 2 ? '🟧' : p === 1 ? '🟥' : '⬛';
+    function showResults(r) {
+      show('results');
+      $('resLabel').textContent = r.mode === 'daily' ? `Daily set #${r.day}` : 'Practice';
+      $('resScore').textContent = `${r.score} / ${PER_DAY * 4}`;
+      $('resGrid').textContent = r.picks.map(p => ICON(p.pts)).join('');
+      $('resList').innerHTML = r.picks.map(p => `<li><span>${p.name}</span><span class="small">${p.pts ? `clue ${p.clue} · +${p.pts}` : 'missed'}</span></li>`).join('');
+      $('shareBtn').onclick = () => {
+        const text = `Name That Case ${r.mode === 'daily' ? '#' + r.day : '(practice)'}: ${r.score}/${PER_DAY * 4}\n${r.picks.map(p => ICON(p.pts)).join('')}\n${location.href.split('?')[0]}`;
+        const ok = () => { $('toast').textContent = 'Copied!'; setTimeout(() => $('toast').textContent = '', 2000); };
+        navigator.clipboard ? navigator.clipboard.writeText(text).then(ok, () => prompt('Copy your result:', text)) : prompt('Copy your result:', text);
+      };
+    }
+    $('dailyBtn').addEventListener('click', () => start('daily'));
+    $('practiceBtn').addEventListener('click', () => start('practice'));
+    $('againBtn').addEventListener('click', () => start('practice'));
+    window.__ntc = { isRight, CASES };
+  })();
+  </script>
+</body>
+</html>

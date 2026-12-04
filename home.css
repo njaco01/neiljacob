@@ -270,3 +270,37 @@ details[open] .clipping { animation: drop .45s cubic-bezier(.2,.9,.3,1.2); }
 .clip-foot a { color: #1f5f8b; }
 .ecard .more .clipping { margin-left: -58px; }
 @media (max-width: 640px) { .ecard .more .clipping { margin-left: 0; } }
+
+/* ---------- Print / PDF resume ---------- */
+.resume-actions { display: flex; justify-content: flex-end; margin: -6px 0 12px; }
+.print-btn {
+  font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 14px; border-radius: 999px; border: 1px solid #d8c294; background: #fffaf0; color: #10324a;
+}
+.print-btn:hover { background: #fff; border-color: #a0783a; }
+.print-head { display: none; }
+
+@media print {
+  @page { margin: 0.55in 0.6in; }
+  body.home { background: #fff !important; color: #111; font-size: 10.5pt; }
+  .hero, .ocean, .shore-edge, .filters, .resume-actions, .stats, .contact, .foot, .chev, .clipping, .press-pill, .scene-toggle { display: none !important; }
+  .shore { background: #fff !important; padding: 0 !important; }
+  .shore .wrap { padding: 0 !important; max-width: none; }
+  .print-head { display: block; border-bottom: 2px solid #10324a; padding-bottom: 6px; margin-bottom: 4px; }
+  .ph-name { font-size: 22pt; font-weight: 800; color: #10324a; letter-spacing: -.01em; }
+  .ph-contact { font-size: 9.5pt; color: #444; }
+  .section-title { display: none !important; }
+  .entries { margin: 0; }
+  .entries::before, .entry::before { display: none; }
+  .entry { display: grid; grid-template-columns: 1.15in 1fr; gap: 10px; padding: 0 0 7px; break-inside: avoid; }
+  .entry .when { padding-top: 2px; font-size: 8.5pt; color: #555; text-align: left; }
+  .ecard { border: 0 !important; background: none !important; box-shadow: none !important; border-radius: 0; }
+  .ecard summary, .ecard .summary { padding: 0; gap: 0; }
+  .badge { display: none; }
+  .etext .tag { display: none; }
+  .etext .org { font-size: 10.5pt; }
+  .etext .role { font-size: 9.5pt; color: #333; }
+  .ecard .more { padding: 2px 0 0 !important; font-size: 9.5pt; color: #222; }
+  .ecard .more li { margin-bottom: 2px; }
+  a { color: inherit; text-decoration: none; }
+}

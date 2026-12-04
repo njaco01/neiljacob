@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Extension: A Negotiation Game · Neil Jacob</title>
+  <meta name="description" content="Negotiate a pro football contract extension against a GM who reacts to your offers. Learn anchoring, BATNA, and trading what's cheap for what's valuable.">
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    :root { --ink: #e6f2f8; --dim: #9fbfd1; --line: rgba(143,195,220,.25); --acc: #8fd3f0; }
+    html { background: #04121f; }
+    body { background: linear-gradient(#0d3350 0%, #082238 600px, #04121f 1400px) no-repeat, #04121f; color: var(--ink); min-height: 100vh; }
+    .wrap { max-width: 760px; padding: 28px 20px 60px; }
+    .back { color: var(--acc); }
+    h1 { font-size: clamp(2rem, 7vw, 2.8rem); margin: 0; letter-spacing: -.02em; }
+    .tag { color: var(--dim); margin: 4px 0 0; }
+    .panel { margin-top: 18px; border: 1px solid var(--line); border-radius: 14px; padding: 18px; background: rgba(255,255,255,.04); }
+    .panel h2 { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin: 0 0 10px; }
+    .brief p { margin: 0 0 8px; }
+    .brief ul { margin: 6px 0 0; padding-left: 18px; color: #cfe3ee; }
+    .btn { font: inherit; font-weight: 600; cursor: pointer; border: 0; border-radius: 999px; padding: 10px 20px; background: var(--acc); color: #062033; }
+    .btn.ghost { background: transparent; color: #cfe8f4; border: 1px solid var(--line); }
+    .btn.warn { background: transparent; color: #f2a58e; border: 1px solid rgba(242,165,142,.4); }
+    .btn:disabled { opacity: .4; cursor: default; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .hud { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .meter { height: 8px; border-radius: 4px; background: rgba(255,255,255,.1); overflow: hidden; margin-top: 6px; }
+    .meter > div { height: 100%; background: #6fd3a8; transition: width .4s, background .4s; }
+    .meter.mid > div { background: #f2c14e; }
+    .meter.low > div { background: #f08a6c; }
+    .small { font-size: .85rem; color: var(--dim); }
+    .sliders { display: grid; gap: 16px; }
+    .sl label { display: flex; justify-content: space-between; font-weight: 600; font-size: .95rem; }
+    .sl label b { color: var(--acc); font-variant-numeric: tabular-nums; }
+    .sl input[type=range] { width: 100%; accent-color: #8fd3f0; }
+    .totals { display: flex; gap: 18px; flex-wrap: wrap; font-size: .9rem; color: var(--dim); }
+    .totals b { color: var(--ink); }
+    .log { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; max-height: 360px; overflow-y: auto; }
+    .msg { padding: 10px 13px; border-radius: 12px; font-size: .94rem; line-height: 1.45; max-width: 88%; }
+    .msg.gm { background: rgba(255,255,255,.07); border: 1px solid var(--line); }
+    .msg.you { background: rgba(143,211,240,.16); margin-left: auto; }
+    .msg.sys { background: transparent; color: var(--dim); font-size: .82rem; text-align: center; max-width: 100%; }
+    .msg .who { display: block; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin-bottom: 2px; }
+    .offer-chip { display: inline-block; margin-top: 4px; font-variant-numeric: tabular-nums; font-weight: 700; }
+    .qs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .qs button { font: inherit; font-size: .85rem; cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: #cfe8f4; }
+    .qs button:disabled { opacity: .35; cursor: default; }
+    .grade { font-size: clamp(2.4rem, 9vw, 3.4rem); font-weight: 800; letter-spacing: -.02em; margin: 2px 0; }
+    .cmp { width: 100%; border-collapse: collapse; font-size: .92rem; margin: 10px 0; }
+    .cmp th, .cmp td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--line); }
+    .cmp th { color: var(--dim); font-weight: 600; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
+    .lesson { border-left: 3px solid var(--acc); padding: 4px 0 4px 12px; margin: 12px 0; }
+    .lesson b { display: block; }
+    .hidden { display: none !important; }
+  </style>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <script src="../../analytics.js" defer></script>
+  <meta property="og:title" content="The Extension: A Negotiation Game · Neil Jacob">
+  <meta property="og:description" content="Negotiate a pro football contract extension against a GM who reacts to your offers. Learn anchoring, BATNA, and trading what's cheap for what's valuable.">
+  <meta property="og:image" content="https://njaco01.github.io/neiljacob/og.png">
+  <meta property="og:url" content="https://njaco01.github.io/neiljacob/projects/negotiation-sim/">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="../../">← All projects</a>
+    <h1>The Extension</h1>
+    <p class="tag">A negotiation game. You're the agent. Get your client paid without blowing up the deal.</p>
+
+    <!-- intro -->
+    <section id="intro" class="panel brief">
+      <h2>Your client</h2>
+      <p><b>Marcus Vale</b>, wide receiver, 26, coming off his best season. His rookie deal ends after this year, and you're negotiating an extension with <b>Dana Reyes</b>, general manager of the Harbor City Gulls. (Everyone here is made up.)</p>
+      <ul>
+        <li>Comparable receivers have recently signed for <b>$24M to $30M per year</b>.</li>
+        <li>Marcus cares most about <b>guaranteed money</b>, then the <b>average per year</b>. He'd like around <b>4 years</b>, so he can hit the market again at 30.</li>
+        <li><b>If there's no deal</b>, he plays out his final year and tests free agency. That could pay off, or an injury could cost him millions. Call it a coin flip.</li>
+      </ul>
+      <p class="small" style="margin-top:12px">You get 6 rounds. Watch Dana's patience: outrageous demands and too many questions wear it down. Asking the right questions can show you what's cheap for her to give.</p>
+      <div class="row" style="margin-top:14px"><button class="btn" id="startBtn">Start negotiating</button></div>
+    </section>
+
+    <!-- game -->
+    <section id="game" class="hidden">
+      <div class="panel hud">
+        <div><div class="small">Round</div><b id="round">1</b> / 6</div>
+        <div><div class="small">Dana's patience</div><div class="meter" id="patM"><div style="width:100%"></div></div></div>
+      </div>
+
+      <div class="panel">
+        <h2>The table</h2>
+        <ul class="log" id="log"></ul>
+      </div>
+
+      <div class="panel">
+        <h2>Your offer</h2>
+        <div class="sliders">
+          <div class="sl"><label>Years <b id="yV"></b></label><input type="range" id="y" min="2" max="6" step="1" value="4"></div>
+          <div class="sl"><label>Average per year <b id="aV"></b></label><input type="range" id="a" min="18" max="36" step="0.5" value="30"></div>
+          <div class="sl"><label>Share guaranteed <b id="gV"></b></label><input type="range" id="g" min="30" max="100" step="5" value="80"></div>
+          <div class="totals"><span>Total value <b id="tot"></b></span><span>Guaranteed <b id="gtd"></b></span></div>
+        </div>
+        <div class="row" style="margin-top:16px">
+          <button class="btn" id="offerBtn">Make this offer</button>
+          <button class="btn ghost" id="acceptBtn" disabled>Accept Dana's offer</button>
+          <button class="btn warn" id="walkBtn">Walk away</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Ask Dana (costs a little patience)</h2>
+        <div class="qs" id="qs"></div>
+      </div>
+    </section>
+
+    <!-- result -->
+    <section id="result" class="hidden">
+      <div class="panel">
+        <h2 id="resTitle">Result</h2>
+        <div class="grade" id="grade"></div>
+        <p id="resLine" style="margin-top:0"></p>
+        <table class="cmp" id="cmp"></table>
+        <div id="lessons"></div>
+        <div class="row" style="margin-top:14px"><button class="btn" id="againBtn">Play again</button></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+  (() => {
+    const $ = id => document.getElementById(id);
+    const ROUNDS = 6;
+    const fmt = n => '$' + (Math.round(n * 10) / 10).toLocaleString('en-US', { maximumFractionDigits: 1 }) + 'M';
+    const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+
+    // ---- Hidden value models ----
+    // Client: guarantees matter most, then APY, then landing near 4 years.
+    const YEARS_FIT = { 2: .5, 3: .85, 4: 1, 5: .85, 6: .6 };
+    function clientU(o) {
+      const total = o.y * o.a, g = total * o.g / 100;
+      return 100 * (.40 * clamp((o.a - 20) / 12, 0, 1) + .45 * clamp((g - 30) / 80, 0, 1) + .15 * YEARS_FIT[o.y]);
+    }
+    // Team: APY hurts the cap most; guarantees hurt less if the deal is long; it likes 5 to 6 years.
+    const YEARS_TEAM = { 2: -15, 3: -8, 4: 0, 5: 8, 6: 10 };
+    function teamU(o) {
+      const total = o.y * o.a, g = total * o.g / 100;
+      return 100 - 7 * Math.max(0, o.a - 24) - .5 * Math.max(0, g - 50) + YEARS_TEAM[o.y];
+    }
+    const BATNA_U = 50;
+    let S;
+
+    function threshold() { return 70 - 3 * (S.round - 1) - S.flex; }
+
+    function reset() {
+      S = { round: 1, patience: 100, flex: 0, last: null, asked: new Set(), done: false, opening: null, offers: [] };
+      $('log').innerHTML = '';
+      renderQs();
+      say('gm', "Thanks for coming in. We want Marcus here, but we have a cap to manage. Our opening number: five years, $23M a year, 45% guaranteed. Let's see where you are.");
+      S.last = { y: 5, a: 23, g: 45 };
+      offerLine(S.last, 'gm');
+      $('acceptBtn').disabled = false;
+      update();
+    }
+
+    function say(who, text) {
+      const li = document.createElement('li');
+      li.className = 'msg ' + who;
+      li.innerHTML = (who === 'sys' ? '' : `<span class="who">${who === 'gm' ? 'Dana (GM)' : 'You'}</span>`) + text;
+      $('log').appendChild(li);
+      $('log').scrollTop = $('log').scrollHeight;
+    }
+    function offerLine(o, who) {
+      const total = o.y * o.a, g = total * o.g / 100;
+      say(who === 'gm' ? 'sys' : 'sys', `<span class="offer-chip">${who === 'gm' ? 'Dana' : 'You'}: ${o.y} yrs · ${fmt(o.a)}/yr · ${o.g}% guaranteed (${fmt(g)} of ${fmt(total)})</span>`);
+    }
+
+    function current() { return { y: +$('y').value, a: +$('a').value, g: +$('g').value }; }
+    function update() {
+      const o = current(), total = o.y * o.a;
+      $('yV').textContent = o.y; $('aV').textContent = fmt(o.a); $('gV').textContent = o.g + '%';
+      $('tot').textContent = fmt(total); $('gtd').textContent = fmt(total * o.g / 100);
+      $('round').textContent = Math.min(S.round, ROUNDS);
+      const m = $('patM'); m.firstElementChild.style.width = S.patience + '%';
+      m.className = 'meter' + (S.patience < 35 ? ' low' : S.patience < 65 ? ' mid' : '');
+    }
+    ['y', 'a', 'g'].forEach(id => $(id).addEventListener('input', update));
+
+    // ---- Questions ----
+    const QS = [
+      { id: 'cap', q: "What's driving your number?", a: "Honestly? The cap. We get tight in two years, and the average per year is what squeezes us. That's the number I have to protect." },
+      { id: 'years', q: 'How do you feel about a longer deal?', a: "We'd love Marcus here long-term. Five or six years is our sweet spot. Cost certainty matters to us." },
+      { id: 'gtd', q: 'Where are you on guarantees?', a: "Guarantees are something we can work with, if the length makes sense. A long deal spreads the risk out for us." },
+      { id: 'market', q: "Mention other teams' interest", a: "Noted. I know what the market looks like. But I'm not bidding against ghosts.", flex: 3, cost: 12 },
+    ];
+    function renderQs() {
+      $('qs').innerHTML = QS.map(x => `<button data-q="${x.id}">${x.q}</button>`).join('');
+    }
+    $('qs').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b || S.done) return;
+      const q = QS.find(x => x.id === b.dataset.q);
+      if (S.asked.has(q.id)) return;
+      S.asked.add(q.id); b.disabled = true;
+      say('you', q.id === 'market' ? 'Just so you know, other teams have been asking about Marcus.' : q.q);
+      S.patience -= q.cost || 5; S.flex += q.flex || 0;
+      say('gm', q.a);
+      if (S.patience <= 0) return walkAway('gm');
+      update();
+    });
+
+    // ---- Offers ----
+    $('offerBtn').addEventListener('click', () => {
+      if (S.done) return;
+      const o = current();
+      S.offers.push(o); if (!S.opening) S.opening = o;
+      say('you', "Here's where we are.");
+      offerLine(o, 'you');
+      const t = teamU(o);
+      if (t >= threshold()) {
+        say('gm', "...You know what, that works for us. Let's get it done.");
+        return finish(o, 'deal');
+      }
+      // patience hit scales with how far apart we are
+      S.patience -= t < 20 ? 25 : t < 40 ? 14 : 6;
+      if (S.patience <= 0) return walkAway('gm');
+      S.round++;
+      if (S.round > ROUNDS) {
+        say('gm', "We've gone back and forth enough. Our last offer stands until the end of the day, and then we're moving on.");
+        say('sys', 'Final round: accept Dana\'s last offer or walk away.');
+        $('offerBtn').disabled = true; update(); return;
+      }
+      counter(o, t);
+      update();
+    });
+
+    function counter(you, t) {
+      // Dana moves toward you; she concedes more each round, and more to reasonable offers.
+      const own = S.last;
+      let c = clamp(.18 + .07 * S.round + (t > 45 ? .12 : 0), 0, .7);
+      const yrs = S.round < 4 ? Math.max(you.y, 5) : you.y;
+      let next;
+      for (; c >= 0; c -= .05) {
+        next = { y: yrs, a: Math.round((own.a + (you.a - own.a) * c) * 2) / 2, g: Math.round((own.g + (you.g - own.g) * c) / 5) * 5 };
+        if (teamU(next) >= threshold() - 2) break;
+      }
+      if (teamU(next) < threshold() - 2) next = own;
+      const lines = t < 20
+        ? ["That's not a serious number. I'll move, but not much.", "We're in different universes. Here's a real offer."]
+        : t < 45
+          ? ["We're getting closer. Here's where we can go.", "I can move some. Not all the way."]
+          : ["Now we're talking. Meet me here.", "We're close. Here's what I can do."];
+      say('gm', lines[Math.floor(Math.random() * lines.length)]);
+      offerLine(next, 'gm');
+      S.last = next;
+    }
+
+    $('acceptBtn').addEventListener('click', () => {
+      if (S.done || !S.last) return;
+      say('you', "We'll take it.");
+      finish(S.last, 'deal');
+    });
+    $('walkBtn').addEventListener('click', () => { if (!S.done) walkAway('you'); });
+
+    function walkAway(who) {
+      say(who === 'gm' ? 'gm' : 'you', who === 'gm' ? "I don't think we're going to get there. We'll revisit after the season." : "We're going to bet on Marcus and play out the year.");
+      finish(null, who === 'gm' ? 'gmwalk' : 'walk');
+    }
+
+    // Best deal the GM would have accepted by the end, for the debrief.
+    function bestPossible() {
+      let best = null, bu = -1;
+      for (let y = 2; y <= 6; y++) for (let a = 18; a <= 36; a += .5) for (let g = 30; g <= 100; g += 5) {
+        const o = { y, a, g };
+        if (teamU(o) >= 55) { const u = clientU(o); if (u > bu) { bu = u; best = o; } }
+      }
+      return best;
+    }
+
+    function finish(deal, how) {
+      S.done = true;
+      ['offerBtn', 'acceptBtn', 'walkBtn'].forEach(id => $(id).disabled = true);
+      setTimeout(() => showResult(deal, how), 900);
+    }
+
+    function showResult(deal, how) {
+      $('game').classList.add('hidden'); $('result').classList.remove('hidden'); window.scrollTo(0, 0);
+      const best = bestPossible(), bestU = clientU(best);
+      const u = deal ? clientU(deal) : BATNA_U;
+      const pct = Math.round(100 * (u - BATNA_U) / (bestU - BATNA_U));
+      const grade = !deal ? '—' : pct >= 90 ? 'A' : pct >= 75 ? 'B' : pct >= 55 ? 'C' : pct >= 30 ? 'D' : 'F';
+      $('resTitle').textContent = deal ? 'Deal signed' : how === 'gmwalk' ? 'Dana walked away' : 'You walked away';
+      $('grade').textContent = deal ? grade : 'No deal';
+      $('resLine').textContent = deal
+        ? (u < BATNA_U ? 'This deal is worse for Marcus than playing out the year. A deal is not automatically a win.' : `You captured about ${clamp(pct, 0, 100)}% of the value that was available above Marcus's walk-away option.`)
+        : 'Marcus plays out the year and bets on free agency. Sometimes no deal is the right deal, but this time there was a deal that beat his alternative.';
+      const row = (label, o) => o ? `<tr><td>${label}</td><td>${o.y} yrs</td><td>${fmt(o.a)}</td><td>${fmt(o.y * o.a * o.g / 100)}</td><td>${Math.round(clientU(o))}</td></tr>` : `<tr><td>${label}</td><td colspan="3">Play out the year</td><td>${BATNA_U}</td></tr>`;
+      $('cmp').innerHTML = '<tr><th></th><th>Length</th><th>Per year</th><th>Guaranteed</th><th>Value to Marcus</th></tr>' +
+        row('Your result', deal) + row('No deal (walk-away)', null) + row('Best deal Dana would accept', best);
+
+      const L = [];
+      const op = S.opening;
+      if (op) {
+        const ot = teamU(op);
+        L.push(ot < 10 ? ['Anchoring', 'Your opening was so aggressive it cost Dana\'s patience without buying you much. Anchors work best when they\'re ambitious but defensible with comparables.']
+          : ot > 55 ? ['Anchoring', 'Your opening was close to what Dana could already accept, which left money on the table. Start ambitious; you can always come down, but you can rarely go up.']
+          : ['Anchoring', 'Your opening was ambitious but grounded in the market, a solid anchor that pulled Dana\'s counters toward you.']);
+      }
+      const asked = ['cap', 'years', 'gtd'].filter(q => S.asked.has(q)).length;
+      L.push(asked >= 2 ? ['Asking questions', 'You learned what Dana actually cares about. That\'s how you find trades instead of just haggling over one number.']
+        : ['Asking questions', 'Dana would have told you the cap (average per year) was her real constraint, and that length made guarantees easier. Questions are cheap compared to guessing.']);
+      L.push(['Trading what\'s cheap for what\'s valuable', `Dana cared about years and per-year cost; Marcus cared about guaranteed money. The best deal she'd accept was ${best.y} years at ${fmt(best.a)} with ${best.g}% guaranteed: extra length she valued, in exchange for security he valued. Negotiators call this logrolling.`]);
+      L.push(['BATNA', 'Marcus\'s best alternative to a negotiated agreement was playing out the year. Any deal worth less than that (a value of 50 here) should be turned down, and knowing that number keeps you from caving or overreaching.']);
+      $('lessons').innerHTML = L.map(([t, d]) => `<div class="lesson"><b>${t}</b>${d}</div>`).join('');
+    }
+
+    $('startBtn').addEventListener('click', () => { $('intro').classList.add('hidden'); $('game').classList.remove('hidden'); reset(); });
+    $('againBtn').addEventListener('click', () => {
+      $('result').classList.add('hidden'); $('game').classList.remove('hidden');
+      ['offerBtn', 'acceptBtn', 'walkBtn'].forEach(id => $(id).disabled = false);
+      $('y').value = 4; $('a').value = 30; $('g').value = 80;
+      reset();
+    });
+    window.__neg = { teamU, clientU, bestPossible };
+  })();
+  </script>
+</body>
+</html>

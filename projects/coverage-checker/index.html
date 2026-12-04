@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Who Does This Law Cover? · Neil Jacob</title>
+  <meta name="description" content="Enter an employer's size and see which federal, New York State, and NYC workplace laws likely apply.">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../law-tools.css">
+  <style>
+    .laws { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
+    .law { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 13px 16px; display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: start; }
+    .law h3 { margin: 0; font-size: 1rem; color: var(--navy); }
+    .law .what { grid-column: 1 / -1; font-size: .88rem; color: var(--muted); margin: 0; }
+    .law .why { grid-column: 1 / -1; font-size: .92rem; margin: 4px 0 0; }
+    .law .src { grid-column: 1 / -1; font-size: .8rem; }
+    .law .src a { color: var(--accent); }
+    .status { font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+    .s-yes { background: #dff3e6; color: #1e6b3d; }
+    .s-no { background: #eceae4; color: #6d6a62; }
+    .s-maybe { background: #fdeccd; color: #8a5410; }
+    .group-title { margin: 26px 0 0; font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+    .summary-line { font-size: 1.05rem; margin: 18px 0 0; }
+    .summary-line b { color: var(--navy); }
+  </style>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <script src="../../analytics.js" defer></script>
+  <meta property="og:title" content="Who Does This Law Cover? · Neil Jacob">
+  <meta property="og:description" content="Enter an employer's size and see which federal, New York State, and NYC workplace laws likely apply.">
+  <meta property="og:image" content="https://njaco01.github.io/neiljacob/og.png">
+  <meta property="og:url" content="https://njaco01.github.io/neiljacob/projects/coverage-checker/">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="tool">
+  <main class="wrap">
+    <a class="back" href="../../">← All projects</a>
+    <h1>Who Does This Law Cover?</h1>
+    <p class="lede">Many workplace laws only apply to employers above a certain size. Enter a few facts and see which federal, New York State, and New York City laws likely reach the employer.</p>
+
+    <div class="notice"><b>General information, not legal advice.</b> Coverage can turn on details this tool can't check, like how workers are classified, whether related companies count as one employer, and exactly when the headcount was reached.</div>
+
+    <form class="card-box" autocomplete="off" onsubmit="return false">
+      <div class="grid">
+        <div class="field">
+          <label for="emp">How many employees does the employer have?</label>
+          <input type="number" id="emp" min="0" step="1" inputmode="numeric" value="12">
+          <span class="hint">Count full-time, part-time, seasonal, and temporary employees. For the federal laws, the number needs to hold for 20 or more weeks this year or last.</span>
+        </div>
+        <div class="field">
+          <label>Where is the job?</label>
+          <div class="seg" id="where">
+            <button type="button" data-v="nyc" class="on">New York City</button>
+            <button type="button" data-v="ny">Elsewhere in NY</button>
+          </div>
+        </div>
+        <div class="field" id="icField">
+          <label for="ic">Independent contractors working in the business</label>
+          <input type="number" id="ic" min="0" step="1" inputmode="numeric" value="0">
+          <span class="hint">The NYC law counts them toward its four-person minimum. Federal law doesn't.</span>
+        </div>
+        <div class="field">
+          <label for="local">Employees within 75 miles of your worksite</label>
+          <input type="number" id="local" min="0" step="1" inputmode="numeric" placeholder="Same as total">
+          <span class="hint">Used only for the FMLA.</span>
+        </div>
+        <div class="field">
+          <label for="months">Months you've worked there</label>
+          <input type="number" id="months" min="0" step="1" inputmode="numeric" value="14">
+        </div>
+        <div class="field">
+          <label for="hours">Hours worked in the last 12 months</label>
+          <input type="number" id="hours" min="0" step="10" inputmode="numeric" value="1800">
+          <span class="hint">Full-time is roughly 2,000 a year.</span>
+        </div>
+        <div class="field full">
+          <label class="check"><input type="checkbox" id="income"> The employer's net income was over $1 million last year</label>
+          <label class="check" style="margin-top:8px"><input type="checkbox" id="domestic"> The job is in a private home (nanny, housekeeper, home attendant)</label>
+          <label class="check" style="margin-top:8px"><input type="checkbox" id="gov"> The employer is a government agency</label>
+        </div>
+      </div>
+    </form>
+
+    <p class="summary-line" id="summary" aria-live="polite"></p>
+    <div id="out"></div>
+
+    <h2>How employees are counted</h2>
+    <p>For the federal laws the EEOC enforces, part-time, seasonal, and temporary employees all count, but independent contractors and owners don't. The employer needs the minimum number for every workday in at least 20 calendar weeks, in the year of the discrimination or the year before. Related companies can sometimes be counted together as one employer.</p>
+    <p>The NYC Human Rights Law counts differently: independent contractors working in the business count toward its four-person minimum, and so do the employer's own family members on the payroll.</p>
+    <p>An employer too small for a federal law can still be covered by state or city law. That gap is a big part of why New York's laws matter.</p>
+
+    <h2>Sources</h2>
+    <ul class="sources">
+      <li><a href="https://www.eeoc.gov/coverage-businessprivate-employers" target="_blank" rel="noopener">EEOC: Coverage of Business/Private Employers</a> (15 employees; 20 for age; Equal Pay Act covers virtually all employers)</li>
+      <li><a href="https://www.eeoc.gov/employers/how-do-you-count-number-employees-employer-has" target="_blank" rel="noopener">EEOC: How Do You Count the Number of Employees?</a></li>
+      <li><a href="https://www.justice.gov/crt/types-discrimination" target="_blank" rel="noopener">DOJ Immigrant and Employee Rights Section</a> (citizenship status: 4+ employees; national origin at small employers)</li>
+      <li><a href="https://webapps.dol.gov/elaws/elg/userra.htm" target="_blank" rel="noopener">U.S. DOL: USERRA</a> (virtually all employers, regardless of size)</li>
+      <li><a href="https://www.dol.gov/agencies/whd/fmla" target="_blank" rel="noopener">U.S. DOL: Family and Medical Leave Act</a> and <a href="https://www.dol.gov/agencies/whd/fact-sheets/28-FMLA" target="_blank" rel="noopener">Fact Sheet #28</a></li>
+      <li><a href="https://www.nysenate.gov/legislation/laws/EXC/292" target="_blank" rel="noopener">N.Y. Exec. Law § 292(5)</a> as amended effective Feb. 8, 2020 (all employers), summarized by <a href="https://www.littler.com/news-analysis/asap/new-york-state-significantly-expands-its-workplace-harassment-laws-again" target="_blank" rel="noopener">Littler</a></li>
+      <li><a href="https://www.nyc.gov/site/cchr/help/employers.page" target="_blank" rel="noopener">NYC Commission on Human Rights: Employers</a> and <a href="https://www.nyc.gov/assets/cchr/downloads/pdf/Title-8-Text-of-the-Law.pdf" target="_blank" rel="noopener">N.Y.C. Admin. Code § 8-102</a></li>
+      <li><a href="https://www.ny.gov/new-york-paid-sick-leave/new-york-paid-sick-leave" target="_blank" rel="noopener">New York Paid Sick Leave</a> and <a href="https://www.nyc.gov/site/dca/workers/workersrights/paid-sick-leave-law-for-workers.page" target="_blank" rel="noopener">NYC Paid Safe and Sick Leave</a></li>
+    </ul>
+    <p class="updated">Rules last checked December 4, 2026.</p>
+  </main>
+
+  <script>
+  (() => {
+    const $ = id => document.getElementById(id);
+    let where = 'nyc';
+    $('where').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      [...$('where').children].forEach(x => x.classList.toggle('on', x === b));
+      where = b.dataset.v; $('icField').classList.toggle('hidden', where !== 'nyc'); render();
+    });
+    ['emp', 'ic', 'local', 'months', 'hours', 'income', 'domestic', 'gov'].forEach(id => $(id).addEventListener('input', render));
+
+    const num = id => { const v = parseFloat($(id).value); return isNaN(v) ? null : v; };
+    const S = { yes: ['s-yes', 'Covered'], no: ['s-no', 'Not covered'], maybe: ['s-maybe', 'Depends'] };
+
+    function rules() {
+      const n = num('emp') ?? 0, ic = where === 'nyc' ? (num('ic') ?? 0) : 0;
+      const local = num('local') ?? n, months = num('months') ?? 0, hours = num('hours') ?? 0;
+      const income = $('income').checked, domestic = $('domestic').checked, gov = $('gov').checked;
+      const out = { fed: [], ny: [], nyc: [] };
+      const add = (g, name, what, status, why, src) => out[g].push({ name, what, status, why, src });
+      const EEOC = 'https://www.eeoc.gov/coverage-businessprivate-employers';
+
+      add('fed', 'Title VII of the Civil Rights Act', 'Race, color, religion, sex (including pregnancy, sexual orientation, and gender identity), national origin',
+        n >= 15 ? 'yes' : 'no', n >= 15 ? `${n} employees meets the 15-employee minimum.` : `Needs 15 or more employees; this employer has ${n}.`, EEOC);
+      add('fed', 'Americans with Disabilities Act (Title I)', 'Disability, including reasonable accommodation',
+        n >= 15 ? 'yes' : 'no', n >= 15 ? 'Meets the 15-employee minimum.' : 'Needs 15 or more employees.', EEOC);
+      add('fed', 'Genetic Information Nondiscrimination Act', 'Genetic information, including family medical history',
+        n >= 15 ? 'yes' : 'no', n >= 15 ? 'Meets the 15-employee minimum.' : 'Needs 15 or more employees.', EEOC);
+      add('fed', 'Age Discrimination in Employment Act', 'Age, for workers 40 and older',
+        n >= 20 ? 'yes' : 'no', n >= 20 ? 'Meets the 20-employee minimum.' : `Needs 20 or more employees; this employer has ${n}.`, EEOC);
+      add('fed', 'Equal Pay Act', 'Equal pay for men and women doing substantially equal work',
+        'yes', 'Covers virtually all employers, regardless of size.', EEOC);
+      add('fed', 'Immigration and Nationality Act § 1324b', 'Citizenship status in hiring and firing; national origin at small employers',
+        n >= 4 ? 'yes' : 'no', n >= 4 ? (n < 15 ? 'Four or more employees. At 4 to 14 employees, national origin claims also go here instead of to the EEOC.' : 'Four or more employees, so citizenship-status discrimination is covered.') : 'Needs four or more employees.',
+        'https://www.justice.gov/crt/types-discrimination');
+      add('fed', 'USERRA', 'Past, present, or future military service',
+        'yes', 'Applies to virtually all employers, regardless of size.', 'https://webapps.dol.gov/elaws/elg/userra.htm');
+
+      // FMLA: employer coverage + employee eligibility
+      const empCovered = gov || n >= 50;
+      let fStatus, fWhy;
+      if (!empCovered) { fStatus = 'no'; fWhy = `Private employers need 50 or more employees in 20 or more workweeks this year or last; this one has ${n}.`; }
+      else {
+        const miss = [];
+        if (months < 12) miss.push('12 months on the job');
+        if (hours < 1250) miss.push('1,250 hours in the last 12 months');
+        if (local < 50) miss.push('50 employees within 75 miles of your worksite');
+        fStatus = miss.length ? 'no' : 'yes';
+        fWhy = miss.length ? `The employer is covered, but you aren't eligible yet. Still needed: ${miss.join('; ')}.` : 'The employer is covered and you meet all three eligibility tests, so you may qualify for up to 12 weeks of unpaid, job-protected leave.';
+      }
+      add('fed', 'Family and Medical Leave Act', 'Up to 12 weeks of unpaid, job-protected leave', fStatus, fWhy, 'https://www.dol.gov/agencies/whd/fmla');
+
+      add('ny', 'NY State Human Rights Law', 'A long list of protected classes; see the protected classes tool',
+        'yes', 'Since February 8, 2020, it covers all employers in New York, regardless of size.', 'https://www.littler.com/news-analysis/asap/new-york-state-significantly-expands-its-workplace-harassment-laws-again');
+      let sick;
+      if (n >= 100) sick = ['yes', 'Up to 56 hours of paid sick leave per year (100 or more employees).'];
+      else if (n >= 5) sick = ['yes', 'Up to 40 hours of paid sick leave per year (5 to 99 employees).'];
+      else sick = ['yes', income ? 'Up to 40 hours of paid sick leave per year (4 or fewer employees, but net income over $1 million).' : 'Up to 40 hours of unpaid sick leave per year (4 or fewer employees and net income of $1 million or less).'];
+      add('ny', 'NY State Paid Sick Leave', 'Sick and safe leave, earned at 1 hour per 30 hours worked', sick[0], sick[1], 'https://www.ny.gov/new-york-paid-sick-leave/new-york-paid-sick-leave');
+
+      if (where === 'nyc') {
+        const count = n + ic;
+        let st, why;
+        if (domestic) { st = 'yes'; why = 'Employers of even one domestic worker are covered.'; }
+        else if (count >= 4) { st = 'yes'; why = ic ? `${n} employees plus ${ic} contractor${ic === 1 ? '' : 's'} = ${count}, meeting the four-person minimum.` : `${n} employees meets the four-person minimum.`; }
+        else { st = 'maybe'; why = `Only ${count} counted worker${count === 1 ? '' : 's'}, below the four-person minimum for most claims. Gender-based harassment claims, including sexual harassment, still apply to employers of any size.`; }
+        add('nyc', 'NYC Human Rights Law', 'The broadest of the three, with City-only protections like caregiver status and credit history', st, why, 'https://www.nyc.gov/site/cchr/help/employers.page');
+        add('nyc', 'NYC Paid Safe and Sick Leave', 'Sick and safe leave, plus 20 hours of paid prenatal leave', 'yes',
+          (n >= 100 ? 'Up to 56 hours paid. ' : n >= 5 || income ? 'Up to 40 hours paid. ' : 'Up to 40 hours unpaid. ') + 'Every employer, regardless of size or income, must also provide 20 hours of paid prenatal leave per 52 weeks.',
+          'https://www.nyc.gov/site/dca/workers/workersrights/paid-sick-leave-law-for-workers.page');
+      }
+      return out;
+    }
+
+    function card(r) {
+      const [cls, label] = S[r.status];
+      return `<li class="law"><h3>${r.name}</h3><span class="status ${cls}">${label}</span>
+        <p class="what">${r.what}</p><p class="why">${r.why}</p><div class="src"><a href="${r.src}" target="_blank" rel="noopener">Source</a></div></li>`;
+    }
+    function render() {
+      const r = rules();
+      const all = [...r.fed, ...r.ny, ...r.nyc];
+      const yes = all.filter(x => x.status === 'yes').length;
+      $('summary').innerHTML = `<b>${yes} of ${all.length}</b> laws below likely apply.`;
+      $('out').innerHTML =
+        `<div class="group-title">Federal</div><ul class="laws">${r.fed.map(card).join('')}</ul>` +
+        `<div class="group-title">New York State</div><ul class="laws">${r.ny.map(card).join('')}</ul>` +
+        (r.nyc.length ? `<div class="group-title">New York City</div><ul class="laws">${r.nyc.map(card).join('')}</ul>` : '');
+    }
+    render();
+  })();
+  </script>
+</body>
+</html>

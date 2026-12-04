@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Protected Classes, Side by Side · Neil Jacob</title>
+  <meta name="description" content="Compare which characteristics federal, New York State, and New York City law protect in employment.">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../law-tools.css">
+  <style>
+    .tool .wrap { max-width: 880px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+    .filters button { font: inherit; font-size: .88rem; padding: 7px 13px; border-radius: 999px; cursor: pointer; border: 1px solid #cdbf9f; background: #fffdf8; color: var(--ink); }
+    .filters button.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 16px; }
+    .count { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+    .count b { display: block; font-size: 1.7rem; color: var(--navy); line-height: 1; }
+    .count span { font-size: .8rem; color: var(--muted); }
+    table.pc { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .pc th { text-align: left; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 10px 12px; background: #f6efdd; position: sticky; top: 0; }
+    .pc th.c, .pc td.c { text-align: center; width: 92px; }
+    .pc td { padding: 11px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+    .pc tr.row { cursor: pointer; }
+    .pc tr.row:hover td { background: #fffaf0; }
+    .pc tr.row td:first-child { font-weight: 600; }
+    .pc tr.row td:first-child::after { content: " +"; color: #a0783a; font-weight: 400; }
+    .pc tr.row.open td:first-child::after { content: " −"; }
+    .mark { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-weight: 800; font-size: .85rem; }
+    .m-yes { background: #dff3e6; color: #1e6b3d; }
+    .m-no { background: #f1eee7; color: #b3ab9b; }
+    .m-part { background: #fdeccd; color: #8a5410; }
+    .pc tr.detail td { background: #fffcf4; font-size: .9rem; color: #3d3220; border-top: 0; }
+    .pc tr.detail p { margin: 0 0 6px; }
+    .pc tr.detail a { color: var(--accent); }
+    .pc tr.hidden { display: none; }
+    .key { display: flex; gap: 16px; flex-wrap: wrap; font-size: .82rem; color: var(--muted); margin-top: 10px; }
+    .key span { display: inline-flex; align-items: center; gap: 6px; }
+    .key .mark { width: 20px; height: 20px; font-size: .7rem; }
+    @media (max-width: 600px) { .pc th.c, .pc td.c { width: 54px; padding-left: 4px; padding-right: 4px; } .counts b { font-size: 1.4rem; } }
+  </style>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <script src="../../analytics.js" defer></script>
+  <meta property="og:title" content="Protected Classes, Side by Side · Neil Jacob">
+  <meta property="og:description" content="Compare which characteristics federal, New York State, and New York City law protect in employment.">
+  <meta property="og:image" content="https://njaco01.github.io/neiljacob/og.png">
+  <meta property="og:url" content="https://njaco01.github.io/neiljacob/projects/protected-classes/">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="tool">
+  <main class="wrap">
+    <a class="back" href="../../">← All projects</a>
+    <h1>Protected Classes, Side by Side</h1>
+    <p class="lede">Which traits can't be the basis for a hiring, firing, or pay decision? The answer depends on which law you're under. Federal law sets the floor; New York State adds more; New York City adds the most.</p>
+
+    <div class="notice"><b>General information, not legal advice.</b> This covers employment only, and each law has its own size limits, exceptions, and definitions. Tap a row for details and sources.</div>
+
+    <div class="counts">
+      <div class="count"><b id="cFed">0</b><span>Federal law</span></div>
+      <div class="count"><b id="cNys">0</b><span>NY State Human Rights Law</span></div>
+      <div class="count"><b id="cNyc">0</b><span>NYC Human Rights Law</span></div>
+    </div>
+
+    <div class="filters" id="filters">
+      <button data-f="all" class="on">All</button>
+      <button data-f="beyondFed">Beyond federal law</button>
+      <button data-f="nycOnly">NYC only</button>
+      <button data-f="everywhere">Protected everywhere</button>
+    </div>
+
+    <table class="pc">
+      <thead><tr><th>Protected trait</th><th class="c">Federal</th><th class="c">NY State</th><th class="c">NYC</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="key">
+      <span><span class="mark m-yes">✓</span> Protected</span>
+      <span><span class="mark m-part">~</span> Partly, or under a different law</span>
+      <span><span class="mark m-no">–</span> Not listed</span>
+    </div>
+
+    <h2>Why the lists differ</h2>
+    <p>Federal anti-discrimination law is a patchwork of separate statutes (Title VII, the ADA, the ADEA, GINA, and others), each passed for a specific problem. New York State's Human Rights Law and the NYC Human Rights Law each gather everything into one statute and have been amended often, so they've picked up categories Congress hasn't, like marital status, arrest records, and, in the City, credit history and caregiver status.</p>
+    <p>The City law is also interpreted more generously. Courts are told to read it broadly to serve its remedial purpose, independent of how similar federal or state laws are read.</p>
+
+    <h2>Sources</h2>
+    <ul class="sources">
+      <li><a href="https://www.eeoc.gov/coverage-businessprivate-employers" target="_blank" rel="noopener">EEOC: Coverage of Business/Private Employers</a></li>
+      <li><a href="https://www.justice.gov/crt/types-discrimination" target="_blank" rel="noopener">DOJ Immigrant and Employee Rights Section</a> (citizenship status)</li>
+      <li><a href="https://webapps.dol.gov/elaws/elg/userra.htm" target="_blank" rel="noopener">U.S. DOL: USERRA</a> (military service)</li>
+      <li><a href="https://www.nysenate.gov/legislation/laws/EXC/296" target="_blank" rel="noopener">N.Y. Executive Law § 296</a> and <a href="https://ag.ny.gov/publications/workplace-discrimination-and-harassment" target="_blank" rel="noopener">NY Attorney General: Workplace discrimination and harassment</a></li>
+      <li><a href="https://a860-gpp.nyc.gov/downloads/x920g0048?locale=en" target="_blank" rel="noopener">NYC Commission legal guidance</a> (the City law must be construed independently and liberally)</li>
+      <li><a href="https://www.nyc.gov/site/cchr/law/the-law.page" target="_blank" rel="noopener">NYC Commission on Human Rights: The Law</a> and <a href="https://www.nyc.gov/assets/cchr/downloads/pdf/materials/ProtectedClasses_Factsheet.pdf" target="_blank" rel="noopener">Protected Classes fact sheet</a></li>
+    </ul>
+    <p class="updated">Lists last checked December 4, 2026.</p>
+  </main>
+
+  <script>
+  (() => {
+    const SRC = {
+      eeoc: 'https://www.eeoc.gov/coverage-businessprivate-employers',
+      ier: 'https://www.justice.gov/crt/types-discrimination',
+      userra: 'https://webapps.dol.gov/elaws/elg/userra.htm',
+      nys: 'https://www.nysenate.gov/legislation/laws/EXC/296',
+      ag: 'https://ag.ny.gov/publications/workplace-discrimination-and-harassment',
+      nyc: 'https://www.nyc.gov/site/cchr/law/the-law.page',
+      hair: 'https://www.kelleydrye.com/viewpoints/blogs/labor-days/new-york-2020-new-decade-new-laws',
+      lab194a: 'https://www.nysenate.gov/legislation/laws/LAB/194-A',
+      lab203e: 'https://www.nysenate.gov/legislation/laws/LAB/203-E',
+    };
+    // [trait, fed, nys, nyc, note, sources]   values: 1 = protected, .5 = partly/other law, 0 = not listed
+    const ROWS = [
+      ['Race', 1, 1, 1, 'Protected under all three. Since 2019, New York State law defines race to include traits historically associated with race, such as hair texture and protective hairstyles like braids, twists, and locks.', ['eeoc', 'nys', 'hair', 'nyc']],
+      ['Color', 1, 1, 1, 'Protected under all three.', ['eeoc', 'nys', 'nyc']],
+      ['Religion / creed', 1, 1, 1, 'Protected under all three, including reasonable accommodation of religious practices.', ['eeoc', 'nys', 'nyc']],
+      ['National origin', 1, 1, 1, 'Protected under all three. At federal level, small employers (4 to 14 employees) are covered through the Immigration and Nationality Act rather than Title VII.', ['eeoc', 'ier', 'nys', 'nyc']],
+      ['Sex / gender', 1, 1, 1, 'Protected under all three, including sexual harassment.', ['eeoc', 'nys', 'nyc']],
+      ['Pregnancy', 1, 1, 1, 'Federal law treats pregnancy discrimination as sex discrimination. New York State lists pregnancy-related conditions, and the City protects pregnancy and lactation accommodations.', ['eeoc', 'ag', 'nyc']],
+      ['Sexual orientation', 1, 1, 1, 'The EEOC treats sexual orientation discrimination as sex discrimination; both New York laws list it expressly.', ['eeoc', 'nys', 'nyc']],
+      ['Gender identity or expression', 1, 1, 1, 'The EEOC treats transgender status as part of sex; New York State protects gender identity or expression, and the City protects gender identity.', ['eeoc', 'nys', 'nyc']],
+      ['Age', 1, 1, 1, 'Federal law (the ADEA) protects only workers 40 and older, at employers with 20 or more employees. The New York laws list age without that federal 40-and-over limit.', ['eeoc', 'nys', 'nyc']],
+      ['Disability', 1, 1, 1, 'Protected under all three, including reasonable accommodation.', ['eeoc', 'nys', 'nyc']],
+      ['Genetic information', 1, 1, 0, 'Federal law (GINA) protects genetic information, including family medical history. New York State protects "predisposing genetic characteristics." The City Commission\'s list of protected classes doesn\'t name it separately.', ['eeoc', 'nys', 'nyc']],
+      ['Citizenship or immigration status', .5, 1, 1, 'Federal protection comes from the Immigration and Nationality Act, not the EEOC laws, and applies to hiring and firing at employers with 4 or more employees, for U.S. citizens and certain other protected groups. Both New York laws protect it broadly.', ['ier', 'nys', 'nyc']],
+      ['Military service / veteran status', .5, 1, 1, 'Federal protection comes from USERRA, which covers virtually all employers. New York State protects military status; the City protects veterans and active military service members.', ['userra', 'nys', 'nyc']],
+      ['Marital status', 0, 1, 1, 'Not protected by federal employment law. Protected by both New York laws.', ['nys', 'nyc']],
+      ['Partnership status', 0, 0, 1, 'NYC only, alongside marital status.', ['nyc']],
+      ['Familial status', 0, 1, 0, 'New York State protects familial status, such as being pregnant or having children. The City covers related ground through caregiver status.', ['nys', 'ag']],
+      ['Caregiver status', 0, 0, 1, 'NYC only. Protects people who care for a child or a relative or household member with a disability.', ['nyc']],
+      ['Status as a victim of domestic violence', 0, 1, 1, 'New York State protects domestic violence victim status; the City also covers victims of stalking and sex offenses.', ['nys', 'nyc']],
+      ['Arrest or conviction record', 0, 1, 1, 'Not a protected class under federal law. Protected under both New York laws, with specific rules on when an employer may consider a record.', ['ag', 'nyc']],
+      ['Credit history', 0, 0, 1, 'NYC only. Employers generally can\'t use credit history in employment decisions.', ['nyc']],
+      ['Unemployment status', 0, 0, 1, 'NYC only. Employers can\'t refuse to hire someone because they\'re currently unemployed.', ['nyc']],
+      ['Salary history', 0, 0, 1, 'NYC\'s Human Rights Law bars employers from asking about or relying on salary history. (New York State has a separate salary history ban in Labor Law § 194-a.)', ['nyc', 'lab194a']],
+      ['Sexual and reproductive health decisions', 0, 0, 1, 'Listed in the NYC Human Rights Law. (New York State protects these decisions through Labor Law § 203-e rather than the Human Rights Law.)', ['nyc', 'lab203e']],
+      ['Height and weight', 0, 0, 1, 'NYC only, since November 22, 2023.', ['nyc']],
+    ];
+
+    const mark = v => v === 1 ? '<span class="mark m-yes">✓</span>' : v === .5 ? '<span class="mark m-part">~</span>' : '<span class="mark m-no">–</span>';
+    const label = { eeoc: 'EEOC', ier: 'DOJ IER', userra: 'USERRA', nys: 'Exec. Law § 296', ag: 'NY Attorney General', nyc: 'NYC Commission', hair: 'Kelley Drye summary', lab194a: 'Labor Law § 194-a', lab203e: 'Labor Law § 203-e' };
+    const tbody = document.getElementById('rows');
+    tbody.innerHTML = ROWS.map((r, i) => `
+      <tr class="row" data-i="${i}" tabindex="0"><td>${r[0]}</td><td class="c">${mark(r[1])}</td><td class="c">${mark(r[2])}</td><td class="c">${mark(r[3])}</td></tr>
+      <tr class="detail hidden" data-d="${i}"><td colspan="4"><p>${r[4]}</p><p class="small">Sources: ${r[5].map(s => `<a href="${SRC[s]}" target="_blank" rel="noopener">${label[s]}</a>`).join(' · ')}</p></td></tr>`).join('');
+
+    const count = k => ROWS.filter(r => r[k] === 1).length;
+    document.getElementById('cFed').textContent = count(1) + ROWS.filter(r => r[1] === .5).length;
+    document.getElementById('cNys').textContent = count(2);
+    document.getElementById('cNyc').textContent = count(3);
+
+    function toggle(tr) {
+      const d = tbody.querySelector(`[data-d="${tr.dataset.i}"]`);
+      const open = d.classList.toggle('hidden') === false;
+      tr.classList.toggle('open', open);
+    }
+    tbody.addEventListener('click', e => { const tr = e.target.closest('tr.row'); if (tr && !e.target.closest('a')) toggle(tr); });
+    tbody.addEventListener('keydown', e => { const tr = e.target.closest('tr.row'); if (tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(tr); } });
+
+    const tests = {
+      all: () => true,
+      beyondFed: r => r[1] !== 1 && (r[2] === 1 || r[3] === 1),
+      nycOnly: r => r[3] === 1 && r[2] === 0 && r[1] === 0,
+      everywhere: r => r[1] === 1 && r[2] === 1 && r[3] === 1,
+    };
+    document.getElementById('filters').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      document.querySelectorAll('#filters button').forEach(x => x.classList.toggle('on', x === b));
+      ROWS.forEach((r, i) => {
+        const show = tests[b.dataset.f](r);
+        const tr = tbody.querySelector(`[data-i="${i}"]`), d = tbody.querySelector(`[data-d="${i}"]`);
+        tr.classList.toggle('hidden', !show);
+        if (!show) { d.classList.add('hidden'); tr.classList.remove('open'); }
+      });
+    });
+  })();
+  </script>
+</body>
+</html>

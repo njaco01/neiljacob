@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TLC Cases at OATH, Explained · Neil Jacob</title>
+  <meta name="description" content="A plain-English walkthrough of how NYC Taxi and Limousine Commission cases move through OATH, built from public sources.">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../law-tools.css">
+  <style>
+    .tabs { display: flex; gap: 8px; margin: 4px 0 18px; flex-wrap: wrap; }
+    .tabs button { flex: 1 1 220px; font: inherit; text-align: left; padding: 12px 14px; border-radius: 12px; cursor: pointer; border: 1px solid #cdbf9f; background: #fffdf8; color: var(--ink); }
+    .tabs button b { display: block; font-size: 1rem; color: var(--navy); }
+    .tabs button span { font-size: .82rem; color: var(--muted); }
+    .tabs button.on { background: var(--navy); border-color: var(--navy); }
+    .tabs button.on b, .tabs button.on span { color: #fff; }
+    .track { list-style: none; padding: 0; margin: 0; counter-reset: step; position: relative; }
+    .track::before { content: ""; position: absolute; left: 19px; top: 10px; bottom: 10px; width: 2px; background: #dccaa0; }
+    .step { position: relative; padding: 0 0 12px 56px; counter-increment: step; }
+    .step::before {
+      content: counter(step); position: absolute; left: 0; top: 4px; width: 40px; height: 40px; border-radius: 50%;
+      display: grid; place-items: center; font-weight: 800; color: #fff; background: var(--navy); box-shadow: 0 0 0 4px var(--paper);
+    }
+    .step details { background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+    .step summary { list-style: none; cursor: pointer; padding: 13px 16px; display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+    .step summary::-webkit-details-marker { display: none; }
+    .step summary b { color: var(--navy); font-size: 1.02rem; }
+    .step summary small { display: block; color: var(--muted); font-size: .85rem; font-weight: 400; margin-top: 2px; }
+    .step summary::after { content: "+"; font-size: 1.3rem; color: #a0783a; transition: transform .2s; }
+    .step details[open] summary::after { transform: rotate(45deg); }
+    .step .body { padding: 0 16px 14px; font-size: .94rem; }
+    .step .body ul { padding-left: 18px; margin: 6px 0; }
+    .step .body li { margin-bottom: 5px; }
+    .step .body .src { font-size: .8rem; }
+    .step .body a { color: var(--accent); }
+    .tip { border-left: 3px solid #c9952b; background: #fff8e8; padding: 8px 12px; border-radius: 0 8px 8px 0; margin: 8px 0; font-size: .9rem; }
+    .clock-chip { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; background: #fdeccd; color: #8a5410; padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; }
+    .gloss { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 600px) { .gloss { grid-template-columns: 1fr; } }
+    .gloss div { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .9rem; }
+    .gloss b { color: var(--navy); }
+    .expand { font: inherit; font-size: .85rem; border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0; margin: 0 0 10px; text-decoration: underline; }
+  </style>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <script src="../../analytics.js" defer></script>
+  <meta property="og:title" content="TLC Cases at OATH, Explained · Neil Jacob">
+  <meta property="og:description" content="A plain-English walkthrough of how NYC Taxi and Limousine Commission cases move through OATH, built from public sources.">
+  <meta property="og:image" content="https://njaco01.github.io/neiljacob/og.png">
+  <meta property="og:url" content="https://njaco01.github.io/neiljacob/projects/oath-explainer/">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="tool">
+  <main class="wrap">
+    <a class="back" href="../../">← All projects</a>
+    <h1>TLC Cases at OATH, Explained</h1>
+    <p class="lede">When the NYC Taxi and Limousine Commission (TLC) charges a driver or other licensee, the case is decided by a separate city tribunal, the Office of Administrative Trials and Hearings (OATH). Here's how those cases move, step by step.</p>
+
+    <div class="notice"><b>General information, not legal advice.</b> Built only from public OATH and TLC materials; nothing here comes from any individual case. Rules and deadlines change, so check your own paperwork and the linked sources, and consider getting a lawyer, especially if your license is at stake.</div>
+
+    <h2>Which kind of case is it?</h2>
+    <div class="tabs" id="tabs">
+      <button class="on" data-t="summons"><b>I got a TLC summons</b><span>Rule violations heard at the OATH Hearings Division. Fines, points, and sometimes suspension.</span></button>
+      <button data-t="license"><b>TLC wants to suspend or revoke my license</b><span>Arrest, fitness, and other license cases tried at the OATH Trials Division.</span></button>
+    </div>
+
+    <button class="expand" id="expandAll">Open all steps</button>
+
+    <!-- ===== Track 1: Summons ===== -->
+    <ol class="track" id="t-summons">
+      <li class="step"><details open>
+        <summary><span><b>Read the whole summons</b><small>It tells you what you're charged with and what's at stake.</small></span></summary>
+        <div class="body">
+          <p>The summons lists the TLC rules you're accused of breaking, the possible penalties, and the date and details of your hearing. Read all of it before deciding what to do.</p>
+          <p>OATH is independent of TLC. Hearing officers at OATH decide cases brought by many city agencies, and TLC is one of them.</p>
+          <p class="src">Sources: <a href="https://www.nyc.gov/site/tlc/drivers/receive-a-summons.page" target="_blank" rel="noopener">TLC: Received a Driver License Summons?</a> · <a href="https://nyc-business.nyc.gov/nycbusiness/description/environmental-control-board-violations" target="_blank" rel="noopener">NYC Business: Hearings at OATH</a></p>
+        </div></details></li>
+
+      <li class="step"><details>
+        <summary><span><b>Decide: pay, settle, or fight</b><small>Three paths, each with trade-offs.</small></span></summary>
+        <div class="body">
+          <ul>
+            <li><b>Admit and pay.</b> TLC's online system lets you plead guilty and pay for many summonses.</li>
+            <li><b>Settle.</b> TLC sometimes mails a settlement offer with a reduced fine. If you haven't received one, you can ask TLC directly. Settlement offers aren't given over the phone.</li>
+            <li><b>Fight it.</b> Ask for a hearing and present your side to an OATH hearing officer.</li>
+          </ul>
+          <div class="tip">Pleading guilty can carry points or other consequences beyond the fine. Read the penalties on the summons before choosing.</div>
+          <p class="src">Source: <a href="https://www.nyc.gov/site/tlc/drivers/receive-a-summons.page" target="_blank" rel="noopener">TLC: Received a Driver License Summons?</a></p>
+        </div></details></li>
+
+      <li class="step"><details>
+        <summary><span><b>Pick how to have your hearing</b><small>Most hearings happen by phone or online.</small></span></summary>
+        <div class="body">
+          <ul>
+            <li><b>By phone:</b> request it at least <b>3 business days</b> (and no more than one month) before the hearing date.<span class="clock-chip">Deadline</span></li>
+            <li><b>Online:</b> if your summons is eligible, submit a written defense through OATH's website.</li>
+            <li><b>In person:</b> email OATH at least <b>5 business days</b> before the hearing date.<span class="clock-chip">Deadline</span></li>
+          </ul>
+          <p>You must schedule a phone or in-person hearing ahead of time, even though the summons already lists a date and time. If you need a different date, contact OATH to reschedule.</p>
+          <p class="src">Sources: <a href="https://www.nyc.gov/site/oath/hearings/hearings-and-defaults.page" target="_blank" rel="noopener">OATH: Hearings and Defaults</a> · <a href="https://portal.311.nyc.gov/article/?kanumber=KA-02019" target="_blank" rel="noopener">NYC 311</a></p>
+        </div></details></li>
+
+      <li class="step"><details>
+        <summary><span><b>Don't miss it</b><small>Missing the hearing is usually the worst outcome.</small></span></summary>
+        <div class="body">
+          <p>If you don't respond by the hearing date, you're found "in violation" by default and can face a higher fine. For TLC summonses, a judge can find you guilty in your absence and impose fines, points, or even suspension or revocation of your TLC license.</p>
+          <p><b>If you already missed it:</b> you can ask OATH for a new hearing. OATH's current guidance says it will grant the request if it's received within <b>75 days</b> of the missed hearing date, and you can generally do this only once per summons.<span class="clock-chip">Deadline</span></p>
+          <p class="src">Sources: <a href="https://www.nyc.gov/site/oath/hearings/hearings-and-defaults.page" target="_blank" rel="noopener">OATH: Hearings and Defaults</a> · <a href="https://www.nyc.gov/site/tlc/drivers/receive-a-summons.page" target="_blank" rel="noopener">TLC</a> · <a href="https://www.nyc.gov/site/oath/hearings/reopen-a-missed-hearing-default-online.page" target="_blank" rel="noopener">OATH: Reopen a Missed Hearing</a> · <a href="https://www.nyc.gov/assets/oath/downloads/pdf/en-what-is-oathhd.pdf" target="_blank" rel="noopener">What is the OATH Hearings Division?</a></p>
+        </div></details></li>
+
+      <li class="step"><details>
+        <summary><span><b>The hearing and the decision</b><small>An OATH hearing officer decides; the decision comes to you in person or by mail.</small></span></summary>
+        <div class="body">
+          <p>At the hearing you can explain your side and offer evidence. Afterward, the OATH Hearings Division gives or mails the decision to you and to TLC.</p>
+          <p class="src">Source: <a href="https://www.nyc.gov/site/oath/hearings/appeal-a-decision.page" target="_blank" rel="noopener">OATH: Appeal a Decision</a></p>
+        </div></details></li>
+
+      <li class="step"><details>
+        <summary><span><b>Appeal if you disagree</b><small>Either side can appeal, on a short clock.</small></span></summary>
+        <div class="body">
+          <ul>
+            <li>File within <b>30 days</b> of the decision, or <b>35 days</b> if it was mailed to you.<span class="clock-chip">Deadline</span></li>
+            <li>In most cases you must pay the fine first; if you win, it's refunded.</li>
+            <li>You must also send a copy of your appeal to the agency that issued the summons.</li>
+            <li>When the appeal involves suspending or revoking a TLC license, the other side gets only 7 days to respond (12 if mailed), and the Appeals Unit decides on an expedited basis.</li>
+          </ul>
+          <p class="src">Sources: <a href="https://www.nyc.gov/site/oath/hearings/appeal-a-decision.page" target="_blank" rel="noopener">OATH: Appeal a Decision</a> · <a href="https://portal.311.nyc.gov/article/?kanumber=KA-02019" target="_blank" rel="noopener">NYC 311</a> · <a href="https://www.nyc.gov/assets/oath/downloads/pdf/En_AppealResponseForm.pdf" target="_blank" rel="noopener">OATH Appeal Response Form</a> · <a href="https://www.nyc.gov/assets/oath/downloads/pdf/FinalRule-Procedures-Followed-ByOATH.pdf" target="_blank" rel="noopener">OATH rule on TLC cases</a></p>
+        </div></details></li>
+    </ol>
+
+    <!-- ===== Track 2: License cases ===== -->
+    <ol class="track hidden" id="t-license">
+      <li class="step"><details open>
+        <summary><span><b>Know what kind of case it is</b><small>These are about your TLC license, not your DMV license.</small></span></summary>
+        <div class="body">
+          <p>The OATH Trials Division hears cases where TLC wants to suspend or revoke a TLC-issued license, including:</p>
+          <ul>
+            <li><b>Arrest cases:</b> after an arrest, TLC may suspend the license before trial.</li>
+            <li><b>Fitness cases:</b> for example, a positive drug test, a criminal conviction, or fraud.</li>
+            <li><b>Other cases:</b> not following TLC directives, overcharging, and certain passenger complaints.</li>
+          </ul>
+          <p><b>Suspension</b> means losing the license until a future date. <b>Revocation</b> means losing it for good; getting a new one later is a separate application at TLC.</p>
+          <p class="src">Sources: <a href="https://www.nyc.gov/assets/oath/downloads/pdf/oath-taxi-cases-guide-EN.pdf" target="_blank" rel="noopener">OATH: Taxi and TLC-Licensee Cases guide</a> · <a href="https://www.nyc.gov/site/oath/trials/case-types-guides.page" target="_blank" rel="noopener">OATH Trials Division case types</a></p>
+        </div></details></li>
+
+      <li class="step"><details>
+        <summary><span><b>Consider a lawyer</b><small>You can represent yourself, but the stakes are higher here.</small></span></summary>
+        <div class="body">
+          <p>You have the right to appear with a lawyer or representative at OATH, and you're also allowed to represent yourself.</p>
+          <p class="src">Source: <a href="https://www.nyc.gov/assets/oath/downloads/pdf/oath-taxi-cases-guide-EN.pdf" target="_blank" rel="noopener">OATH taxi cases guide</a></p>
+        </div></details></li>
+
+      <li class="step"><details>
+        <summary><span><b>The settlement conference</b><small>A chance to resolve the case before trial.</small></span></summary>
+        <div class="body">
+          <p>A conference judge meets with you and a TLC representative, online or in the courtroom, to see whether the case can settle. Settlement is voluntary for both sides. Terms can include fines, a suspension or license surrender, pleading to charges that carry points, or paying restitution.</p>
+          <p>If the case doesn't settle, a <b>different</b> judge holds the trial.</p>
+          <p class="src">Source: <a href="https://www.nyc.gov/assets/oath/downloads/pdf/oath-taxi-cases-guide-EN.pdf" target="_blank" rel="noopener">OATH taxi cases guide</a></p>
+        </div></details></li>
+
+      <li class="step"><details>
+        <summary><span><b>Get ready for trial</b><small>Exchange documents and line up witnesses.</small></span></summary>
+        <div class="body">
+          <ul>
+            <li>Each side can request documents from the other in writing.</li>
+            <li>You can ask for subpoenas to bring in witnesses or documents.</li>
+            <li>Send your documents and witness list to the judge and the TLC attorney before the trial date.</li>
+          </ul>
+          <p class="src">Source: <a href="https://www.nyc.gov/assets/oath/downloads/pdf/oath-taxi-cases-guide-EN.pdf" target="_blank" rel="noopener">OATH taxi cases guide</a></p>
+        </div></details></li>
+
+      <li class="step"><details>
+        <summary><span><b>The trial</b><small>It works like a short courtroom trial.</small></span></summary>
+        <div class="body">
+          <p>TLC goes first, through its attorney. The order is: opening statements, TLC's evidence and witnesses, your cross-examination, your evidence and witnesses, TLC's cross-examination, then closing statements. Witnesses testify under oath, and the judge may ask questions too. Interpreters are free.</p>
+          <div class="tip">TLC has to persuade the judge. In arrest cases, for example, TLC must show that letting you keep the license would pose a direct and substantial threat to public health or safety.</div>
+          <p class="src">Source: <a href="https://www.nyc.gov/assets/oath/downloads/pdf/oath-taxi-cases-guide-EN.pdf" target="_blank" rel="noopener">OATH taxi cases guide</a></p>
+        </div></details></li>
+
+      <li class="step"><details>
+        <summary><span><b>Report and Recommendation, then TLC decides</b><small>The OATH judge recommends; TLC makes the final call.</small></span></summary>
+        <div class="body">
+          <p>The judge writes a <b>Report and Recommendation</b>, usually sent to the TLC Chairperson, and you get a copy. You can send TLC written comments before it makes a final decision. Decisions are also posted online.</p>
+          <p class="src">Sources: <a href="https://www.nyc.gov/assets/oath/downloads/pdf/oath-taxi-cases-guide-EN.pdf" target="_blank" rel="noopener">OATH taxi cases guide</a> · <a href="https://www.nyc.gov/site/oath/hearings/decisions1225.page" target="_blank" rel="noopener">Example OATH decision summaries</a></p>
+        </div></details></li>
+
+      <li class="step"><details>
+        <summary><span><b>If TLC rules against you</b><small>The next stop is state court.</small></span></summary>
+        <div class="body">
+          <p>You can challenge TLC's final decision in New York State Supreme Court. For passenger or consumer complaint cases, you first appeal to the full Commission. Ask a lawyer about the exact procedure and deadline, because court challenges to agency decisions move on short timelines.</p>
+          <p class="src">Source: <a href="https://www.nyc.gov/assets/oath/downloads/pdf/oath-taxi-cases-guide-EN.pdf" target="_blank" rel="noopener">OATH taxi cases guide</a></p>
+        </div></details></li>
+    </ol>
+
+    <h2>Who's who</h2>
+    <div class="gloss">
+      <div><b>TLC</b>: the city agency that licenses taxis, for-hire vehicles, drivers, and bases, and brings the charges.</div>
+      <div><b>OATH</b>: the independent city tribunal that decides the cases.</div>
+      <div><b>Hearings Division</b>: where summonses are heard by hearing officers.</div>
+      <div><b>Trials Division</b>: where administrative law judges try license suspension and revocation cases.</div>
+      <div><b>Default</b>: a loss for not showing up or responding in time.</div>
+      <div><b>Report and Recommendation</b>: the OATH judge's written findings and suggested outcome for TLC to accept or reject.</div>
+    </div>
+
+    <p class="updated">Built from public sources, last checked December 4, 2026. Made by a law student who has worked on these cases; this page shares only what's publicly available.</p>
+  </main>
+
+  <script>
+    const tabs = document.getElementById('tabs');
+    tabs.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      tabs.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      document.getElementById('t-summons').classList.toggle('hidden', b.dataset.t !== 'summons');
+      document.getElementById('t-license').classList.toggle('hidden', b.dataset.t !== 'license');
+      setExpand(false);
+    });
+    let expanded = false;
+    function setExpand(v) {
+      expanded = v;
+      document.querySelectorAll('.track:not(.hidden) details').forEach((d, i) => d.open = v || i === 0);
+      document.getElementById('expandAll').textContent = v ? 'Close all steps' : 'Open all steps';
+    }
+    document.getElementById('expandAll').addEventListener('click', () => setExpand(!expanded));
+  </script>
+</body>
+</html>

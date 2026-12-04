@@ -7,6 +7,15 @@
   <meta name="description" content="Neil Jacob: games, law stuff, and other things built for the browser.">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="home.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script src="analytics.js" defer></script>
+  <meta property="og:title" content="Neil Jacob">
+  <meta property="og:description" content="Law student at Hofstra Law. Games, law tools, and other things built for the browser, plus an interactive resume.">
+  <meta property="og:image" content="https://njaco01.github.io/neiljacob/og.png">
+  <meta property="og:url" content="https://njaco01.github.io/neiljacob/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#10324a">
 </head>
 <body class="home">
 
@@ -208,6 +217,18 @@
               <span class="card-desc">The LSAT edition of Deep Dicta: question types, reasoning flaws, and logic words, with a study note for each answer.</span>
             </a>
           </li>
+          <li>
+            <a class="card" href="projects/name-that-case/">
+              <span class="card-title">Name That Case</span>
+              <span class="card-desc">Three famous cases a day, revealed one clue at a time. Guess early for more points.</span>
+            </a>
+          </li>
+          <li>
+            <a class="card" href="projects/negotiation-sim/">
+              <span class="card-title">The Extension</span>
+              <span class="card-desc">Negotiate a pro football contract extension against a GM who reacts to every offer.</span>
+            </a>
+          </li>
         </ul>
       </div>
 
@@ -224,6 +245,24 @@
             <a class="card" href="projects/claim-deadlines/">
               <span class="card-title">NY Employment Claim Deadlines</span>
               <span class="card-desc">Enter a date and see the filing deadlines for federal, New York State, and NYC employment claims.</span>
+            </a>
+          </li>
+          <li>
+            <a class="card" href="projects/coverage-checker/">
+              <span class="card-title">Who Does This Law Cover?</span>
+              <span class="card-desc">Enter an employer's size and see which federal, state, and NYC workplace laws likely apply.</span>
+            </a>
+          </li>
+          <li>
+            <a class="card" href="projects/protected-classes/">
+              <span class="card-title">Protected Classes, Side by Side</span>
+              <span class="card-desc">Compare what federal, New York State, and NYC law protect, and see where the City goes furthest.</span>
+            </a>
+          </li>
+          <li>
+            <a class="card" href="projects/oath-explainer/">
+              <span class="card-title">TLC Cases at OATH, Explained</span>
+              <span class="card-desc">A step-by-step guide to how Taxi and Limousine Commission cases move through the city's tribunal.</span>
             </a>
           </li>
         </ul>
@@ -244,6 +283,18 @@
         <a class="stat stat-link" href="#villanova" id="statVillanova"><b>Top 8</b><span>Villanova Pro Sports Negotiation Competition</span><em class="press-pill">In the news &darr;</em></a>
         <div class="stat"><b>2</b><span>NYC Bar Association committees</span></div>
         <div class="stat"><b>$25K</b><span>Raised in charity sponsorships</span></div>
+      </div>
+
+      <div class="print-head" aria-hidden="true">
+        <div class="ph-name">Neil Jacob</div>
+        <div class="ph-contact">njacob10@pride.hofstra.edu · njaco01.github.io/neiljacob</div>
+      </div>
+
+      <div class="resume-actions">
+        <button type="button" class="print-btn" id="printBtn">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          Print or save as PDF
+        </button>
       </div>
 
       <nav class="chips filters" aria-label="Filter resume">
@@ -621,6 +672,24 @@
       card.open = true;
       document.getElementById('villanova').scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
+
+    // ---- Print / save resume as PDF: open every entry, show everything, then restore ----
+    let printState = null;
+    function beforePrint() {
+      const ds = [...document.querySelectorAll('.entries details')];
+      printState = { open: ds.map(d => d.open), hidden: [...document.querySelectorAll('.entries .entry.hidden')] };
+      ds.forEach(d => d.open = true);
+      printState.hidden.forEach(li => li.classList.remove('hidden'));
+    }
+    function afterPrint() {
+      if (!printState) return;
+      document.querySelectorAll('.entries details').forEach((d, i) => d.open = printState.open[i]);
+      printState.hidden.forEach(li => li.classList.add('hidden'));
+      printState = null;
+    }
+    window.addEventListener('beforeprint', beforePrint);
+    window.addEventListener('afterprint', afterPrint);
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
 
     // ---- Resume filter ----
     const filterBtns = document.querySelectorAll('.filters button');
