@@ -13,7 +13,12 @@
   <!-- ============ HERO: layered beach scene (parallax) ============ -->
   <header class="hero" id="top">
     <div class="sky"></div>
-    <div class="dusk" id="dusk"></div>
+    <!-- stars (visible at night) -->
+    <div class="layer" data-speed="0.9">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <g id="stars" fill="#fff"></g>
+      </svg>
+    </div>
 
     <!-- sun: sinks as you scroll -->
     <div class="layer" data-speed="0.82">
@@ -24,13 +29,22 @@
             <stop offset="100%" stop-color="#ffd98a" stop-opacity="0"/>
           </radialGradient>
         </defs>
-        <circle cx="840" cy="430" r="190" fill="url(#glow)"/>
-        <circle cx="840" cy="430" r="68" fill="#ffe3a3"/>
+        <g id="sun">
+          <circle cx="0" cy="0" r="190" fill="url(#glow)"/>
+          <circle id="sun-disc" cx="0" cy="0" r="68" fill="#ffe3a3"/>
+        </g>
+        <g id="moon" style="display:none">
+          <circle cx="0" cy="0" r="120" fill="#dfe6ff" opacity=".08"/>
+          <circle cx="0" cy="0" r="42" fill="#f1efe4"/>
+          <circle cx="-12" cy="-8" r="7" fill="#dcd8c8"/>
+          <circle cx="10" cy="12" r="5" fill="#dcd8c8"/>
+          <circle cx="14" cy="-14" r="4" fill="#dcd8c8"/>
+        </g>
       </svg>
     </div>
 
     <!-- clouds -->
-    <div class="layer" data-speed="0.55">
+    <div class="layer" data-speed="0.55" id="clouds">
       <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <g fill="#fff" opacity=".85" class="drift">
           <ellipse cx="260" cy="200" rx="110" ry="26"/>
@@ -59,7 +73,7 @@
         </defs>
         <rect x="0" y="520" width="1440" height="380" fill="url(#sea)"/>
         <!-- sun reflection on the water -->
-        <g fill="#ffe9b8" opacity=".55">
+        <g id="glint" fill="#ffe9b8" opacity=".55">
           <rect x="800" y="532" width="80" height="3" rx="1.5"/>
           <rect x="810" y="548" width="60" height="3" rx="1.5"/>
           <rect x="822" y="566" width="38" height="3" rx="1.5"/>
@@ -93,12 +107,17 @@
       </svg>
     </div>
 
+    <div class="tint" id="tint"></div>
+
+    <div class="clock" id="clock" data-fade></div>
+
     <div class="hero-text" data-fade>
       <h1>Neil Jacob</h1>
       <p>Games, legal tools, and other things I've built for the browser.</p>
       <nav class="hero-links">
         <a href="#projects">Projects</a>
         <a href="#resume">Resume</a>
+        <a href="mailto:njacob10@pride.hofstra.edu">Contact</a>
       </nav>
     </div>
 
@@ -301,6 +320,11 @@
         </li>
       </ol>
     </div>
+    <div class="wrap contact" id="contact">
+      <h3>Get in touch</h3>
+      <p>The best way to reach me is my school email.</p>
+      <a class="contact-btn" href="mailto:njacob10@pride.hofstra.edu">njacob10@pride.hofstra.edu</a>
+    </div>
     <footer class="foot">
       <a href="#top">Back to the beach ↑</a>
     </footer>
@@ -311,7 +335,6 @@
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const layers = [...document.querySelectorAll('.layer')];
     const fades = [...document.querySelectorAll('[data-fade]')];
-    const dusk = document.getElementById('dusk');
     const hero = document.querySelector('.hero');
     let ticking = false;
 
@@ -326,13 +349,109 @@
         f.style.opacity = 1 - p * 1.8;
         if (!reduce) f.style.transform = `translateY(${y * 0.45}px)`;
       });
-      dusk.style.opacity = p * 0.9; // sky warms toward sunset as you leave
       ticking = false;
     }
     window.addEventListener('scroll', () => {
       if (!ticking) { requestAnimationFrame(update); ticking = true; }
     }, { passive: true });
     update();
+
+    // ---- Real time of day on the beach (New York time, wherever the visitor is) ----
+    // Preview any time with ?t=HH:MM, e.g. ?t=20:15
+    const LAT = 40.59, LON = -73.66; // Long Beach, NY
+    const sunG = document.getElementById('sun'), sunDisc = document.getElementById('sun-disc');
+    const moonG = document.getElementById('moon'), glint = document.getElementById('glint');
+    const tint = document.getElementById('tint'), clockEl = document.getElementById('clock');
+    const starsG = document.getElementById('stars');
+    for (let i = 0; i < 90; i++) {
+      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('cx', Math.random() * 1440);
+      c.setAttribute('cy', Math.random() * 480);
+      c.setAttribute('r', Math.random() < .15 ? 1.8 : 1);
+      c.style.opacity = .4 + Math.random() * .6;
+      starsG.appendChild(c);
+    }
+
+    // Sky keyframes keyed by minutes relative to sunrise/sunset (negative = sun below horizon)
+    const KEYS = [
+      { m: -75, top: '#0a1230', mid: '#16214a', hor: '#26335f', tint: .55, stars: 1 },
+      { m: -25, top: '#27336a', mid: '#7a5488', hor: '#e9977a', tint: .32, stars: .35 },
+      { m: 10,  top: '#5a8cc4', mid: '#f0ad80', hor: '#ffd49c', tint: .1,  stars: 0 },
+      { m: 90,  top: '#6fb9e3', mid: '#a9d8ef', hor: '#fde6c4', tint: 0,   stars: 0 },
+    ];
+    const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+    const mix = (a, b, t) => 'rgb(' + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * t)).join(',') + ')';
+
+    function nyNow() {
+      const q = new URLSearchParams(location.search).get('t');
+      const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/New_York', year: 'numeric', month: 'numeric', day: 'numeric',
+        hour: 'numeric', minute: 'numeric', hourCycle: 'h23', timeZoneName: 'shortOffset'
+      }).formatToParts(new Date()).map(p => [p.type, p.value]));
+      let h = +parts.hour + +parts.minute / 60;
+      if (q && /^\d{1,2}:\d{2}$/.test(q)) { const [a, b] = q.split(':'); h = +a + +b / 60; }
+      const offset = parseInt((parts.timeZoneName.match(/-?\d+/) || ['-5'])[0], 10); // -5 EST, -4 EDT
+      const start = Date.UTC(+parts.year, 0, 0);
+      const doy = Math.floor((Date.UTC(+parts.year, +parts.month - 1, +parts.day) - start) / 864e5);
+      return { h, offset, doy };
+    }
+
+    function sunTimes(doy, offset) {
+      const rad = Math.PI / 180;
+      const decl = 23.44 * Math.sin(rad * (360 / 365) * (doy - 81));
+      const B = rad * (360 / 365) * (doy - 81);
+      const eot = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B); // minutes
+      const cosH = -Math.tan(LAT * rad) * Math.tan(decl * rad);
+      const H = Math.acos(Math.max(-1, Math.min(1, cosH))) / rad; // degrees
+      const noon = 12 + (offset * 15 - LON) / 15 - eot / 60;     // local clock hours
+      return { rise: noon - H / 15, set: noon + H / 15 };
+    }
+
+    function paintSky() {
+      const { h, offset, doy } = nyNow();
+      const { rise, set } = sunTimes(doy, offset);
+      const up = h >= rise && h <= set;
+      // signed minutes from the nearest horizon crossing
+      const m = up ? Math.min(h - rise, set - h) * 60 : -Math.min(Math.abs(h - rise), Math.abs(h - set), (h < rise ? h + 24 - set : 24 - h + rise)) * 60;
+      let k = KEYS[0];
+      if (m >= KEYS[KEYS.length - 1].m) k = KEYS[KEYS.length - 1];
+      else if (m > KEYS[0].m) {
+        const i = KEYS.findIndex(x => x.m > m), a = KEYS[i - 1], b = KEYS[i], t = (m - a.m) / (b.m - a.m);
+        k = { top: mix(a.top, b.top, t), mid: mix(a.mid, b.mid, t), hor: mix(a.hor, b.hor, t),
+              tint: a.tint + (b.tint - a.tint) * t, stars: a.stars + (b.stars - a.stars) * t };
+      }
+      hero.style.setProperty('--sky-top', k.top.startsWith('#') ? k.top : k.top);
+      hero.style.setProperty('--sky-mid', k.mid);
+      hero.style.setProperty('--sky-hor', k.hor);
+      tint.style.opacity = k.tint;
+      document.getElementById('clouds').style.filter = `brightness(${1 - k.tint * .9})`;
+      starsG.style.opacity = k.stars;
+      hero.classList.toggle('dark', k.tint > .25);
+
+      // sun arc from sunrise to sunset; moon arc across the night
+      const arc = t => ({ x: 160 + t * 1120, y: 560 - Math.sin(Math.PI * t) * 420 });
+      if (up) {
+        const p = arc((h - rise) / (set - rise));
+        sunG.setAttribute('transform', `translate(${p.x} ${p.y})`);
+        sunDisc.setAttribute('fill', mix('#ffb06a', '#ffe3a3', Math.min(1, Math.max(0, m / 90))));
+        glint.setAttribute('transform', `translate(${p.x - 840} 0)`);
+        glint.style.opacity = p.y < 540 ? .55 : 0;
+        sunG.style.display = ''; moonG.style.display = 'none';
+      } else {
+        const nightLen = 24 - (set - rise);
+        const since = h > set ? h - set : h + 24 - set;
+        const p = arc(since / nightLen);
+        moonG.setAttribute('transform', `translate(${p.x} ${p.y})`);
+        glint.setAttribute('transform', `translate(${p.x - 840} 0)`);
+        glint.style.opacity = .3;
+        sunG.style.display = 'none'; moonG.style.display = '';
+      }
+      const hh = Math.floor(h), mm = Math.round((h - hh) * 60) % 60;
+      const label = new Date(2000, 0, 1, hh, mm).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+      clockEl.textContent = `${label} in New York`;
+    }
+    paintSky();
+    setInterval(paintSky, 60 * 1000);
 
     // ---- Bubbles rising through the projects section ----
     const bubbleBox = document.querySelector('.bubbles');

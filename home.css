@@ -12,15 +12,29 @@ html { scroll-behavior: smooth; }
   min-height: 560px;
   overflow: hidden;
 }
+.hero { --sky-top: #6fb9e3; --sky-mid: #a9d8ef; --sky-hor: #fde6c4; }
 .sky {
   position: absolute; inset: 0;
-  background: linear-gradient(#6fb9e3 0%, #a9d8ef 42%, #fde6c4 58%, #fde6c4 100%);
+  background: linear-gradient(var(--sky-top) 0%, var(--sky-mid) 42%, var(--sky-hor) 58%, var(--sky-hor) 100%);
+  transition: background 2s;
 }
-.dusk {
+/* darkens sea + sand at night/twilight; sky colors come from the keyframes */
+.tint {
   position: absolute; inset: 0; opacity: 0; pointer-events: none;
-  background: linear-gradient(#3b4a7a 0%, #c86b5c 45%, #f6a865 58%, transparent 70%);
+  background: linear-gradient(transparent 0%, transparent 57%, #0a1535 58%, #0a1535 100%);
   mix-blend-mode: multiply;
+  transition: opacity 2s;
 }
+.clock {
+  position: absolute; left: 20px; top: 18px; z-index: 2;
+  font-size: .78rem; letter-spacing: .06em; color: #1f4a66;
+  padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.35); backdrop-filter: blur(4px);
+}
+.hero.dark .hero-text, .hero.dark .hero-text p { color: #eef3ff; }
+.hero.dark .hero-text h1 { text-shadow: 0 2px 30px rgba(120,150,255,.35); }
+.hero.dark .hero-links a { color: #eef3ff; background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.3); }
+.hero.dark .clock { color: #dfe7ff; background: rgba(255,255,255,.1); }
+.hero.dark .scroll-hint { color: #f4e6c8; }
 .layer {
   position: absolute; inset: 0;
   will-change: transform;
@@ -170,3 +184,13 @@ html { scroll-behavior: smooth; }
 .timeline .more li { padding: 0 0 6px; }
 .timeline .more li::before { display: none; }
 .timeline li.highlight::before { background: #f2b544; border-color: #a0783a; }
+
+/* Contact */
+.contact { padding-top: 0 !important; padding-bottom: 10px !important; }
+.contact h3 { margin: 10px 0 4px; font-size: 1.3rem; }
+.contact p { margin: 0 0 14px; color: #5c4a2a; }
+.contact-btn {
+  display: inline-block; text-decoration: none; font-weight: 600;
+  background: #10324a; color: #f4e6c8; padding: 10px 20px; border-radius: 999px;
+}
+.contact-btn:hover { background: #1f5f8b; }
