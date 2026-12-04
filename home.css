@@ -271,6 +271,9 @@ details[open] .clipping { animation: drop .45s cubic-bezier(.2,.9,.3,1.2); }
 .ecard .more .clipping { margin-left: -58px; }
 @media (max-width: 640px) { .ecard .more .clipping { margin-left: 0; } }
 
+/* Writing sample request link inside the TLC entry */
+.ecard .more a.sample-link { color: #1f5f8b; font-weight: 600; }
+
 /* ---------- Print / PDF resume ---------- */
 .resume-actions { display: flex; justify-content: flex-end; margin: -6px 0 12px; }
 .print-btn {
