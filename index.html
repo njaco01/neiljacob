@@ -4,26 +4,240 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Neil Jacob</title>
+  <meta name="description" content="Neil Jacob: games, legal tools, and other things built for the browser.">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home.css">
 </head>
-<body>
-  <main class="wrap">
-    <header>
-      <h1>Neil Jacob</h1>
-      <p class="sub">Side projects that run in your browser.</p>
-    </header>
+<body class="home">
 
-    <section>
-      <h2>Projects</h2>
-      <ul class="cards">
-        <li>
-          <a class="card" href="projects/reaction-test/">
-            <span class="card-title">Reaction Test</span>
-            <span class="card-desc">Click when the screen turns green. See how fast you are.</span>
-          </a>
+  <!-- ============ HERO: layered beach scene (parallax) ============ -->
+  <header class="hero" id="top">
+    <div class="sky"></div>
+    <div class="dusk" id="dusk"></div>
+
+    <!-- sun: sinks as you scroll -->
+    <div class="layer" data-speed="0.82">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff4d6" stop-opacity=".9"/>
+            <stop offset="100%" stop-color="#ffd98a" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="840" cy="430" r="190" fill="url(#glow)"/>
+        <circle cx="840" cy="430" r="68" fill="#ffe3a3"/>
+      </svg>
+    </div>
+
+    <!-- clouds -->
+    <div class="layer" data-speed="0.55">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <g fill="#fff" opacity=".85" class="drift">
+          <ellipse cx="260" cy="200" rx="110" ry="26"/>
+          <ellipse cx="320" cy="182" rx="70" ry="30"/>
+          <ellipse cx="210" cy="190" rx="50" ry="20"/>
+        </g>
+        <g fill="#fff" opacity=".7" class="drift slow">
+          <ellipse cx="760" cy="140" rx="90" ry="20"/>
+          <ellipse cx="805" cy="126" rx="55" ry="24"/>
+        </g>
+        <g fill="#fff" opacity=".6" class="drift">
+          <ellipse cx="1250" cy="250" rx="80" ry="16"/>
+          <ellipse cx="1220" cy="240" rx="45" ry="18"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- far sea -->
+    <div class="layer" data-speed="0.38">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3b9ac4"/>
+            <stop offset="100%" stop-color="#1c6b95"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="520" width="1440" height="380" fill="url(#sea)"/>
+        <!-- sun reflection on the water -->
+        <g fill="#ffe9b8" opacity=".55">
+          <rect x="800" y="532" width="80" height="3" rx="1.5"/>
+          <rect x="810" y="548" width="60" height="3" rx="1.5"/>
+          <rect x="822" y="566" width="38" height="3" rx="1.5"/>
+          <rect x="830" y="586" width="22" height="2" rx="1"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- mid waves -->
+    <div class="layer wide" data-speed="0.22">
+      <svg viewBox="0 0 1728 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" class="sway">
+        <path fill="#2a84b0" d="M0 640 Q 72 620 144 640 T 288 640 T 432 640 T 576 640 T 720 640 T 864 640 T 1008 640 T 1152 640 T 1296 640 T 1440 640 T 1584 640 T 1728 640 V900 H0Z"/>
+        <path fill="#3aa0c8" d="M0 712 Q 96 688 192 712 T 384 712 T 576 712 T 768 712 T 960 712 T 1152 712 T 1344 712 T 1536 712 T 1728 712 V900 H0Z"/>
+        <path fill="none" stroke="#e8f7ff" stroke-opacity=".7" stroke-width="3" d="M0 712 Q 96 688 192 712 T 384 712 T 576 712 T 768 712 T 960 712 T 1152 712 T 1344 712 T 1536 712 T 1728 712"/>
+      </svg>
+    </div>
+
+    <!-- sand foreground (moves with the page) -->
+    <div class="layer" data-speed="0">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path fill="#e9cf98" d="M0 790 C 380 742 820 792 1440 730 V900 H0Z"/>
+        <path fill="#f4dfb1" d="M0 812 C 420 770 860 812 1440 758 V900 H0Z"/>
+        <path fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="4" stroke-linecap="round" class="foam"
+              d="M0 792 C 380 744 820 794 1440 732"/>
+        <!-- a few shells / pebbles -->
+        <g fill="#d9b97c">
+          <ellipse cx="300" cy="850" rx="7" ry="4"/>
+          <ellipse cx="980" cy="826" rx="6" ry="3"/>
+          <ellipse cx="1210" cy="860" rx="9" ry="5"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="hero-text" data-fade>
+      <h1>Neil Jacob</h1>
+      <p>Games, legal tools, and other things I've built for the browser.</p>
+      <nav class="hero-links">
+        <a href="#projects">Projects</a>
+        <a href="#resume">Resume</a>
+      </nav>
+    </div>
+
+    <a href="#projects" class="scroll-hint" data-fade aria-label="Scroll to projects">
+      <span>scroll in</span>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </a>
+  </header>
+
+  <!-- ============ PROJECTS: "under the water" ============ -->
+  <section class="ocean" id="projects">
+    <svg class="ocean-edge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 60 Q 120 20 240 60 T 480 60 T 720 60 T 960 60 T 1200 60 T 1440 60 V120 H0Z" fill="#0d3350"/>
+    </svg>
+    <div class="bubbles" aria-hidden="true"></div>
+
+    <div class="wrap ocean-inner">
+      <h2 class="section-title">Projects</h2>
+      <nav class="chips" aria-label="Project categories">
+        <a href="#games">Games</a>
+        <a href="#legal-tools">Legal Tools</a>
+      </nav>
+
+      <div class="category" id="games">
+        <h3>Games</h3>
+        <ul class="cards">
+          <li>
+            <a class="card" href="projects/reaction-test/">
+              <span class="card-title">Reaction Test</span>
+              <span class="card-desc">Click when the screen turns green. See how fast you are.</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="category" id="legal-tools">
+        <h3>Legal Tools</h3>
+        <ul class="cards">
+          <li>
+            <div class="card placeholder">
+              <span class="card-title">First tool coming soon</span>
+              <span class="card-desc">Calculators, checklists and explainers for working through legal problems.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESUME: back on the sand ============ -->
+  <section class="shore" id="resume">
+    <svg class="shore-edge" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0 H1440 V40 C 1080 90 720 30 360 70 C 220 86 100 80 0 60Z" fill="#081f33"/>
+    </svg>
+    <div class="wrap">
+      <h2 class="section-title">Resume</h2>
+      <p class="lede">J.D. candidate focused on plaintiffs'-side employment and civil rights law.</p>
+
+      <nav class="chips filters" aria-label="Filter resume">
+        <button class="on" data-filter="all">All</button>
+        <button data-filter="education">Education</button>
+        <button data-filter="experience">Experience</button>
+        <button data-filter="leadership">Leadership</button>
+      </nav>
+
+      <ol class="timeline">
+        <li data-kind="education">
+          <span class="tag">Education</span>
+          <h4>Maurice A. Deane School of Law at Hofstra University</h4>
+          <p>J.D. Candidate, expected May 2028</p>
         </li>
-      </ul>
-    </section>
-  </main>
+        <li data-kind="experience">
+          <span class="tag">Experience</span>
+          <h4>NYC Taxi and Limousine Commission</h4>
+          <p>Legal Intern, Prosecution Department, Hearings Unit</p>
+        </li>
+        <li data-kind="leadership">
+          <span class="tag">Leadership</span>
+          <h4>Hofstra Moot Court Board</h4>
+          <p>Member</p>
+        </li>
+        <li data-kind="leadership">
+          <span class="tag">Leadership</span>
+          <h4>New York City Bar Association</h4>
+          <p>Law Student Perspectives Committee</p>
+        </li>
+      </ol>
+    </div>
+    <footer class="foot">
+      <a href="#top">Back to the beach ↑</a>
+    </footer>
+  </section>
+
+  <script>
+    // ---- Parallax: each layer lags behind the scroll by its data-speed ----
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const layers = [...document.querySelectorAll('.layer')];
+    const fades = [...document.querySelectorAll('[data-fade]')];
+    const dusk = document.getElementById('dusk');
+    const hero = document.querySelector('.hero');
+    let ticking = false;
+
+    function update() {
+      const y = window.scrollY;
+      const h = hero.offsetHeight;
+      const p = Math.min(y / h, 1); // 0 at top, 1 once the hero has scrolled away
+      if (!reduce) {
+        layers.forEach(l => { l.style.transform = `translate3d(0, ${y * l.dataset.speed}px, 0)`; });
+      }
+      fades.forEach(f => {
+        f.style.opacity = 1 - p * 1.8;
+        if (!reduce) f.style.transform = `translateY(${y * 0.45}px)`;
+      });
+      dusk.style.opacity = p * 0.9; // sky warms toward sunset as you leave
+      ticking = false;
+    }
+    window.addEventListener('scroll', () => {
+      if (!ticking) { requestAnimationFrame(update); ticking = true; }
+    }, { passive: true });
+    update();
+
+    // ---- Bubbles rising through the projects section ----
+    const bubbleBox = document.querySelector('.bubbles');
+    for (let i = 0; i < 18; i++) {
+      const b = document.createElement('span');
+      const size = 4 + Math.random() * 10;
+      b.style.cssText = `left:${Math.random() * 100}%;width:${size}px;height:${size}px;` +
+        `animation-duration:${8 + Math.random() * 10}s;animation-delay:${-Math.random() * 18}s`;
+      bubbleBox.appendChild(b);
+    }
+
+    // ---- Resume filter ----
+    const filterBtns = document.querySelectorAll('.filters button');
+    const items = document.querySelectorAll('.timeline li');
+    filterBtns.forEach(btn => btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.toggle('on', b === btn));
+      const f = btn.dataset.filter;
+      items.forEach(li => li.classList.toggle('hidden', f !== 'all' && li.dataset.kind !== f));
+    }));
+  </script>
 </body>
 </html>
