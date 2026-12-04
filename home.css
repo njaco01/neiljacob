@@ -153,3 +153,20 @@ html { scroll-behavior: smooth; }
 
 .foot { text-align: center; padding: 30px 0 50px; }
 .foot a { color: #10324a; font-size: .9rem; }
+
+/* Expandable resume entries */
+.shore .hint { color: #8a7346; font-size: .85rem; margin: 14px 0 0; }
+.timeline details summary { list-style: none; cursor: pointer; padding-right: 28px; position: relative; }
+.timeline details summary::-webkit-details-marker { display: none; }
+.timeline details summary::after {
+  content: "+"; position: absolute; right: 0; top: 18px;
+  font-size: 1.3rem; color: #a0783a; transition: transform .2s;
+}
+.timeline details[open] summary::after { transform: rotate(45deg); }
+.timeline summary:hover h4 { color: #1f5f8b; }
+.timeline .more { margin-top: 10px; color: #3d3220; font-size: .95rem; }
+.timeline .more p { color: #3d3220; margin: 0 0 6px; }
+.timeline .more ul { margin: 0; padding-left: 18px; }
+.timeline .more li { padding: 0 0 6px; }
+.timeline .more li::before { display: none; }
+.timeline li.highlight::before { background: #f2b544; border-color: #a0783a; }
