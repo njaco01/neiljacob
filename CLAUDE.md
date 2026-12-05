@@ -6,7 +6,13 @@ This is Neil's personal site: a hub for small side projects that run in the brow
 - Every project lives in `projects/<name>/` with its own `index.html`, and links back to the homepage.
 - Add each new project to the homepage list with a one-line description.
 - Shared look lives in `/styles.css`; homepage-only styles live in `/home.css`; project-specific styles go inside the project.
-- Homepage: projects are grouped by category (Games, Law Stuff); add new projects to the right category, and add a chip + section for any new category.
+- Homepage: projects are grouped by category (Games, Law stuff). Law stuff has subgroups (h4.sub-title + p.sub-desc + its own
+  ul.index): "New York City" (city agencies and tribunals) and "Before you call a lawyer" (tools for workers sizing up a problem).
+  Add new projects to the right group. The homepage tab title is just "NJ"; link previews still say Neil Jacob.
+- The projects section is underwater: light rays, kelp, fish, jellyfish, bubbles from the kelp beds, and bubbles that rise
+  from a project on hover or focus. All of it lives in .ocean-deco and is skipped for reduced motion.
+- Before You Call a Lawyer (projects/before-you-call/) stores everything in localStorage only and never sends it anywhere.
+  It hands dates to Claim Deadlines with ?date=YYYY-MM-DD (&where=ny), which that page reads.
 - Use RELATIVE links only (`projects/x/`, `../../styles.css`), never ones starting with `/`.
   The site is currently served from a subpath (njaco01.github.io/neiljacob/) and will later move
   to a custom domain at the root; relative links work in both places.

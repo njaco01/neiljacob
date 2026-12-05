@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NY Employment Claim Deadlines · Neil Jacob</title>
   <meta name="description" content="See the filing deadlines for common New York employment claims, with sources.">
-  <link rel="stylesheet" href="../../styles.css?v=20261205a">
-  <link rel="stylesheet" href="../law-tools.css?v=20261205a">
+  <link rel="stylesheet" href="../../styles.css?v=20261205b">
+  <link rel="stylesheet" href="../law-tools.css?v=20261205b">
   <style>
     .chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .chips button {
@@ -32,7 +32,7 @@
     .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; background: var(--c); }
   </style>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-  <script src="../../analytics.js?v=20261205a" defer></script>
+  <script src="../../analytics.js?v=20261205b" defer></script>
   <meta property="og:title" content="NY Employment Claim Deadlines · Neil Jacob">
   <meta property="og:description" content="See the filing deadlines for common New York employment claims, with sources.">
   <meta property="og:image" content="https://njaco01.github.io/neiljacob/og.png">
@@ -231,6 +231,10 @@
       }).join('');
       $('results').classList.remove('hidden');
     }
+    // Other tools can link here with the date filled in: ?date=YYYY-MM-DD, plus &where=ny outside the city.
+    const qs = new URLSearchParams(location.search), qd = qs.get('date') || '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(qd) && qd <= todayNY) $('date').value = qd;
+    if (qs.get('where') === 'ny') $('where').querySelector('[data-v="ny"]').click(); else render();
     window.__dl = { build, addYears, toUTC };
   })();
   </script>

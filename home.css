@@ -72,7 +72,7 @@ html { scroll-behavior: smooth; }
   text-shadow: 0 2px 40px rgba(255, 255, 255, .45);
 }
 .hero-text p { font-size: clamp(1.02rem, 2.4vw, 1.22rem); margin: 0 auto; max-width: 30em; color: #1f4a66; }
-.hero-links { margin-top: 26px; display: flex; gap: 28px; justify-content: center; }
+.hero-links { margin-top: 18px; display: flex; gap: 28px; justify-content: center; }
 .hero-links a {
   color: #10324a; font-weight: 600; font-size: 1rem; text-decoration: none;
   padding: 4px 0; background: linear-gradient(currentColor, currentColor) left bottom / 100% 1.5px no-repeat;
@@ -149,20 +149,72 @@ html { scroll-behavior: smooth; }
 .item:focus-visible { outline: 2px solid var(--sun); outline-offset: 2px; }
 .item-fact { font-size: .88rem; color: #9fd0c4; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 .item-desc { grid-column: 1 / -1; color: #a9c2cc; font-size: .98rem; max-width: 60ch; }
+.sub-title { font-family: "Public Sans", system-ui, sans-serif; font-weight: 650; font-size: 1rem; color: #e4eef2; margin: 30px 0 2px; }
+.shelf-title + .sub-title { margin-top: 14px; }
+.sub-desc { margin: 0 0 10px; font-size: .92rem; color: #8fb3bf; max-width: 60ch; }
 @media (max-width: 640px) {
   .item { grid-template-columns: 1fr; }
   .item-fact { text-align: left; white-space: normal; order: 3; }
   .item-title { font-size: 1.4rem; }
 }
 
-.bubbles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.bubbles span {
-  position: absolute; bottom: -20px; border-radius: 50%;
-  border: 1px solid rgba(200, 235, 250, .3); background: rgba(200, 235, 250, .05);
-  animation: rise linear infinite;
+/* The water around the projects: light from above, kelp, fish, jellyfish, bubbles */
+.ocean-deco { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.rays { position: absolute; inset: 0 0 auto 0; height: 70%;
+  -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
+.rays i { position: absolute; top: -10%; width: 110px; height: 120%; filter: blur(8px);
+  background: linear-gradient(rgba(170, 225, 245, .16), rgba(170, 225, 245, 0) 85%);
+  transform: rotate(16deg); animation: ray 11s ease-in-out infinite alternate; }
+.rays i:nth-child(1) { left: 8%; }
+.rays i:nth-child(2) { left: 31%; width: 70px; animation-delay: -4s; }
+.rays i:nth-child(3) { left: 58%; width: 150px; animation-delay: -7s; }
+.rays i:nth-child(4) { left: 81%; width: 90px; animation-delay: -2s; }
+@keyframes ray { from { opacity: .35; transform: rotate(16deg) translateX(-20px); } to { opacity: 1; transform: rotate(19deg) translateX(24px); } }
+
+.kelp { position: absolute; bottom: 0; height: min(520px, 55%); width: auto; }
+.kelp.left { left: -14px; }
+.kelp.right { right: -14px; transform: scaleX(-1); }
+.kelp .frond { transform-box: fill-box; transform-origin: 50% 100%; animation: kelp 7s ease-in-out infinite alternate; }
+.kelp .frond:nth-child(2) { animation-duration: 9s; animation-delay: -3s; }
+.kelp .frond:nth-child(3) { animation-duration: 8s; animation-delay: -5s; }
+@keyframes kelp { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+
+.school { position: absolute; left: 0; width: 150px; opacity: .12; animation: school 70s linear infinite; }
+.school.s1 { top: 15%; }
+.school.s2 { top: 63%; width: 110px; opacity: .09; animation-name: school-back; animation-duration: 95s; animation-delay: -40s; }
+@keyframes school { from { transform: translateX(-220px); } to { transform: translateX(calc(100vw + 60px)); } }
+@keyframes school-back { from { transform: translateX(calc(100vw + 60px)); } to { transform: translateX(-220px); } }
+
+.jelly { position: absolute; width: 54px; filter: drop-shadow(0 0 14px rgba(240, 160, 215, .35)); animation: jfloat 16s ease-in-out infinite alternate; }
+.jelly.j1 { right: 5%; top: 22%; }
+.jelly.j2 { left: 4%; top: 52%; width: 38px; opacity: .8; animation-duration: 21s; animation-delay: -7s; }
+.jelly .bell { transform-box: fill-box; transform-origin: 50% 25%; animation: pulse 2.6s ease-in-out infinite; }
+.jelly .tents { transform-box: fill-box; transform-origin: 50% 0; animation: tents 2.6s ease-in-out infinite; }
+@keyframes jfloat { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-80px) rotate(5deg); } }
+@keyframes pulse { 0%, 100% { transform: scale(1, 1); } 40% { transform: scale(.9, 1.07); } }
+@keyframes tents { 50% { transform: skewX(7deg) scaleY(1.05); } }
+@media (max-width: 1099px) { .jelly { display: none; } }
+
+.bubbles { position: absolute; inset: 0; }
+.bubbles .b { position: absolute; bottom: -24px; animation: bubble-rise linear infinite; will-change: transform; }
+.bubbles .b i, .item .pop {
+  display: block; border-radius: 50%; border: 1px solid rgba(220, 245, 255, .5);
+  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, .85) 0 10%, rgba(200, 235, 250, .18) 12%, rgba(200, 235, 250, .05) 65%);
 }
-@keyframes rise { to { transform: translate(20px, -110vh); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .bubbles { display: none; } }
+.bubbles .b i { width: 100%; height: 100%; animation: wobble 2.8s ease-in-out infinite alternate; }
+@keyframes bubble-rise { from { transform: translateY(0); opacity: 0; } 8% { opacity: 1; } 85% { opacity: .9; } to { transform: translateY(calc(-1 * var(--rise, 1600px))); opacity: 0; } }
+@keyframes wobble { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
+
+/* a few bubbles rise from a project when you point at it */
+.ocean .item { position: relative; }
+.item .pop { position: absolute; top: 30%; pointer-events: none; animation: pop-rise 1.3s ease-out forwards; }
+@keyframes pop-rise { from { transform: translate(0, 0) scale(.5); opacity: 0; } 15% { opacity: 1; } to { transform: translate(var(--dx, 0px), -84px) scale(1); opacity: 0; } }
+
+@media (max-width: 759px) { .kelp { height: 300px; opacity: .6; } .rays i:nth-child(4), .school { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .bubbles, .school, .item .pop { display: none; }
+  .rays i, .kelp .frond, .jelly, .jelly * { animation: none; }
+}
 
 /* ---------- Resume: back on shore ---------- */
 .shore { position: relative; background: var(--foam); padding: 90px 0 0; }
@@ -248,6 +300,9 @@ details[open] .clipping { animation: drop .45s cubic-bezier(.2,.9,.3,1.2); }
   background: linear-gradient(var(--sun), var(--sun)) left 92% / 100% 6px no-repeat; padding: 0 2px; overflow-wrap: anywhere;
 }
 .contact-mail:hover { background-size: 100% 40%; }
+.contact .contact-also { margin: 18px 0 0; font-size: 1.05rem; color: #3f535c; }
+.contact-li { color: var(--ink); font-weight: 600; text-decoration: none; background: linear-gradient(var(--sun), var(--sun)) left 92% / 100% 3px no-repeat; transition: background-size .2s; }
+.contact-li:hover { background-size: 100% 30%; }
 .foot { text-align: center; padding: 50px 0 56px; }
 .foot a { color: var(--mist); font-size: .9rem; }
 

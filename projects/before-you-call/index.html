@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Before You Call a Lawyer · Neil Jacob</title>
+  <meta name="description" content="Get a work problem in order before you talk to an employment lawyer: a timeline, the people involved, your proof, and what you want. Stays on your device.">
+  <link rel="stylesheet" href="../../styles.css?v=20261205b">
+  <link rel="stylesheet" href="../law-tools.css?v=20261205b">
+  <style>
+    .privacy { border-left: 3px solid var(--glass); padding: 4px 0 4px 14px; margin: 0 0 22px; font-size: .95rem; }
+    .step { margin-top: 40px; }
+    .step h2 { margin: 0 0 6px; display: flex; gap: 12px; align-items: baseline; }
+    .step h2 .n { font-family: "Caslon Display", "Caslon", Georgia, serif; font-size: 2rem; line-height: 1; color: var(--glass); }
+    .step > p { color: var(--muted); margin: 0 0 14px; }
+    .field input[type=text], .field textarea {
+      width: 100%; font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 8px;
+      border: 1px solid #b9cbc4; background: #fbfdfc; color: var(--ink);
+    }
+    .field textarea { min-height: 84px; resize: vertical; line-height: 1.45; }
+    .field input:focus, .field textarea:focus { outline: 2px solid #9cc7e4; border-color: var(--accent); }
+    .btn { font: inherit; font-weight: 600; font-size: .95rem; cursor: pointer; border-radius: 999px; padding: 10px 18px; border: 1px solid var(--navy); background: var(--navy); color: #fff; }
+    .btn.ghost { background: transparent; color: var(--navy); }
+    .btn.danger { border-color: #a23b1b; color: #a23b1b; background: transparent; }
+    .btn.danger.armed { background: #a23b1b; color: #fff; }
+    .btn:focus-visible { outline: 2px solid #f2b84b; outline-offset: 2px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+    .seg button:focus-visible { outline: 2px solid #f2b84b; outline-offset: -2px; }
+
+    .timeline { list-style: none; padding: 0; margin: 18px 0 0; border-left: 2px solid var(--line); }
+    .timeline li { position: relative; padding: 0 0 18px 20px; }
+    .timeline li::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid var(--muted); }
+    .timeline li.k-happened::before { border-color: #a23b1b; background: #f7dcd3; }
+    .timeline li.k-complained::before { border-color: var(--accent); background: #d8e8f4; }
+    .ev-date { font-weight: 700; color: var(--navy); }
+    .ev-kind { font-size: .8rem; color: var(--muted); margin-left: 8px; }
+    .ev-what { margin: 4px 0 0; white-space: pre-wrap; }
+    .ev-meta { margin: 4px 0 0; font-size: .88rem; color: var(--muted); }
+    .ev-actions { margin-top: 6px; display: flex; gap: 14px; }
+    .ev-actions button, .person button { font: inherit; font-size: .85rem; background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; }
+    .empty { color: var(--muted); font-style: italic; margin: 14px 0 0; }
+    .insight { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 14px; margin: 16px 0 0; font-size: .95rem; }
+    .insight p { margin: 0 0 6px; } .insight p:last-child { margin: 0; }
+
+    .people { list-style: none; padding: 0; margin: 16px 0 0; }
+    .person { border-top: 1px solid var(--line); padding: 10px 0; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; }
+    .person b { color: var(--navy); }
+    .person span { grid-column: 1 / -1; font-size: .92rem; color: var(--muted); white-space: pre-wrap; }
+    .person button { grid-row: 1; grid-column: 2; }
+
+    .checklist { display: grid; gap: 10px; }
+    .checklist .note { margin: 6px 0 0 28px; }
+    .checklist .note input { font-size: 15px; padding: 7px 10px; }
+    .tip { font-size: .9rem; color: var(--muted); margin-top: 14px; }
+
+    .summary { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 22px 22px 10px; margin-top: 16px; }
+    .summary h3 { font-family: "Caslon", Georgia, serif; font-weight: 400; font-size: 1.15rem; color: var(--navy); margin: 18px 0 6px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+    .summary h3:first-child { margin-top: 0; }
+    .summary p, .summary li { font-size: .95rem; margin: 0 0 4px; }
+    .summary ul { margin: 0 0 8px; padding-left: 18px; }
+    .summary .sum-title { font-family: "Caslon Display", "Caslon", Georgia, serif; font-size: 1.6rem; color: var(--navy); margin: 0 0 4px; }
+    .saved { font-size: .82rem; color: var(--muted); }
+
+    @media print {
+      body.tool .wrap > *:not(.print-me) { display: none !important; }
+      .summary { border: 0; padding: 0; }
+      .summary h3 { break-after: avoid; }
+    }
+  </style>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <script src="../../analytics.js?v=20261205b" defer></script>
+  <meta property="og:title" content="Before You Call a Lawyer · Neil Jacob">
+  <meta property="og:description" content="Get a work problem in order before you talk to an employment lawyer. Stays on your device.">
+  <meta property="og:image" content="https://njaco01.github.io/neiljacob/og.png">
+  <meta property="og:url" content="https://njaco01.github.io/neiljacob/projects/before-you-call/">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="tool">
+  <main class="wrap">
+    <a class="back" href="../../">← All projects</a>
+    <h1>Before You Call a Lawyer</h1>
+    <p class="lede">Something went wrong at work and you're thinking about getting help. Put your facts in order first: what happened and when, who saw it, what proof you have, and what you want. You'll end up with a one-page summary to print or email, and a first conversation that gets further.</p>
+
+    <div class="notice"><b>General information, not legal advice.</b> This page won't tell you whether you have a case. It helps you get your facts together so the person who can tell you has what they need.</div>
+    <p class="privacy"><b>Private by design.</b> What you type is saved only in this browser, on this device, so you can come back to it. Nothing is sent anywhere. On a shared or work computer, use <i>Clear everything</i> at the bottom when you're done.</p>
+
+    <!-- 1 -->
+    <section class="step">
+      <h2><span class="n">1</span> The job</h2>
+      <p>The basics a lawyer or agency will ask first.</p>
+      <div class="card-box">
+        <div class="grid">
+          <div class="field"><label for="employer">Employer</label><input type="text" id="employer" data-k="employer" placeholder="Company or agency name"></div>
+          <div class="field"><label for="jobtitle">Your job title</label><input type="text" id="jobtitle" data-k="title"></div>
+          <div class="field"><label for="start">When you started</label><input type="date" id="start" data-k="start"></div>
+          <div class="field">
+            <label>Do you still work there?</label>
+            <div class="seg" data-seg="still"><button type="button" data-v="yes">Yes</button><button type="button" data-v="no">No</button></div>
+          </div>
+          <div class="field hidden" id="endWrap"><label for="end">Your last day</label><input type="date" id="end" data-k="end"></div>
+          <div class="field">
+            <label for="size">About how many employees?</label>
+            <select id="size" data-k="size">
+              <option value="">Not sure</option><option>1 to 3</option><option>4 to 14</option><option>15 to 19</option><option>20 to 49</option><option>50 to 100</option><option>More than 100</option>
+            </select>
+            <span class="hint">Some laws only cover bigger employers. <a href="../coverage-checker/">See which laws reach an employer this size.</a></span>
+          </div>
+          <div class="field full">
+            <label>Where did you work?</label>
+            <div class="seg" data-seg="where"><button type="button" data-v="nyc">New York City</button><button type="button" data-v="ny">Elsewhere in New York</button><button type="button" data-v="out">Outside New York</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="step">
+      <h2><span class="n">2</span> What happened, in order</h2>
+      <p>Add each event as its own entry, with the best date you have. Mark the times you complained or reported something, and the things that happened to you, like a firing, a pay cut, or harassment. Lawyers read a case as a timeline.</p>
+      <div class="card-box" id="evForm">
+        <div class="grid">
+          <div class="field"><label for="evDate">Date</label><input type="date" id="evDate"><span class="hint">Approximate is fine. Say so in the description.</span></div>
+          <div class="field">
+            <label>What kind of event?</label>
+            <div class="seg" id="evKind"><button type="button" data-v="happened" class="on">Happened to me</button><button type="button" data-v="complained">I complained</button><button type="button" data-v="other">Other</button></div>
+          </div>
+          <div class="field full"><label for="evWhat">What happened</label><textarea id="evWhat" placeholder="Who did what, and what was said. Plain words are best."></textarea></div>
+          <div class="field"><label for="evWho">Who was involved or saw it</label><input type="text" id="evWho"></div>
+          <div class="field"><label for="evProof">Any proof</label><input type="text" id="evProof" placeholder="Email, text, a note you wrote that day"></div>
+        </div>
+        <div class="row"><button type="button" class="btn" id="evAdd">Add to timeline</button><button type="button" class="btn ghost hidden" id="evCancel">Cancel edit</button></div>
+      </div>
+      <ol class="timeline" id="timeline"></ol>
+      <div id="insights" aria-live="polite"></div>
+    </section>
+
+    <!-- 3 -->
+    <section class="step">
+      <h2><span class="n">3</span> The people</h2>
+      <p>Managers, HR, coworkers, anyone who saw or heard something. Write down what each one knows.</p>
+      <div class="card-box">
+        <div class="grid">
+          <div class="field"><label for="pName">Name</label><input type="text" id="pName"></div>
+          <div class="field"><label for="pRole">Role</label><input type="text" id="pRole" placeholder="Supervisor, coworker, HR"></div>
+          <div class="field full"><label for="pKnows">What they know or saw</label><input type="text" id="pKnows"></div>
+        </div>
+        <div class="row"><button type="button" class="btn" id="pAdd">Add person</button></div>
+      </div>
+      <ul class="people" id="people"></ul>
+    </section>
+
+    <!-- 4 -->
+    <section class="step">
+      <h2><span class="n">4</span> Your proof</h2>
+      <p>Check what you already have. Add a note about where it is, like "texts on my phone" or "paper copy at home."</p>
+      <div class="card-box"><div class="checklist" id="proof"></div></div>
+      <p class="tip">Lawyers usually want copies of what you already have. Check with one before you take files that belong to your employer.</p>
+    </section>
+
+    <!-- 5 -->
+    <section class="step">
+      <h2><span class="n">5</span> What you want</h2>
+      <p>It's fine not to know yet. It still helps to say what would feel like a fair outcome.</p>
+      <div class="card-box">
+        <div class="checklist" id="wants"></div>
+        <div class="field" style="margin-top:12px"><label for="wantNote">Anything else</label><input type="text" id="wantNote" data-k="wantNote"></div>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="step">
+      <h2><span class="n">6</span> Questions to ask</h2>
+      <p>Checked questions go on your summary. Most first calls are short, so bring the ones that matter most to you.</p>
+      <div class="card-box"><div class="checklist" id="questions"></div></div>
+    </section>
+
+    <!-- summary -->
+    <section class="step print-me">
+      <h2 class="no-print"><span class="n">7</span> Your summary</h2>
+      <p class="no-print">Updates as you type. Print it, save it as a PDF, or copy it into an email.</p>
+      <div class="row no-print">
+        <button type="button" class="btn" id="printBtn">Print or save as PDF</button>
+        <button type="button" class="btn ghost" id="copyBtn">Copy as text</button>
+        <span class="saved" id="saved" aria-live="polite"></span>
+      </div>
+      <div class="summary" id="summary"></div>
+    </section>
+
+    <section class="step">
+      <h2>Where to get help in New York</h2>
+      <ul class="sources">
+        <li><a href="https://www.nycbar.org/get-legal-help/employment-and-labor/" target="_blank" rel="noopener">New York City Bar Legal Referral Service</a>. Talks through your problem first, then refers you to screened lawyers if one makes sense.</li>
+        <li><a href="https://nelany.com/nelars_main.php" target="_blank" rel="noopener">NELA/NY Lawyer Referral Service</a>. A referral service run by the New York chapter of the National Employment Lawyers Association, whose members represent workers.</li>
+        <li><a href="https://www.nyc.gov/assets/dca/downloads/pdf/workers/Legal-Referrals-List.pdf" target="_blank" rel="noopener">NYC Department of Consumer and Worker Protection: Legal Referrals List</a>. More free and low-cost options.</li>
+        <li><a href="https://www.eeoc.gov/how-file-charge-employment-discrimination" target="_blank" rel="noopener">EEOC: How to File a Charge</a>. The federal route for discrimination and retaliation.</li>
+        <li><a href="https://dhr.ny.gov/report" target="_blank" rel="noopener">NYS Division of Human Rights</a> and <a href="https://www.nyc.gov/site/cchr/enforcement/complaint-process.page" target="_blank" rel="noopener">NYC Commission on Human Rights</a>. The state and city routes.</li>
+        <li><a href="https://dol.ny.gov/unpaidwithheld-wages-and-wage-supplements" target="_blank" rel="noopener">NYS Department of Labor: Collecting Unpaid Funds</a>. Wage claims, using form LS 223.</li>
+      </ul>
+
+      <h2>Sources</h2>
+      <ul class="sources">
+        <li><a href="https://www.eeoc.gov/how-file-charge-employment-discrimination" target="_blank" rel="noopener">EEOC: How to File a Charge of Employment Discrimination</a> (bring papers that help explain the case, and the names and contact details of people who know what happened)</li>
+        <li><a href="https://www.eeoc.gov/sites/default/files/migrated_files/laws/guidance/retaliation-guidance.pdf" target="_blank" rel="noopener">EEOC Enforcement Guidance on Retaliation and Related Issues (2016)</a> (suspicious timing is one kind of evidence that can support a retaliation finding)</li>
+        <li><a href="https://www.nycbar.org/get-legal-help/about-us/" target="_blank" rel="noopener">NYC Bar: How the Legal Referral Service Works</a></li>
+        <li><a href="https://dol.ny.gov/labor-standards-complaint-process" target="_blank" rel="noopener">NYS Department of Labor: The Labor Standards Complaint Process</a></li>
+      </ul>
+      <p class="updated">Links and sources last checked December 5, 2026. Deadlines are on the <a href="../claim-deadlines/">Employment Claim Deadlines</a> page, which has its own sources.</p>
+    </section>
+
+    <div class="row no-print" style="margin-top:30px">
+      <button type="button" class="btn danger" id="clearBtn">Clear everything</button>
+      <span class="small" id="clearNote"></span>
+    </div>
+  </main>
+
+  <script>
+  (() => {
+    const KEY = 'beforeyoucall-v1';
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const uid = () => Math.random().toString(36).slice(2, 9);
+    const todayNY = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
+    const fmt = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+    const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+
+    const PROOF = [
+      ['offer', 'Offer letter, contract, or job description'],
+      ['pay', 'Pay stubs or direct-deposit records'],
+      ['hours', 'Schedules, timesheets, or your own record of hours'],
+      ['reviews', 'Performance reviews or written warnings'],
+      ['messages', 'Emails, texts, or chat messages about what happened'],
+      ['complaint', 'Anything you sent when you complained or reported it'],
+      ['notes', 'Notes you made at the time, dated if possible'],
+      ['action', 'Termination letter, demotion notice, or schedule change'],
+      ['policies', 'Employee handbook or company policies'],
+      ['medical', "Doctor's notes, if this involves a health condition or accommodation"],
+    ];
+    const WANTS = [['pay', 'Pay I am owed'], ['job', 'My job back'], ['stop', 'The behavior to stop'], ['reference', 'A fair reference'],
+      ['accommodation', 'An accommodation'], ['severance', 'Severance'], ['accountable', 'Someone held accountable']];
+    const QUESTIONS = [
+      ['fees', 'How do you charge? Do you take cases like this on contingency?'],
+      ['deadlines', 'What deadlines apply to me, and how close am I?'],
+      ['route', 'Should I file with an agency, go to court, or try something else first?'],
+      ['save', 'What should I be saving or writing down from now on?'],
+      ['weak', 'What are the weak spots in my situation?'],
+      ['stay', 'Can I keep working there while this is going on?'],
+      ['tell', 'Will my employer find out that I talked to you?'],
+    ];
+
+    const blank = () => ({ employer: '', title: '', start: '', still: 'yes', end: '', size: '', where: 'nyc', events: [], people: [],
+      proof: {}, wants: [], wantNote: '', questions: QUESTIONS.map(q => q[0]) });
+    let S;
+    try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch { S = blank(); }
+    let saveT = null;
+    function save() {
+      clearTimeout(saveT);
+      saveT = setTimeout(() => {
+        try { localStorage.setItem(KEY, JSON.stringify(S)); $('saved').textContent = 'Saved on this device.'; } catch { $('saved').textContent = "This browser won't save, so print or copy before you leave."; }
+      }, 300);
+    }
+
+    // ---------- step 1: plain fields and segmented choices ----------
+    document.querySelectorAll('[data-k]').forEach(el => {
+      el.value = S[el.dataset.k] || '';
+      el.addEventListener('input', () => { S[el.dataset.k] = el.value; update(); });
+    });
+    ['start', 'end', 'evDate'].forEach(id => $(id).max = todayNY);
+    document.querySelectorAll('[data-seg]').forEach(seg => {
+      const k = seg.dataset.seg;
+      const paint = () => [...seg.children].forEach(b => { b.classList.toggle('on', b.dataset.v === S[k]); b.setAttribute('aria-pressed', b.dataset.v === S[k]); });
+      seg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S[k] = b.dataset.v; paint(); update(); });
+      paint();
+    });
+
+    // ---------- step 2: timeline ----------
+    let evKind = 'happened', editing = null;
+    const KIND = { happened: 'Happened to me', complained: 'I complained or reported', other: 'Other' };
+    $('evKind').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      evKind = b.dataset.v; [...$('evKind').children].forEach(x => x.classList.toggle('on', x === b));
+    });
+    function setKind(k) { evKind = k; [...$('evKind').children].forEach(x => x.classList.toggle('on', x.dataset.v === k)); }
+    function clearEv() { $('evDate').value = ''; $('evWhat').value = ''; $('evWho').value = ''; $('evProof').value = ''; setKind('happened'); editing = null; $('evAdd').textContent = 'Add to timeline'; $('evCancel').classList.add('hidden'); }
+    $('evAdd').addEventListener('click', () => {
+      const what = $('evWhat').value.trim();
+      if (!what && !$('evDate').value) { $('evWhat').focus(); return; }
+      const ev = { id: editing || uid(), date: $('evDate').value, kind: evKind, what, who: $('evWho').value.trim(), proof: $('evProof').value.trim() };
+      if (editing) S.events = S.events.map(x => x.id === editing ? ev : x); else S.events.push(ev);
+      clearEv(); update();
+      $('evDate').focus();
+    });
+    $('evCancel').addEventListener('click', clearEv);
+    const sorted = () => S.events.slice().sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999'));
+    $('timeline').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const ev = S.events.find(x => x.id === b.dataset.id); if (!ev) return;
+      if (b.dataset.act === 'del') { S.events = S.events.filter(x => x !== ev); update(); }
+      else { editing = ev.id; $('evDate').value = ev.date; $('evWhat').value = ev.what; $('evWho').value = ev.who; $('evProof').value = ev.proof; setKind(ev.kind);
+        $('evAdd').textContent = 'Save changes'; $('evCancel').classList.remove('hidden'); $('evForm').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    });
+
+    // ---------- step 3: people ----------
+    $('pAdd').addEventListener('click', () => {
+      const name = $('pName').value.trim(); if (!name) { $('pName').focus(); return; }
+      S.people.push({ id: uid(), name, role: $('pRole').value.trim(), knows: $('pKnows').value.trim() });
+      $('pName').value = $('pRole').value = $('pKnows').value = ''; update(); $('pName').focus();
+    });
+    $('people').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.people = S.people.filter(p => p.id !== b.dataset.id); update(); });
+
+    // ---------- steps 4 to 6: checklists ----------
+    $('proof').innerHTML = PROOF.map(([k, t]) => `<div><label class="check"><input type="checkbox" data-proof="${k}"> ${t}</label>
+      <div class="field note${S.proof[k] && S.proof[k].have ? '' : ' hidden'}" id="pn-${k}"><input type="text" data-pnote="${k}" placeholder="Where it is" aria-label="Where it is: ${t}"></div></div>`).join('');
+    PROOF.forEach(([k]) => { const p = S.proof[k] || {}; document.querySelector(`[data-proof="${k}"]`).checked = !!p.have; document.querySelector(`[data-pnote="${k}"]`).value = p.note || ''; });
+    $('proof').addEventListener('input', e => {
+      const k = e.target.dataset.proof || e.target.dataset.pnote; if (!k) return;
+      S.proof[k] = S.proof[k] || { have: false, note: '' };
+      if (e.target.dataset.proof) { S.proof[k].have = e.target.checked; $('pn-' + k).classList.toggle('hidden', !e.target.checked); }
+      else S.proof[k].note = e.target.value;
+      update();
+    });
+    const checks = (box, list, key) => {
+      $(box).innerHTML = list.map(([k, t]) => `<label class="check"><input type="checkbox" value="${k}"${S[key].includes(k) ? ' checked' : ''}> ${t}</label>`).join('');
+      $(box).addEventListener('change', () => { S[key] = [...$(box).querySelectorAll('input:checked')].map(i => i.value); update(); });
+    };
+    checks('wants', WANTS, 'wants');
+    checks('questions', QUESTIONS, 'questions');
+
+    // ---------- render ----------
+    function insights() {
+      const ev = sorted().filter(e => e.date);
+      const out = [];
+      const firstComplaint = ev.find(e => e.kind === 'complained');
+      if (firstComplaint) {
+        const after = ev.find(e => e.kind === 'happened' && e.date > firstComplaint.date);
+        if (after) {
+          const n = days(firstComplaint.date, after.date);
+          out.push(`<p><b>${n} day${n === 1 ? '' : 's'}</b> passed between your complaint on ${fmt(firstComplaint.date)} and what happened on ${fmt(after.date)}.</p>
+            <p>Lawyers look closely at timing like this. The EEOC lists suspicious timing as one kind of evidence that can support a retaliation claim, though timing alone usually isn't the whole story.</p>`);
+        }
+      }
+      const lastBad = ev.filter(e => e.kind === 'happened').map(e => e.date).concat(S.still === 'no' && S.end ? [S.end] : []).sort().pop();
+      if (lastBad) {
+        const q = `?date=${lastBad}${S.where === 'ny' ? '&where=ny' : ''}`;
+        out.push(S.where === 'out'
+          ? `<p>The most recent thing that happened to you was on ${fmt(lastBad)}. Filing deadlines often count from a date like that. Our deadlines page covers New York only, so ask a lawyer where you worked about yours.</p>`
+          : `<p>The most recent thing that happened to you was on ${fmt(lastBad)}. Filing deadlines often count from a date like that. <a href="../claim-deadlines/${q}">See the deadlines that may apply.</a></p>`);
+      }
+      return out.map(h => `<div class="insight">${h}</div>`).join('');
+    }
+
+    function textSummary() {
+      const L = [];
+      const line = (k, v) => v && L.push(`${k}: ${v}`);
+      L.push('WORK PROBLEM SUMMARY');
+      line('Employer', S.employer); line('My job title', S.title); line('Started', fmt(S.start));
+      line('Still employed', S.still === 'yes' ? 'Yes' : `No${S.end ? `, last day ${fmt(S.end)}` : ''}`);
+      line('About how many employees', S.size); line('Worked in', { nyc: 'New York City', ny: 'New York State, outside NYC', out: 'Outside New York' }[S.where]);
+      if (S.events.length) { L.push('', 'TIMELINE'); sorted().forEach(e => { L.push(`${e.date ? fmt(e.date) : 'Date unknown'} (${KIND[e.kind]}): ${e.what}`); if (e.who) L.push(`  People: ${e.who}`); if (e.proof) L.push(`  Proof: ${e.proof}`); }); }
+      if (S.people.length) { L.push('', 'PEOPLE'); S.people.forEach(p => L.push(`${p.name}${p.role ? `, ${p.role}` : ''}${p.knows ? `: ${p.knows}` : ''}`)); }
+      const have = PROOF.filter(([k]) => S.proof[k] && S.proof[k].have);
+      if (have.length) { L.push('', 'PROOF I HAVE'); have.forEach(([k, t]) => L.push(`${t}${S.proof[k].note ? ` (${S.proof[k].note})` : ''}`)); }
+      const w = WANTS.filter(([k]) => S.wants.includes(k)).map(x => x[1]);
+      if (w.length || S.wantNote) { L.push('', 'WHAT I WANT'); w.forEach(t => L.push(t)); if (S.wantNote) L.push(S.wantNote); }
+      const qs = QUESTIONS.filter(([k]) => S.questions.includes(k));
+      if (qs.length) { L.push('', 'QUESTIONS'); qs.forEach(([, t]) => L.push(t)); }
+      return L.join('\n');
+    }
+
+    function render() {
+      $('endWrap').classList.toggle('hidden', S.still !== 'no');
+      const ev = sorted();
+      $('timeline').innerHTML = ev.length ? ev.map(e => `<li class="k-${e.kind}"><span class="ev-date">${e.date ? fmt(e.date) : 'Date unknown'}</span><span class="ev-kind">${KIND[e.kind]}</span>
+        <p class="ev-what">${esc(e.what)}</p>${e.who ? `<p class="ev-meta">People: ${esc(e.who)}</p>` : ''}${e.proof ? `<p class="ev-meta">Proof: ${esc(e.proof)}</p>` : ''}
+        <div class="ev-actions"><button type="button" data-act="edit" data-id="${e.id}">Edit</button><button type="button" data-act="del" data-id="${e.id}">Remove</button></div></li>`).join('')
+        : '';
+      $('timeline').style.display = ev.length ? '' : 'none';
+      $('insights').innerHTML = insights();
+      $('people').innerHTML = S.people.map(p => `<li class="person"><b>${esc(p.name)}${p.role ? `, ${esc(p.role)}` : ''}</b><button type="button" data-id="${p.id}">Remove</button>${p.knows ? `<span>${esc(p.knows)}</span>` : ''}</li>`).join('');
+
+      const have = PROOF.filter(([k]) => S.proof[k] && S.proof[k].have);
+      const w = WANTS.filter(([k]) => S.wants.includes(k)).map(x => x[1]);
+      const qs = QUESTIONS.filter(([k]) => S.questions.includes(k));
+      const facts = [['Employer', S.employer], ['Job title', S.title], ['Started', fmt(S.start)],
+        ['Still employed', S.still === 'yes' ? 'Yes' : `No${S.end ? `, last day ${fmt(S.end)}` : ''}`], ['About how many employees', S.size],
+        ['Worked in', { nyc: 'New York City', ny: 'New York State, outside NYC', out: 'Outside New York' }[S.where]]].filter(x => x[1]);
+      const nothing = !S.employer && !S.events.length && !S.people.length && !have.length;
+      $('summary').innerHTML = nothing ? '<p class="empty">Your summary fills in as you go.</p>' :
+        `<p class="sum-title">${S.employer ? `My situation at ${esc(S.employer)}` : 'My work situation'}</p>` +
+        `<h3>The job</h3>${facts.map(([k, v]) => `<p><b>${k}:</b> ${esc(v)}</p>`).join('')}` +
+        (ev.length ? `<h3>Timeline</h3><ul>${ev.map(e => `<li><b>${e.date ? fmt(e.date) : 'Date unknown'}</b> (${KIND[e.kind].toLowerCase()}): ${esc(e.what)}${e.who ? ` People: ${esc(e.who)}.` : ''}${e.proof ? ` Proof: ${esc(e.proof)}.` : ''}</li>`).join('')}</ul>` : '') +
+        (S.people.length ? `<h3>People</h3><ul>${S.people.map(p => `<li><b>${esc(p.name)}</b>${p.role ? `, ${esc(p.role)}` : ''}${p.knows ? `: ${esc(p.knows)}` : ''}</li>`).join('')}</ul>` : '') +
+        (have.length ? `<h3>Proof I have</h3><ul>${have.map(([k, t]) => `<li>${t}${S.proof[k].note ? ` (${esc(S.proof[k].note)})` : ''}</li>`).join('')}</ul>` : '') +
+        (w.length || S.wantNote ? `<h3>What I want</h3><ul>${w.map(t => `<li>${t}</li>`).join('')}${S.wantNote ? `<li>${esc(S.wantNote)}</li>` : ''}</ul>` : '') +
+        (qs.length ? `<h3>Questions</h3><ul>${qs.map(([, t]) => `<li>${t}</li>`).join('')}</ul>` : '');
+    }
+    function update() { render(); save(); }
+
+    $('printBtn').addEventListener('click', () => window.print());
+    $('copyBtn').addEventListener('click', () => {
+      const t = textSummary();
+      const done = () => { $('saved').textContent = 'Copied. Paste it into an email or a note.'; };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, () => window.prompt('Copy your summary:', t));
+      else window.prompt('Copy your summary:', t);
+    });
+    let armed = null;
+    $('clearBtn').addEventListener('click', () => {
+      if (!armed) {
+        $('clearBtn').classList.add('armed'); $('clearBtn').textContent = 'Tap again to erase it all';
+        $('clearNote').textContent = 'This deletes everything on this page from this device.';
+        armed = setTimeout(() => { armed = null; $('clearBtn').classList.remove('armed'); $('clearBtn').textContent = 'Clear everything'; $('clearNote').textContent = ''; }, 4000);
+        return;
+      }
+      clearTimeout(armed); armed = null;
+      try { localStorage.removeItem(KEY); } catch {}
+      location.reload();
+    });
+
+    render();
+    window.__byc = { S, textSummary };
+  })();
+  </script>
+</body>
+</html>
