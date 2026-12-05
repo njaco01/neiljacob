@@ -16,7 +16,9 @@ This is Neil's personal site: a hub for small side projects that run in the brow
   and say it's general information, not legal advice. Re-verify rates and deadlines before changing them.
 - Deep Dicta and Sufficient Depth share `projects/deep-dicta/engine.js`; each has its own `data.js`. The engine's newer
   features (topics, wrong-way `nope` answers, logbook, dive profile, Enter to advance) switch on only when the page has the
-  matching elements, so Deep Dicta keeps working without them. Sufficient Depth also has `drills.js` (conditional-logic decks).
+  matching elements, so Deep Dicta keeps working without them. Sufficient Depth also has `decks.js` (six drill decks, original
+  arguments and stems, never copied from PrepTests) and `drills.js` (rounds, per-card history, review pile, skills panel).
+  Its look is a coral reef, with a pink "made for Belen" note and heart in the hero. Keep that note.
   Its LSAT facts (format, the August 2027 change, test centers, Score Preview) were checked against lsac.org on Dec 4, 2026.
 - Homepage hero has three scenes (Long Beach, Manhattan, Churchill Downs) that share the sky/sun/moon time-of-day code.
   The city and the racetrack are drawn by script in index.html; each scene has its own lat/lon in SCENES (Churchill Downs

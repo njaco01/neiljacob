@@ -272,4 +272,37 @@ window.DD_TIERS = [
     "Foolproofing::Redoing the same questions until you'd get them right every time. Started with Logic Games, works for LR too.|foolproofing|fool proofing|foolproof; Reading for Structure::Focus on what each part does, not every detail.|reading for structure|structure; Rest Before Test Day::A rested brain beats one more PrepTest the night before.|sleep|rest|rest day; Study Group|study group; Diagnostic Test::Your first timed test, to set a baseline.|diagnostic|diagnostic test|baseline; Stem Recognition::Naming the question type from the stem in a second.|stem recognition|identify question type|question type recognition",
   ],
 },
+{
+  id: 'rc-support', topic: 'rc', q: 'Name a way an author can support a claim in a Reading Comprehension passage.',
+  tiers: [
+    "Example::A specific case that illustrates the claim.|example|examples|give an example; Evidence|evidence; Statistics::Numbers or data.|statistics|statistic|data|numbers",
+    "Expert Opinion::Citing an authority in the field.|expert opinion|expert|experts|authority|citing an expert; Research::Pointing to studies or findings.|research|study|studies|findings; Analogy::Comparing the case to a similar one.|analogy|comparison",
+    "Historical Precedent::What happened in similar past cases.|historical precedent|precedent|history|historical example; Case Study::A close look at one instance.|case study; Quotation::Using someone's own words.|quotation|quote|quotes|quoting; Experiment::A test designed to check the claim.|experiment|experiments",
+    "Counterexample::A case that breaks a rival view.|counterexample|counter example; Anecdote::A short story. Weaker support than data.|anecdote|personal story|story; Survey|survey|poll|polling; Definition::Pinning down what a key term means.|definition|defining terms|define",
+    "Rebutting an Objection::Answering a likely criticism before it lands.|rebutting an objection|answering objections|responding to objections|addressing counterarguments; Concession::Granting a small point to make the main claim more credible.|concession|conceding|concede; Hypothetical::An imagined scenario that tests the claim.|hypothetical|thought experiment; Primary Source::A document from the time or place in question.|primary source|primary sources|archival evidence|archives",
+    "Reductio ad Absurdum::Showing a rival view leads somewhere absurd.|reductio|reductio ad absurdum; Inference to the Best Explanation::Arguing the claim explains the facts better than its rivals.|best explanation|inference to the best explanation; Etymology::Tracing where a word came from.|etymology; Close Reading::Careful analysis of a text's language.|close reading|textual analysis",
+  ],
+},
+{
+  id: 'rc-function', topic: 'rc', q: 'Name something a paragraph can do in a Reading Comprehension passage.',
+  tiers: [
+    "Introduce a Topic|introduce a topic|introduce|introduces the topic|introduction; Give an Example|give an example|example|provide an example|illustrate|illustration; Provide Evidence|provide evidence|evidence|support a claim|support",
+    "Raise an Objection::Brings up a challenge to a view.|raise an objection|objection|raises an objection|object; Summarize|summarize|summary|sum up; Describe a Problem|describe a problem|problem|present a problem; Explain a Theory|explain a theory|explain|describe a theory|theory",
+    "Respond to an Objection|respond to an objection|rebut|rebuttal|answer an objection|respond; Propose a Solution|propose a solution|solution|offer a solution; Contrast Two Views|contrast two views|contrast|compare|compare two views; Give Background::Context the reader needs first.|give background|background|context|provide context",
+    "Qualify a Claim::Limits how far an earlier claim reaches.|qualify a claim|qualify|qualification|limit a claim; Critique a View|critique a view|critique|criticize|criticism; Present the Traditional View::Sets up the view the author will challenge.|present the traditional view|traditional view|old view|conventional view|conventional wisdom; Define a Term|define a term|define|definition",
+    "Concede a Point|concede a point|concede|concession; Trace a History::Shows how something developed over time.|trace a history|history|chronology|historical overview; Predict Consequences|predict consequences|predict|prediction|implications; Apply a Principle|apply a principle|apply|application",
+    "Reconcile Two Views::Shows that views that seem to clash can both hold.|reconcile two views|reconcile|synthesize|synthesis; Pose a Question|pose a question|raise a question|question; Acknowledge Limitations::Admits what the evidence can't show.|acknowledge limitations|limitations|admit limits; Speculate|speculate|speculation|hypothesize",
+  ],
+},
+{
+  id: 'rc-viewpoint', topic: 'rc', q: "Name a word that reveals the author's own opinion in a passage.",
+  tiers: [
+    "Unfortunately|unfortunately; However::Often marks the turn to the author's own view.|however; Clearly|clearly; Should|should",
+    "Surprisingly|surprisingly|surprising; Regrettably|regrettably; Fortunately|fortunately; Must|must; Admittedly::Concedes a point, which usually means the author is on the other side.|admittedly",
+    "Rightly|rightly|correctly; Wrongly|wrongly|mistakenly; Unconvincing|unconvincing; Compelling|compelling|persuasive; Flawed|flawed; Overlooks|overlooks|overlooked; Merely::Shrinks whatever follows.|merely|simply|only just",
+    "Arguably|arguably; Dubious|dubious|questionable; Ironically|ironically; Undoubtedly|undoubtedly|doubtless; Valuable|valuable; Misguided|misguided; Naive|naive",
+    "Laudable|laudable|commendable; Problematic|problematic; Simplistic|simplistic|oversimplified; Insightful|insightful; Tellingly|tellingly; Notably|notably",
+    "Specious::Seems right but isn't.|specious; Facile::Too easy, glossing over the hard parts.|facile; Salutary::Helpful, good for things.|salutary; Lamentably|lamentably; Belies::Shows something to be false.|belies|belie; Untenable|untenable",
+  ],
+},
 ];
