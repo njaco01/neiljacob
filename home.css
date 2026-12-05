@@ -149,9 +149,8 @@ html { scroll-behavior: smooth; }
 .item:focus-visible { outline: 2px solid var(--sun); outline-offset: 2px; }
 .item-fact { font-size: .88rem; color: #9fd0c4; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 .item-desc { grid-column: 1 / -1; color: #a9c2cc; font-size: .98rem; max-width: 60ch; }
-.sub-title { font-family: "Public Sans", system-ui, sans-serif; font-weight: 650; font-size: 1rem; color: #e4eef2; margin: 30px 0 2px; }
+.sub-title { font-family: "Public Sans", system-ui, sans-serif; font-weight: 650; font-size: 1rem; color: #e4eef2; margin: 30px 0 8px; }
 .shelf-title + .sub-title { margin-top: 14px; }
-.sub-desc { margin: 0 0 10px; font-size: .92rem; color: #8fb3bf; max-width: 60ch; }
 @media (max-width: 640px) {
   .item { grid-template-columns: 1fr; }
   .item-fact { text-align: left; white-space: normal; order: 3; }
