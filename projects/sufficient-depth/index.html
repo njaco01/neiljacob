@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sufficient Depth · Neil Jacob</title>
   <meta name="description" content="A daily LSAT dive off a coral reef: name an answer, and the rarer it is, the deeper you go. Plus six drill decks, a review pile, and a logbook.">
-  <link rel="stylesheet" href="../../styles.css?v=20261205c">
+  <link rel="stylesheet" href="../../styles.css?v=20261205d">
   <style>
     :root {
       --ink: #f2fbfb; --dim: #d6edf0; --line: rgba(214, 237, 240, .24);
@@ -42,7 +42,7 @@
     .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(242, 251, 251, .5); }
     .btn:hover { filter: brightness(1.05); }
     .btn:disabled { opacity: .45; cursor: default; }
-    .linkish { font: inherit; background: none; border: 0; padding: 0; color: #ffd27a; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; font-weight: 600; }
+    .linkish { font: inherit; background: none; border: 0; padding: 0; color: #ffe2a8; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; font-weight: 600; }
     :focus-visible { outline: 2px solid var(--sun); outline-offset: 3px; }
 
     /* ---------- the reef ---------- */
@@ -93,7 +93,7 @@
 
     .topbar { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; padding: 22px 20px 0; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
     .topbar .back { color: var(--dim); }
-    .topbar .title { font-family: "Caslon", Georgia, serif; font-size: 1.2rem; }
+    .topbar .title { font-family: "Caslon", Georgia, serif; font-weight: 400; font-size: 1.2rem; margin: 0; color: var(--ink); }
     .topbar .title i { color: var(--pinklight); font-style: normal; }
     body[data-screen="intro"] .topbar, body:not([data-screen="intro"]) .hero { display: none; }
 
@@ -116,7 +116,8 @@
     .chip input { position: absolute; opacity: 0; pointer-events: none; }
     .chip span { display: inline-block; padding: 7px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; font-size: .92rem; }
     .chip small { color: var(--dim); font-size: .8rem; margin-left: 2px; }
-    .chip input:checked + span { background: rgba(255, 246, 239, .16); box-shadow: inset 0 0 0 1px rgba(255,246,239,.8); }
+    .chip input:checked + span { background: #fff6ef; color: #0a2234; box-shadow: none; }
+    .chip input:checked + span small { color: #3b5560; }
     .chip input:focus-visible + span { outline: 2px solid var(--sun); outline-offset: 2px; }
     .fine { margin-top: 34px; }
 
@@ -147,7 +148,7 @@
     .prompt { font-family: "Caslon", Georgia, serif; font-size: clamp(1.4rem, 4.8vw, 1.8rem); line-height: 1.25; margin: 0 0 18px; }
     input[type=text] { width: 100%; font: inherit; font-size: 1.1rem; padding: 13px 14px; border-radius: 12px; border: 1px solid rgba(242,251,251,.4); background: rgba(1, 16, 26, .3); color: var(--ink); outline: none; }
     input[type=text]:focus { border-color: #fff6ef; }
-    input[type=text][readonly] { opacity: .6; }
+    input[type=text][readonly] { border-style: dashed; color: #d6edf0; }
     input[type=text]::placeholder { color: #a5c9d0; }
     .feedback { min-height: 92px; margin-top: 16px; }
     .verdict { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 8px 14px; border-radius: 12px; animation: pop .25s ease-out; }
@@ -249,11 +250,17 @@
     }
   </style>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-  <script src="../../analytics.js?v=20261205c" defer></script>
+  <script src="../../analytics.js?v=20261205d" defer></script>
   <meta property="og:title" content="Sufficient Depth · Neil Jacob">
   <meta property="og:description" content="A daily LSAT dive off a coral reef: the rarer your answer, the deeper you go. Plus drills, a review pile, and a logbook.">
   <meta property="og:image" content="https://njaco01.github.io/neiljacob/og.png">
   <meta property="og:url" content="https://njaco01.github.io/neiljacob/projects/sufficient-depth/">
+  <link rel="canonical" href="https://njaco01.github.io/neiljacob/projects/sufficient-depth/">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Suff Depth">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#dff7f3">
 </head>
@@ -374,10 +381,10 @@
   </header>
 
   <!-- slim header for every other screen -->
-  <div class="topbar">
+  <header class="topbar">
     <a class="back" href="../../">← All projects</a>
-    <span class="title">Sufficient Depth <i aria-label="with love">♥</i></span>
-  </div>
+    <h1 class="title">Sufficient Depth <i aria-hidden="true">♥</i></h1>
+  </header>
 
   <main class="wrap">
     <!-- start -->
@@ -499,10 +506,10 @@
               [0, 'Sunlight zone. Still on the reef with everyone else.']],
     };
   </script>
-  <script src="data.js?v=20261205c"></script>
-  <script src="../deep-dicta/engine.js?v=20261205c"></script>
-  <script src="decks.js?v=20261205c"></script>
-  <script src="drills.js?v=20261205c"></script>
+  <script src="data.js?v=20261205d"></script>
+  <script src="../deep-dicta/engine.js?v=20261205d"></script>
+  <script src="decks.js?v=20261205d"></script>
+  <script src="drills.js?v=20261205d"></script>
   <script>
     // The water darkens as you dive. --p runs 0 (the reef) to 1 (7,000 m) on a square-root scale,
     // the same one the dive profile uses, so the real zones get room.

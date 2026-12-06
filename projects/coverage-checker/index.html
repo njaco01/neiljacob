@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Who Does This Law Cover? · Neil Jacob</title>
   <meta name="description" content="Enter an employer's size and see which federal, New York State, and NYC workplace laws likely apply.">
-  <link rel="stylesheet" href="../../styles.css?v=20261205c">
-  <link rel="stylesheet" href="../law-tools.css?v=20261205c">
+  <link rel="stylesheet" href="../../styles.css?v=20261205d">
+  <link rel="stylesheet" href="../law-tools.css?v=20261205d">
   <style>
     .laws { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
     .law { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 13px 16px; display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: start; }
@@ -15,20 +15,23 @@
     .law .why { grid-column: 1 / -1; font-size: .92rem; margin: 4px 0 0; }
     .law .src { grid-column: 1 / -1; font-size: .8rem; }
     .law .src a { color: var(--accent); }
-    .status { font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+    .status { font-size: .82rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
     .s-yes { background: #dff3e6; color: #1e6b3d; }
-    .s-no { background: #eceae4; color: #6d6a62; }
+    .s-no { background: #eceae4; color: #57544d; }
     .s-maybe { background: #fdeccd; color: #8a5410; }
-    .group-title { margin: 28px 0 0; font-family: "Caslon", Georgia, serif; font-style: italic; font-size: 1.3rem; color: var(--glass); }
+    .group-title { margin: 28px 0 0; font-family: "Caslon", Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.3rem; color: #2f6a5d; }
     .summary-line { font-size: 1.05rem; margin: 18px 0 0; }
     .summary-line b { color: var(--navy); }
   </style>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-  <script src="../../analytics.js?v=20261205c" defer></script>
+  <script src="../../analytics.js?v=20261205d" defer></script>
   <meta property="og:title" content="Who Does This Law Cover? · Neil Jacob">
   <meta property="og:description" content="Enter an employer's size and see which federal, New York State, and NYC workplace laws likely apply.">
   <meta property="og:image" content="https://njaco01.github.io/neiljacob/og.png">
   <meta property="og:url" content="https://njaco01.github.io/neiljacob/projects/coverage-checker/">
+  <link rel="canonical" href="https://njaco01.github.io/neiljacob/projects/coverage-checker/">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
   <meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="tool">
@@ -187,9 +190,9 @@
       const yes = all.filter(x => x.status === 'yes').length;
       $('summary').innerHTML = `<b>${yes} of ${all.length}</b> laws below likely apply.`;
       $('out').innerHTML =
-        `<div class="group-title">Federal</div><ul class="laws">${r.fed.map(card).join('')}</ul>` +
-        `<div class="group-title">New York State</div><ul class="laws">${r.ny.map(card).join('')}</ul>` +
-        (r.nyc.length ? `<div class="group-title">New York City</div><ul class="laws">${r.nyc.map(card).join('')}</ul>` : '');
+        `<h2 class="group-title">Federal</h2><ul class="laws">${r.fed.map(card).join('')}</ul>` +
+        `<h2 class="group-title">New York State</h2><ul class="laws">${r.ny.map(card).join('')}</ul>` +
+        (r.nyc.length ? `<h2 class="group-title">New York City</h2><ul class="laws">${r.nyc.map(card).join('')}</ul>` : '');
     }
     render();
   })();

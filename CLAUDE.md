@@ -35,7 +35,13 @@ This is Neil's personal site: a hub for small side projects that run in the brow
 - 404.html is the message-in-a-bottle page. It is self-contained and sets <base> by script so links work at any depth.
 - Every page links /favicon.svg and /analytics.js (GoatCounter; off until a code is set in analytics.js).
 - Link previews: og.png at the root, and og:image/og:url tags use absolute URLs on njaco01.github.io/neiljacob.
-  When the custom domain goes live, update those URLs in every page.
+  Every page also has a matching <link rel="canonical">, and sitemap.xml and robots.txt list the same URLs.
+  When the custom domain goes live, update og:image, og:url, canonical, sitemap.xml, robots.txt, and the homepage JSON-LD.
+  (robots.txt is only read at a domain's root, so it starts working after the move.)
+- Home screen: manifest.webmanifest + apple-touch-icon.png + icons/ at the root for the site. Sufficient Depth has its own
+  manifest and icons in its folder (standalone app, turtle icon), so it can be added to a phone's home screen on its own.
+- Homepage has a skip link (Skip to projects), a <main> landmark, preloaded fonts, and Person JSON-LD with the LinkedIn link.
+- Deep Dicta now uses the engine's logbook, dive profile, and real ocean zones too (law school flavored zone lines).
 - The resume prints cleanly (Print or save as PDF button); print styles live at the bottom of home.css.
 - Design system (Dec 2026 refresh): Libre Caslon (headings; self-hosted in /fonts) + Public Sans (body).
   Palette: ink #12324a, deep water #0a2234, sea-foam paper #eef3f0, sun #f2b84b (sparing accent), sea glass #3f7d70.

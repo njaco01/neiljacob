@@ -229,7 +229,7 @@ html { scroll-behavior: smooth; }
 .print-head { display: none; }
 
 .r-section { margin-top: 40px; display: grid; grid-template-columns: 170px 1fr; column-gap: 28px; }
-.r-heading { font-family: "Caslon", Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.35rem; color: var(--glass); margin: 14px 0 0; }
+.r-heading { font-family: "Caslon", Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.35rem; color: #2f6a5d; margin: 14px 0 0; }
 .r-section > :not(.r-heading) { grid-column: 2; }
 .r-entry { border-top: 1px solid #cfdcd6; }
 .r-section .r-entry:last-child { border-bottom: 1px solid #cfdcd6; }

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Deep Dicta · Neil Jacob</title>
   <meta name="description" content="A daily law school trivia dive: the rarer your answer, the deeper you go.">
-  <link rel="stylesheet" href="../../styles.css?v=20261205c">
+  <link rel="stylesheet" href="../../styles.css?v=20261205d">
   <style>
     :root { --ink: #e6f2f8; --dim: #9fbfd1; --line: rgba(143,195,220,.25); }
     html { background: #04121f; }
@@ -34,7 +34,7 @@
     /* play */
     .hud { display: flex; justify-content: space-between; align-items: baseline; margin-top: 22px; color: var(--dim); font-size: .9rem; }
     .hud b { color: var(--ink); font-variant-numeric: tabular-nums; }
-    .prompt { font-size: clamp(1.35rem, 4.6vw, 1.8rem); font-weight: 700; line-height: 1.25; margin: 10px 0 16px; }
+    .prompt { font-family: "Caslon", Georgia, serif; font-size: clamp(1.4rem, 4.8vw, 1.85rem); line-height: 1.25; margin: 10px 0 16px; }
     .timer { height: 6px; border-radius: 3px; background: rgba(255,255,255,.1); overflow: hidden; margin-bottom: 16px; }
     .timer > div { height: 100%; background: #8fd3f0; width: 100%; transition: width .1s linear; }
     .timer.low > div { background: #f08a6c; }
@@ -50,28 +50,74 @@
     /* depth gauge */
     .gauge { position: relative; height: 10px; border-radius: 5px; margin-top: 18px;
       background: linear-gradient(90deg, #3b9ac4, #1c6b95 30%, #0b3a5c 60%, #041526); }
-    .gauge .diver { position: absolute; top: -9px; width: 26px; height: 26px; margin-left: -13px; transition: left .8s cubic-bezier(.2,.9,.3,1.2); font-size: 20px; line-height: 26px; text-align: center; }
+    .gauge .diver { position: absolute; top: -12px; width: 30px; height: 34px; margin-left: -15px; transition: left .8s cubic-bezier(.2,.9,.3,1.2); }
+    .gauge .diver svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 2px 4px rgba(0,0,0,.4)); }
     .gauge-labels { display: flex; justify-content: space-between; font-size: .72rem; color: var(--dim); margin-top: 6px; }
 
     /* results */
-    .bigdepth { font-size: clamp(2.6rem, 10vw, 3.6rem); font-weight: 800; letter-spacing: -.02em; margin: 4px 0 0; font-variant-numeric: tabular-nums; }
+    .bigdepth { font-family: "Caslon Display", "Caslon", Georgia, serif; font-size: clamp(2.8rem, 11vw, 4rem); line-height: 1; margin: 6px 0 4px; }
     .zone { color: var(--dim); margin: 0 0 6px; }
-    .answers { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
-    .answers li { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+    .answers { list-style: none; padding: 0; margin: 10px 0 0; }
+    .answers li { padding: 14px 0 14px 14px; border-top: 1px solid var(--line); border-left: 3px solid var(--tier); }
     .answers .q { font-size: .85rem; color: var(--dim); }
     .answers .a { font-weight: 600; margin: 2px 0; display: flex; justify-content: space-between; gap: 10px; }
     .answers .a > span:last-child { white-space: nowrap; }
     .answers .deeper { font-size: .82rem; color: var(--dim); margin-top: 4px; }
     .answers .deeper b { color: #f2c14e; font-weight: 600; }
+    .answers .badge { white-space: nowrap; font-size: .9rem; }
+    .verdict b { font-weight: 700; }
+    .verdict.miss { border: 1px solid var(--line); }
+    .feedback .note { margin: 10px 0 0; color: var(--ink); }
+    .feedback .prior { margin: 6px 0 0; color: var(--dim); font-size: .9rem; }
+    .next { margin-top: 10px; font: inherit; font-size: .9rem; background: none; border: 0; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; padding: 4px 0; }
+    input[type=text][readonly] { opacity: .6; }
+    .logline { margin: 16px 0 0; padding-left: 12px; border-left: 3px solid #f2c14e; font-family: "Caslon", Georgia, serif; font-size: 1.05rem; }
+    h2 { font-family: "Caslon", Georgia, serif; font-weight: 400; font-size: 1.4rem; color: var(--ink); margin: 28px 0 8px; }
+    h3 { font-family: "Caslon", Georgia, serif; font-weight: 400; font-size: 1.1rem; color: var(--ink); margin: 22px 0 6px; }
+
+    /* dive profile */
+    #profile svg { width: 100%; height: auto; display: block; margin: 14px 0 16px; border-radius: 8px; }
+    #profile .band0 { fill: rgba(59, 154, 196, .3); } #profile .band1 { fill: rgba(28, 107, 149, .32); }
+    #profile .band2 { fill: rgba(11, 58, 92, .45); } #profile .band3 { fill: rgba(4, 25, 42, .6); } #profile .band4 { fill: rgba(1, 8, 15, .8); }
+    #profile .bandlabel { fill: var(--dim); font: 12px "Public Sans", sans-serif; }
+    #profile .surface { stroke: rgba(230,242,248,.7); stroke-width: 1.5; }
+    #profile .line { fill: none; stroke: #e6f2f8; stroke-width: 2.5; stroke-linejoin: round; }
+    #profile .pt { stroke: #04121e; stroke-width: 2; } #profile .pt.zero { fill: #5d6f79; }
+    #profile .num { fill: var(--dim); font: 11px "Public Sans", sans-serif; }
+    #profile .endlabel { fill: var(--ink); font: 600 13px "Public Sans", sans-serif; }
+
+    /* every answer for a prompt, and the logbook */
+    details.all { margin-top: 8px; }
+    details.all summary, .g-prompt summary { cursor: pointer; }
+    details.all summary { font-size: .85rem; color: #8fd3f0; }
+    .tierset { margin: 10px 0 0; padding-left: 12px; border-left: 2px solid var(--tier); }
+    .tiername { font-size: .8rem; color: var(--tier); font-weight: 600; }
+    .tierset ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; }
+    .tierset li { font-size: .9rem; color: var(--dim); }
+    .tierset li b { color: var(--ink); font-weight: 600; }
+    .tierset li.found b::after { content: " (found)"; font-weight: 400; color: var(--tier); font-size: .8rem; }
+    .hiddencount { margin: 4px 0 0; font-size: .85rem; color: var(--dim); font-style: italic; }
+    .switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; margin: 6px 0; }
+    .switch input { width: 18px; height: 18px; accent-color: #8fd3f0; }
+    .g-prompt { border-top: 1px solid var(--line); padding: 10px 0; }
+    .g-prompt summary { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: baseline; list-style: none; }
+    .g-prompt summary::-webkit-details-marker { display: none; }
+    .g-count { font-size: .85rem; color: var(--dim); font-variant-numeric: tabular-nums; }
+    .g-bar { grid-column: 1 / -1; height: 3px; background: rgba(255,255,255,.1); border-radius: 2px; overflow: hidden; }
+    .g-bar i { display: block; height: 100%; background: #f2c14e; }
+    .g-body { padding: 4px 0 8px; }
     .hidden { display: none !important; }
     .toast { color: #8fd3f0; font-size: .9rem; }
   </style>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-  <script src="../../analytics.js?v=20261205c" defer></script>
+  <script src="../../analytics.js?v=20261205d" defer></script>
   <meta property="og:title" content="Deep Dicta · Neil Jacob">
   <meta property="og:description" content="A daily law school trivia dive: the rarer your answer, the deeper you go.">
   <meta property="og:image" content="https://njaco01.github.io/neiljacob/og.png">
   <meta property="og:url" content="https://njaco01.github.io/neiljacob/projects/deep-dicta/">
+  <link rel="canonical" href="https://njaco01.github.io/neiljacob/projects/deep-dicta/">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
   <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
@@ -84,30 +130,36 @@
     <section id="intro" class="panel">
       <p style="margin-top:0">Any correct answer counts, but obvious ones barely get you below the surface. Dig for the answer nobody else in your section would think of.</p>
       <ul class="tiers" id="tierList"></ul>
-      <p class="small">Max depth: 7,000 m. Rarity is our editorial call on how often a law student would say it, not live player data (yet).</p>
+      <p class="small">Max depth: 7,000 m. Rarity is our editorial call on how often a law student would say it, not live player data.</p>
       <div class="row" style="margin-top:16px">
-        <button class="btn" id="dailyBtn">Today's Dive</button>
-        <button class="btn ghost" id="practiceBtn">Practice Dive</button>
+        <button class="btn" id="dailyBtn">Today's dive</button>
+        <button class="btn ghost" id="practiceBtn">Practice dive</button>
+        <button class="btn ghost" id="guideBtn">Logbook</button>
       </div>
       <p class="small" id="dailyNote" style="margin-bottom:0"></p>
+      <p class="logline" id="logLine"></p>
     </section>
 
     <!-- play -->
     <section id="play" class="hidden">
-      <div class="hud"><span>Prompt <b id="qnum">1</b> / 7</span><span>Depth <b id="depth">0 m</b></span></div>
-      <div class="gauge"><div class="diver" id="diver" style="left:0%">🤿</div></div>
+      <div class="hud"><span>Prompt <b id="qnum">1</b> of <span id="qtotal">7</span></span><span>Depth <b id="depth">0 m</b></span></div>
+      <div class="gauge"><div class="diver" id="diver" style="left:0%" aria-hidden="true">
+        <svg viewBox="0 0 38 44"><rect x="16" y="0" width="6" height="6" rx="1" fill="#9fb3bd"/><circle cx="19" cy="25" r="16" fill="#d7e2e6" stroke="#7f949e" stroke-width="2"/>
+          <circle cx="19" cy="25" r="7.5" fill="#7f949e"/><circle cx="19" cy="25" r="5.5" fill="#f2c14e"/></svg>
+      </div></div>
       <div class="gauge-labels"><span>Surface</span><span>3,500 m</span><span>7,000 m</span></div>
       <div class="panel">
         <div class="timer" id="timer"><div></div></div>
         <div class="prompt" id="prompt"></div>
         <form id="form" autocomplete="off">
+          <label for="answer" class="hidden">Your answer</label>
           <input type="text" id="answer" placeholder="Type your answer and press Enter" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
           <div class="row" style="margin-top:12px">
             <button class="btn" type="submit" id="submitBtn">Submit</button>
             <button class="btn ghost" type="button" id="passBtn">Pass</button>
           </div>
         </form>
-        <div class="feedback" id="feedback"></div>
+        <div class="feedback" id="feedback" aria-live="polite"></div>
       </div>
     </section>
 
@@ -117,18 +169,37 @@
         <div class="small" id="resultLabel"></div>
         <div class="bigdepth" id="finalDepth"></div>
         <p class="zone" id="zone"></p>
+        <div id="profile"></div>
         <div class="row">
           <button class="btn" id="shareBtn">Copy result</button>
-          <button class="btn ghost" id="againBtn">Practice Dive</button>
-          <span class="toast" id="toast"></span>
+          <button class="btn ghost" id="againBtn">New practice dive</button>
+          <button class="btn ghost" data-home>Back to start</button>
+          <span class="toast" id="toast" aria-live="polite"></span>
         </div>
-        <ul class="answers" id="answers"></ul>
       </div>
+      <h2>Dive log</h2>
+      <ul class="answers" id="answers"></ul>
+    </section>
+
+    <!-- logbook -->
+    <section id="guide" class="hidden">
+      <h2>Logbook</h2>
+      <p id="guideProgress"></p>
+      <label class="switch"><input type="checkbox" id="studyMode"> Study mode: show the answers I haven't found</label>
+      <div id="guideList"></div>
+      <div class="row" style="margin-top:22px"><button class="btn ghost" id="guideBack">Back to start</button></div>
     </section>
   </main>
 
-  <script>window.DD_CONFIG = { key: 'deepdicta', name: 'Deep Dicta', epoch: '2026-12-04' };</script>
-  <script src="data.js?v=20261205c"></script>
-  <script src="engine.js?v=20261205c"></script>
+  <script>
+    window.DD_CONFIG = {
+      key: 'deepdicta', name: 'Deep Dicta', epoch: '2026-12-04',
+      // the ocean's real zones, in meters, with a law school twist
+      zones: [[6000, 'Hadal zone. Cert granted.'], [4000, 'Abyssal zone. Law review material.'], [1000, 'Midnight zone. Solid footnotes.'],
+              [200, 'Twilight zone. Getting somewhere.'], [0, 'Sunlight zone. Everyone said that one too.']],
+    };
+  </script>
+  <script src="data.js?v=20261205d"></script>
+  <script src="engine.js?v=20261205d"></script>
 </body>
 </html>

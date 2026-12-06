@@ -5,19 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Protected Classes, Side by Side · Neil Jacob</title>
   <meta name="description" content="Compare which characteristics federal, New York State, and New York City law protect in employment.">
-  <link rel="stylesheet" href="../../styles.css?v=20261205c">
-  <link rel="stylesheet" href="../law-tools.css?v=20261205c">
+  <link rel="stylesheet" href="../../styles.css?v=20261205d">
+  <link rel="stylesheet" href="../law-tools.css?v=20261205d">
   <style>
     .tool .wrap { max-width: 880px; }
     .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
     .filters button { font: inherit; font-size: .88rem; padding: 7px 13px; border-radius: 999px; cursor: pointer; border: 1px solid #b9cbc4; background: #fbfdfc; color: var(--ink); }
     .filters button.on { background: var(--navy); border-color: var(--navy); color: #fff; }
-    .counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 16px; }
-    .count { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
-    .count b { display: block; font-size: 1.7rem; color: var(--navy); line-height: 1; }
-    .count span { font-size: .8rem; color: var(--muted); }
+    .counts { font-size: 1.05rem; margin: 0 0 16px; max-width: 40em; }
+    .counts b { color: var(--navy); }
     table.pc { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-    .pc th { text-align: left; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 10px 12px; background: #e6eeea; position: sticky; top: 0; }
+    .pc th { text-align: left; font-size: .85rem; font-weight: 600; color: #4d5f66; padding: 10px 12px; background: #e6eeea; position: sticky; top: 0; }
     .pc th.c, .pc td.c { text-align: center; width: 92px; }
     .pc td { padding: 11px 12px; border-top: 1px solid var(--line); vertical-align: top; }
     .pc tr.row { cursor: pointer; }
@@ -36,14 +34,17 @@
     .key { display: flex; gap: 16px; flex-wrap: wrap; font-size: .82rem; color: var(--muted); margin-top: 10px; }
     .key span { display: inline-flex; align-items: center; gap: 6px; }
     .key .mark { width: 20px; height: 20px; font-size: .7rem; }
-    @media (max-width: 600px) { .pc th.c, .pc td.c { width: 54px; padding-left: 4px; padding-right: 4px; } .counts b { font-size: 1.4rem; } }
+    @media (max-width: 600px) { .pc th.c, .pc td.c { width: 54px; padding-left: 4px; padding-right: 4px; } }
   </style>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-  <script src="../../analytics.js?v=20261205c" defer></script>
+  <script src="../../analytics.js?v=20261205d" defer></script>
   <meta property="og:title" content="Protected Classes, Side by Side · Neil Jacob">
   <meta property="og:description" content="Compare which characteristics federal, New York State, and New York City law protect in employment.">
   <meta property="og:image" content="https://njaco01.github.io/neiljacob/og.png">
   <meta property="og:url" content="https://njaco01.github.io/neiljacob/projects/protected-classes/">
+  <link rel="canonical" href="https://njaco01.github.io/neiljacob/projects/protected-classes/">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
   <meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="tool">
@@ -54,11 +55,7 @@
 
     <div class="notice"><b>General information, not legal advice.</b> This covers employment only, and each law has its own size limits, exceptions, and definitions. Tap a row for details and sources.</div>
 
-    <div class="counts">
-      <div class="count"><b id="cFed">0</b><span>Federal law</span></div>
-      <div class="count"><b id="cNys">0</b><span>NY State Human Rights Law</span></div>
-      <div class="count"><b id="cNyc">0</b><span>NYC Human Rights Law</span></div>
-    </div>
+    <p class="counts">Of the <b id="cAll">24</b> traits below, federal law protects <b id="cFed">0</b>, the New York State Human Rights Law protects <b id="cNys">0</b>, and the New York City Human Rights Law protects <b id="cNyc">0</b>.</p>
 
     <div class="filters" id="filters">
       <button data-f="all" class="on">All</button>
@@ -145,6 +142,7 @@
     document.getElementById('cFed').textContent = count(1) + ROWS.filter(r => r[1] === .5).length;
     document.getElementById('cNys').textContent = count(2);
     document.getElementById('cNyc').textContent = count(3);
+    document.getElementById('cAll').textContent = ROWS.length;
 
     function toggle(tr) {
       const d = tbody.querySelector(`[data-d="${tr.dataset.i}"]`);

@@ -5,19 +5,47 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NJ</title>
   <meta name="description" content="Neil Jacob: games, law stuff, and other things built for the browser.">
-  <link rel="stylesheet" href="styles.css?v=20261205c">
-  <link rel="stylesheet" href="home.css?v=20261205c">
+  <link rel="preload" href="fonts/libre-caslon-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261205d">
+  <link rel="stylesheet" href="home.css?v=20261205d">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <script src="analytics.js?v=20261205c" defer></script>
+  <script src="analytics.js?v=20261205d" defer></script>
   <meta property="og:title" content="Neil Jacob">
   <meta property="og:description" content="Law student at Hofstra Law. Games, law tools, and other things built for the browser, plus an interactive resume.">
   <meta property="og:image" content="https://njaco01.github.io/neiljacob/og.png">
   <meta property="og:url" content="https://njaco01.github.io/neiljacob/">
+  <link rel="canonical" href="https://njaco01.github.io/neiljacob/">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#10324a">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Neil Jacob",
+  "url": "https://njaco01.github.io/neiljacob/",
+  "jobTitle": "J.D. Candidate",
+  "email": "mailto:njacob10@pride.hofstra.edu",
+  "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "Maurice A. Deane School of Law at Hofstra University"
+  },
+  "knowsAbout": [
+    "Employment law",
+    "Civil rights law",
+    "Negotiation"
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/in/neil-jacob-77475725b/"
+  ]
+}
+  </script>
 </head>
 <body class="home">
+  <a class="skip" href="#projects">Skip to projects</a>
 
   <!-- ============ HERO: layered beach scene (parallax) ============ -->
   <header class="hero" id="top">
@@ -294,6 +322,7 @@
   </header>
 
   <!-- ============ PROJECTS: "under the water" ============ -->
+  <main id="main">
   <section class="ocean" id="projects">
     <svg class="ocean-edge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 60 Q 120 20 240 60 T 480 60 T 720 60 T 960 60 T 1200 60 T 1440 60 V120 H0Z" fill="#0d3350"/>
@@ -488,6 +517,7 @@
       <p class="credit">Live weather from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></p>
     </footer>
   </section>
+  </main>
 
   <script>
     // ---- Parallax: each layer lags behind the scroll by its data-speed ----

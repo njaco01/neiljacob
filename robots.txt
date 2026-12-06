@@ -1,0 +1,4 @@
+# Only read at a domain's root, so this starts working when the site moves to its own domain.
+User-agent: *
+Allow: /
+Sitemap: https://njaco01.github.io/neiljacob/sitemap.xml

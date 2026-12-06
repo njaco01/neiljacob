@@ -41,3 +41,7 @@ a { color: var(--accent); }
 .card-title { display: block; font-weight: 600; }
 .card-desc { display: block; color: var(--muted); font-size: 0.95rem; }
 .back { display: inline-block; margin-bottom: 24px; font-size: 0.95rem; }
+
+/* keyboard users can jump past the hero */
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: #0a2234; color: #fff; padding: 10px 16px; border-radius: 8px; font-weight: 600; text-decoration: none; }
+.skip:focus { top: 12px; outline: 2px solid #f2b84b; outline-offset: 2px; }

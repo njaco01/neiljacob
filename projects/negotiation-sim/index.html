@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Extension: A Negotiation Game · Neil Jacob</title>
   <meta name="description" content="Negotiate a pro football contract extension against a GM who reacts to your offers. Learn anchoring, BATNA, and trading what's cheap for what's valuable.">
-  <link rel="stylesheet" href="../../styles.css?v=20261205c">
+  <link rel="stylesheet" href="../../styles.css?v=20261205d">
   <style>
     :root { --ink: #e6f2f8; --dim: #9fbfd1; --line: rgba(143,195,220,.25); --acc: #8fd3f0; }
     html { background: #04121f; }
@@ -40,7 +40,7 @@
     .msg.gm { background: rgba(255,255,255,.07); border: 1px solid var(--line); }
     .msg.you { background: rgba(143,211,240,.16); margin-left: auto; }
     .msg.sys { background: transparent; color: var(--dim); font-size: .82rem; text-align: center; max-width: 100%; }
-    .msg .who { display: block; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin-bottom: 2px; }
+    .msg .who { display: block; font-size: .8rem; font-weight: 600; color: var(--dim); margin-bottom: 2px; }
     .offer-chip { display: inline-block; margin-top: 4px; font-variant-numeric: tabular-nums; font-weight: 700; }
     .qs { display: flex; flex-wrap: wrap; gap: 8px; }
     .qs button { font: inherit; font-size: .85rem; cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: #cfe8f4; }
@@ -48,17 +48,20 @@
     .grade { font-size: clamp(2.4rem, 9vw, 3.4rem); font-weight: 800; letter-spacing: -.02em; margin: 2px 0; }
     .cmp { width: 100%; border-collapse: collapse; font-size: .92rem; margin: 10px 0; }
     .cmp th, .cmp td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--line); }
-    .cmp th { color: var(--dim); font-weight: 600; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
+    .cmp th { color: var(--dim); font-weight: 600; font-size: .85rem; }
     .lesson { border-left: 3px solid var(--acc); padding: 4px 0 4px 12px; margin: 12px 0; }
     .lesson b { display: block; }
     .hidden { display: none !important; }
   </style>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-  <script src="../../analytics.js?v=20261205c" defer></script>
+  <script src="../../analytics.js?v=20261205d" defer></script>
   <meta property="og:title" content="The Extension: A Negotiation Game · Neil Jacob">
   <meta property="og:description" content="Negotiate a pro football contract extension against a GM who reacts to your offers. Learn anchoring, BATNA, and trading what's cheap for what's valuable.">
   <meta property="og:image" content="https://njaco01.github.io/neiljacob/og.png">
   <meta property="og:url" content="https://njaco01.github.io/neiljacob/projects/negotiation-sim/">
+  <link rel="canonical" href="https://njaco01.github.io/neiljacob/projects/negotiation-sim/">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
   <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>

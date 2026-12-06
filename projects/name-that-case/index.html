@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Name That Case · Neil Jacob</title>
   <meta name="description" content="A daily law school game: guess the famous case from as few clues as possible.">
-  <link rel="stylesheet" href="../../styles.css?v=20261205c">
+  <link rel="stylesheet" href="../../styles.css?v=20261205d">
   <style>
     :root { --ink: #e6f2f8; --dim: #9fbfd1; --line: rgba(143,195,220,.25); --acc: #8fd3f0; }
     html { background: #04121f; }
@@ -22,7 +22,7 @@
     .small { font-size: .85rem; color: var(--dim); }
     .hud { display: flex; justify-content: space-between; color: var(--dim); font-size: .9rem; margin-top: 18px; }
     .hud b { color: var(--ink); }
-    .subject { display: inline-block; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--acc); font-weight: 700; }
+    .subject { display: inline-block; font-family: "Caslon", Georgia, serif; font-style: italic; font-size: 1rem; color: var(--acc); }
     .clues { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
     .clue { display: flex; gap: 12px; align-items: flex-start; padding: 11px 13px; border-radius: 10px; background: rgba(255,255,255,.06); border: 1px solid var(--line); animation: in .3s ease-out; }
     @keyframes in { from { opacity: 0; transform: translateY(6px); } }
@@ -45,11 +45,14 @@
     .toast { color: var(--acc); font-size: .9rem; }
   </style>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-  <script src="../../analytics.js?v=20261205c" defer></script>
+  <script src="../../analytics.js?v=20261205d" defer></script>
   <meta property="og:title" content="Name That Case · Neil Jacob">
   <meta property="og:description" content="A daily law school game: guess the famous case from as few clues as possible.">
   <meta property="og:image" content="https://njaco01.github.io/neiljacob/og.png">
   <meta property="og:url" content="https://njaco01.github.io/neiljacob/projects/name-that-case/">
+  <link rel="canonical" href="https://njaco01.github.io/neiljacob/projects/name-that-case/">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
   <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
@@ -93,7 +96,7 @@
     </section>
   </main>
 
-  <script src="cases.js?v=20261205c"></script>
+  <script src="cases.js?v=20261205d"></script>
   <script>
   (() => {
     const $ = id => document.getElementById(id);
