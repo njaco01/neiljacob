@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Know Your Building · Neil Jacob</title>
   <meta name="description" content="Look up any New York City apartment building's public record: housing code violations, tenant complaints, Housing Court repair cases, and evictions, live from NYC Open Data.">
-  <link rel="stylesheet" href="../../styles.css?v=20261207a">
-  <link rel="stylesheet" href="../law-tools.css?v=20261207a">
+  <link rel="stylesheet" href="../../styles.css?v=20261207b">
+  <link rel="stylesheet" href="../law-tools.css?v=20261207b">
   <style>
     :root {
       --c: #a63d2a; --b: #c98a1c; --a: #3f7d70; --i: #7a7f86;
@@ -63,7 +63,7 @@
 
     .facade-col figure { margin: 0; }
     .facade svg { width: 100%; height: auto; display: block; overflow: visible; }
-    .facade .lit { animation: lightup .55s ease-out both; animation-delay: var(--d, 0ms); }
+    .facade.anim .lit { animation: lightup .55s ease-out both; animation-delay: var(--d, 0ms); }
     @keyframes lightup { from { fill: #eef4f6; } }
     .facade-col figcaption { font-size: .85rem; color: var(--muted); margin-top: 10px; }
     .swatches { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; }
@@ -168,19 +168,19 @@
       .summary { font-size: 1.12rem; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .facade .lit, .skel i, .skel-facade { animation: none; }
+      .facade.anim .lit, .skel i, .skel-facade { animation: none; }
     }
     @media print {
       .finder, .jump, .filter, .more, .aptform, .ext, .recent, .notice, .back, .status { display: none !important; }
       .tool .wrap { max-width: none; padding: 0; }
       .bldg { margin-top: 0; }
       .bldg-grid { grid-template-columns: minmax(0, 1fr) 300px; }
-      .facade .lit { animation: none; }
+      .facade.anim .lit { animation: none; }
       .tool .report h3 { break-after: avoid; }
     }
   </style>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-  <script src="../../analytics.js?v=20261207a" defer></script>
+  <script src="../../analytics.js?v=20261207b" defer></script>
   <meta property="og:title" content="Know Your Building · Neil Jacob">
   <meta property="og:description" content="Any NYC apartment building's public record: violations, complaints, Housing Court repair cases, and evictions, live from NYC Open Data.">
   <meta property="og:image" content="https://njaco01.github.io/neiljacob/og.png">
@@ -720,7 +720,12 @@
         $('facade').innerHTML = ''; $('facadeCap').innerHTML = total ? '' : '';
         return;
       }
+      // light the windows up once, and only when someone can see it (background tabs hold animations)
+      const animate = !violState.drawn && document.visibilityState === 'visible' && !reduceMotion();
+      $('facade').classList.toggle('anim', animate);
       $('facade').innerHTML = facadeSVG(floors, topLimit, boxW('facade', 380));
+      violState.drawn = true;
+      if (animate) setTimeout(() => $('facade').classList.remove('anim'), 2500);
       drawnFacadeW = boxW('facade', 380);
       const notes = [];
       if (unplaced) notes.push(`${plural(unplaced, 'violation isn’t', 'violations aren’t')} tied to a floor.`);
