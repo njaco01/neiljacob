@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Know Your Building · Neil Jacob</title>
   <meta name="description" content="Look up any New York City apartment building's public record: housing code violations, tenant complaints, Housing Court repair cases, and evictions, live from NYC Open Data.">
-  <link rel="stylesheet" href="../../styles.css?v=20261206a">
-  <link rel="stylesheet" href="../law-tools.css?v=20261206a">
+  <link rel="stylesheet" href="../../styles.css?v=20261206b">
+  <link rel="stylesheet" href="../law-tools.css?v=20261206b">
   <style>
     :root { --c: #a63d2a; --b: #c98a1c; --a: #3f7d70; --i: #7a7f86; --heat: #e6eef4; }
 
@@ -120,7 +120,7 @@
     @media print { .finder, .filter, .more, .ext button { display: none !important; } }
   </style>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-  <script src="../../analytics.js?v=20261206a" defer></script>
+  <script src="../../analytics.js?v=20261206b" defer></script>
   <meta property="og:title" content="Know Your Building · Neil Jacob">
   <meta property="og:description" content="Any NYC apartment building's public record: violations, complaints, Housing Court repair cases, and evictions, live from NYC Open Data.">
   <meta property="og:image" content="https://njaco01.github.io/neiljacob/og.png">
@@ -357,7 +357,7 @@
       $('wowLink').href = `https://whoownswhat.justfix.org/en/bbl/${b.bbl}`;
       $('summary').innerHTML = '';
       ['violBox', 'timeBox', 'compBox', 'litBox', 'evBox'].forEach(id => { $(id).innerHTML = '<p class="wait">Loading…</p>'; });
-      setStatus('Pulling city records. This can take 10 to 30 seconds.');
+      setStatus('Pulling city records. The city’s data service can be slow, so this may take up to a minute.');
       if (push) {
         const p = new URLSearchParams({ bbl: b.bbl }); if (b.bin) p.set('bin', b.bin); if (b.name) p.set('a', b.name);
         if (b.boro) p.set('boro', b.boro); if (b.hood) p.set('hood', b.hood); if (b.zip) p.set('zip', b.zip);
@@ -385,12 +385,13 @@
     }
 
     async function fetchAll(col, val, my) {
-      const qs = queries(col, val); const data = {};
+      const qs = queries(col, val); const data = {}; const total = Object.keys(qs).length; let done = 0;
       const sections = { violAgg: 'violBox', violOpen: 'violBox', compCat: 'compBox', lit: 'litBox', evict: 'evBox', violMonths: 'timeBox', compMonths: 'timeBox' };
       await Promise.all(Object.entries(qs).map(async ([k, [id, params]]) => {
         try { data[k] = { v: await soda(id, params) }; }
         catch (e) { data[k] = { e: String(e.message || e) }; }
-        if (my === run) partial(k, data, sections[k]);
+        done++;
+        if (my === run) { partial(k, data, sections[k]); if (done < total) setStatus(`Pulling city records: ${done} of ${total} loaded. The city’s data service can be slow, so this may take up to a minute.`); }
       }));
       return data;
     }
