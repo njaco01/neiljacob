@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Know Your Building · Neil Jacob</title>
+  <meta name="description" content="Look up any New York City apartment building's public record: housing code violations, tenant complaints, Housing Court repair cases, and evictions, live from NYC Open Data.">
+  <link rel="stylesheet" href="../../styles.css?v=20261206a">
+  <link rel="stylesheet" href="../law-tools.css?v=20261206a">
+  <style>
+    :root { --c: #a63d2a; --b: #c98a1c; --a: #3f7d70; --i: #7a7f86; --heat: #e6eef4; }
+
+    /* search */
+    .finder { position: relative; }
+    .finder form { display: flex; gap: 8px; }
+    .finder input {
+      flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid #b9cbc4; background: #fbfdfc; color: var(--ink);
+    }
+    .finder input:focus { outline: 2px solid #9cc7e4; border-color: var(--accent); }
+    .finder button[type=submit] {
+      font: inherit; font-weight: 600; padding: 0 18px; border-radius: 10px; border: 0; cursor: pointer;
+      background: var(--navy); color: #fff; white-space: nowrap;
+    }
+    .finder button[type=submit]:focus-visible { outline: 2px solid #f2b84b; outline-offset: 2px; }
+    .finder .hint { font-size: .82rem; color: var(--muted); margin: 6px 2px 0; }
+    #suggest {
+      position: absolute; z-index: 20; left: 0; right: 0; top: 52px; margin: 0; padding: 4px; list-style: none;
+      background: #fff; border: 1px solid #b9cbc4; border-radius: 10px; box-shadow: 0 10px 28px rgba(18, 50, 74, .14);
+    }
+    #suggest li { padding: 9px 12px; border-radius: 7px; cursor: pointer; }
+    #suggest li small { color: var(--muted); }
+    #suggest li[aria-selected=true], #suggest li:hover { background: #e9f1f6; }
+
+    /* report header */
+    .bldg { margin-top: 30px; padding-top: 22px; border-top: 2px solid var(--navy); }
+    .bldg h2 { font-family: "Caslon Display", "Caslon", Georgia, serif; font-size: clamp(1.7rem, 5.5vw, 2.3rem); margin: 0; line-height: 1.1; }
+    .bldg .where { color: var(--muted); margin: 4px 0 10px; }
+    .ext { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .92rem; margin: 0; }
+    .ext button { font: inherit; font-size: .92rem; background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; }
+    .status { font-size: .92rem; color: var(--muted); margin: 16px 0 0; }
+    .status:empty { margin: 0; }
+    .summary { font-size: 1.08rem; line-height: 1.65; margin: 14px 0 0; }
+    .summary b { color: var(--navy); }
+
+    .tool h3 { font-family: "Caslon", Georgia, serif; font-weight: 400; font-size: 1.32rem; color: var(--navy); margin: 34px 0 8px; }
+    .sect-note { font-size: .9rem; color: var(--muted); margin: 0 0 12px; }
+    .wait { color: var(--muted); font-size: .92rem; font-style: italic; }
+    .err { color: var(--warn); font-size: .92rem; }
+    .err button { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+
+    /* severity bar */
+    .sev { display: flex; height: 30px; border-radius: 7px; overflow: hidden; background: #e8eeeb; }
+    .sev span { display: grid; place-items: center; font-size: .82rem; font-weight: 700; min-width: 0; overflow: hidden; }
+    .sev .C { background: var(--c); color: #fff; }
+    .sev .B { background: var(--b); color: #2e2005; }
+    .sev .A { background: var(--a); color: #fff; }
+    .sev .I { background: var(--i); color: #fff; }
+    .legend { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+    .legend li { display: grid; grid-template-columns: 14px 1fr; gap: 10px; align-items: start; font-size: .93rem; }
+    .legend i { width: 14px; height: 14px; border-radius: 4px; margin-top: 4px; }
+    .legend small { display: block; color: var(--muted); font-size: .84rem; }
+
+    /* floors */
+    .floors { margin: 18px 0 4px; }
+    .floors svg { width: 100%; height: auto; display: block; }
+    .floors-cap { font-size: .84rem; color: var(--muted); margin: 6px 0 0; }
+
+    /* violation list */
+    .filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 10px; }
+    .filter button {
+      font: inherit; font-size: .86rem; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+      border: 1px solid #b9cbc4; background: #fbfdfc; color: var(--ink);
+    }
+    .filter button[aria-pressed=true] { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .vlist { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+    .vlist li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .badge { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: .85rem; }
+    .badge.C { background: var(--c); color: #fff; }
+    .badge.B { background: var(--b); color: #2e2005; }
+    .badge.A { background: var(--a); color: #fff; }
+    .badge.I { background: var(--i); color: #fff; }
+    .vmeta { font-size: .84rem; color: var(--muted); }
+    .vdesc { font-size: .94rem; margin-top: 2px; overflow-wrap: anywhere; }
+    .tag { display: inline-block; font-size: .74rem; font-weight: 700; color: #7a2d1c; background: #f8e3dd; padding: 1px 7px; border-radius: 999px; margin-left: 6px; }
+    .more { font: inherit; font-size: .9rem; margin: 12px 0 0; padding: 8px 14px; border-radius: 8px; border: 1px solid #b9cbc4; background: #fbfdfc; color: var(--ink); cursor: pointer; }
+
+    /* time charts */
+    .chart { margin: 6px 0 2px; }
+    .chart svg { width: 100%; height: auto; display: block; }
+    .chart-title { font-size: .9rem; font-weight: 600; margin: 14px 0 2px; }
+    .keyline { font-size: .84rem; color: var(--muted); margin: 6px 0 0; }
+    .keyline i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; background: var(--heat); border: 1px solid #c9d9e4; }
+
+    /* horizontal bars */
+    .hbars { display: grid; gap: 7px; margin: 6px 0 0; }
+    .hbar { display: grid; grid-template-columns: minmax(110px, 38%) 1fr 44px; gap: 10px; align-items: center; font-size: .9rem; }
+    .hbar .track { display: block; height: 14px; background: #e8eeeb; border-radius: 4px; overflow: hidden; }
+    .hbar .fill { display: block; height: 100%; background: var(--glass); border-radius: 4px; }
+    .hbar .fill.heat { background: #c0612f; }
+    .hbar .fill.ev { background: var(--navy); }
+    .hbar b { text-align: right; font-variant-numeric: tabular-nums; }
+
+    .cases { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+    .cases li { padding: 10px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .cases .ct { font-weight: 600; }
+    .cases .cs { font-size: .86rem; color: var(--muted); }
+    .open-pill { font-size: .74rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: #fdeccd; color: #7a4a0c; margin-left: 6px; }
+
+    .help p { margin: 0 0 12px; }
+    .help b { color: var(--navy); }
+    .empty-note { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; font-size: .94rem; }
+
+    @media (max-width: 520px) {
+      .finder form { flex-direction: column; }
+      .finder button[type=submit] { padding: 12px; }
+      .hbar { grid-template-columns: 1fr 44px; }
+      .hbar .track { grid-column: 1 / -1; grid-row: 2; }
+    }
+    @media print { .finder, .filter, .more, .ext button { display: none !important; } }
+  </style>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <script src="../../analytics.js?v=20261206a" defer></script>
+  <meta property="og:title" content="Know Your Building · Neil Jacob">
+  <meta property="og:description" content="Any NYC apartment building's public record: violations, complaints, Housing Court repair cases, and evictions, live from NYC Open Data.">
+  <meta property="og:image" content="https://njaco01.github.io/neiljacob/og.png">
+  <meta property="og:url" content="https://njaco01.github.io/neiljacob/projects/know-your-building/">
+  <link rel="canonical" href="https://njaco01.github.io/neiljacob/projects/know-your-building/">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="tool">
+  <main class="wrap">
+    <a class="back" href="../../">← All projects</a>
+    <h1>Know Your Building</h1>
+    <p class="lede">Look up the public record for any New York City apartment building: housing code violations, tenant complaints, repair cases in Housing Court, and evictions. Everything comes live from the city's open data each time you search.</p>
+
+    <div class="notice"><b>General information, not legal advice.</b> These are the city's own records, shown as they come in. They can lag behind or contain mistakes, and an empty record doesn't prove a building is in good shape. NYCHA developments keep separate records, so they mostly come up empty here.</div>
+
+    <div class="finder">
+      <form id="find" autocomplete="off" role="search">
+        <input id="q" type="text" placeholder="Street address, like 350 Grand Concourse, Bronx"
+          role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest" aria-label="Building address">
+        <button type="submit">Look it up</button>
+      </form>
+      <ul id="suggest" role="listbox" aria-label="Matching addresses" class="hidden"></ul>
+      <p class="hint">Start typing and pick your building from the list. Any borough works.</p>
+    </div>
+
+    <noscript><p class="err">This tool needs JavaScript to pull records from NYC Open Data.</p></noscript>
+
+    <section id="report" class="hidden" aria-labelledby="addr">
+      <header class="bldg">
+        <h2 id="addr"></h2>
+        <p class="where" id="where"></p>
+        <p class="ext">
+          <a id="hpdLink" href="https://hpdonline.nyc.gov/hpdonline/" target="_blank" rel="noopener">See it on HPD Online</a>
+          <a id="wowLink" href="https://whoownswhat.justfix.org/" target="_blank" rel="noopener">See who owns it</a>
+          <button type="button" id="copyLink">Copy link to this report</button>
+        </p>
+      </header>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <p class="summary" id="summary"></p>
+
+      <h3>Open violations</h3>
+      <p class="sect-note">Violations are conditions an HPD inspector confirmed and the owner hasn't cleared yet. The class sets how fast the owner has to fix it.</p>
+      <div id="violBox"><p class="wait">Loading violations…</p></div>
+
+      <h3>The last three years</h3>
+      <p class="sect-note">Each bar is one month. Shaded months fall in heat season, October through May, when owners have to keep apartments warm.</p>
+      <div id="timeBox"><p class="wait">Loading the timeline…</p></div>
+
+      <h3>What tenants reported this past year</h3>
+      <p class="sect-note">Complaints made to the city through 311, grouped by the kind of problem. One complaint can list several problems.</p>
+      <div id="compBox"><p class="wait">Loading complaints…</p></div>
+
+      <h3>Housing Court repair cases</h3>
+      <p class="sect-note">Cases in Housing Court to force repairs, brought either by HPD or by tenants with HPD named as a party.</p>
+      <div id="litBox"><p class="wait">Loading court cases…</p></div>
+
+      <h3>Evictions</h3>
+      <p class="sect-note">Residential evictions carried out by city marshals, by year. Records start in 2017 and leave out names and apartment numbers.</p>
+      <div id="evBox"><p class="wait">Loading evictions…</p></div>
+    </section>
+
+    <h2>If you live in the building</h2>
+    <div class="help">
+      <p><b>Something needs fixing.</b> Tell the landlord in writing and keep a copy. If nothing happens, file a complaint through 311. HPD may send an inspector, and a confirmed problem becomes a violation on this record.</p>
+      <p><b>Heat.</b> From October 1 to May 31, apartments must reach at least 68°F between 6 a.m. and 10 p.m. whenever it's below 55°F outside, and at least 62°F overnight no matter the weather.</p>
+      <p><b>Repairs through the court.</b> Tenants can bring their own repair case, called an HP action, in Housing Court. You don't need a lawyer to start one.</p>
+      <p><b>Rent-impairing violations.</b> HPD flags some violations as rent-impairing: fire hazards or serious threats to health and safety. Under New York's Multiple Dwelling Law, one that stays uncorrected for six months after notice can become a defense to paying rent. The requirements are strict, so talk to a lawyer before relying on it.</p>
+      <p><b>Facing eviction.</b> Tenants in Housing Court may qualify for a free lawyer under the city's right-to-counsel law, depending on household income.</p>
+    </div>
+
+    <h2>Sources</h2>
+    <ul class="sources">
+      <li>NYC Open Data, published by HPD: <a href="https://data.cityofnewyork.us/d/wvxf-dwi5" target="_blank" rel="noopener">Housing Maintenance Code Violations</a>, <a href="https://data.cityofnewyork.us/d/ygpa-z7cr" target="_blank" rel="noopener">Housing Maintenance Code Complaints and Problems</a>, and <a href="https://data.cityofnewyork.us/d/59kj-x8nc" target="_blank" rel="noopener">Housing Litigations</a></li>
+      <li>NYC Open Data, published by the Department of Investigation: <a href="https://data.cityofnewyork.us/d/6z8x-wfk4" target="_blank" rel="noopener">Evictions</a> (marshal-executed, 2017 to present)</li>
+      <li>Address matching: <a href="https://geosearch.planninglabs.nyc/" target="_blank" rel="noopener">NYC Planning GeoSearch</a></li>
+      <li><a href="https://www.nyc.gov/site/hpd/services-and-information/clear-violations.page" target="_blank" rel="noopener">HPD: Clear Violations</a> (violation classes and correction times)</li>
+      <li><a href="https://www.nyc.gov/site/hpd/services-and-information/heat-and-hot-water-information.page" target="_blank" rel="noopener">HPD: Heat and Hot Water</a></li>
+      <li><a href="https://www.nyc.gov/site/hpd/services-and-information/housing-litigation.page" target="_blank" rel="noopener">HPD: Housing Litigation</a> and <a href="https://www.nyc.gov/site/hpd/services-and-information/housing-court.page" target="_blank" rel="noopener">HPD: Housing Court</a></li>
+      <li><a href="https://www.nysenate.gov/legislation/laws/MDW/302-A" target="_blank" rel="noopener">N.Y. Multiple Dwelling Law § 302-a</a> (rent-impairing violations)</li>
+      <li><a href="https://www.nycourts.gov/new-york-city-housing-court/universal-access-legal-services-law" target="_blank" rel="noopener">NY Courts: Free Lawyers for Tenants</a></li>
+    </ul>
+    <p class="updated">Records load live from NYC Open Data. Rules last checked December 6, 2026.</p>
+  </main>
+
+  <script>
+  (() => {
+    // Optional: a free NYC Open Data app token raises the rate limit. App tokens are public by design (not a secret).
+    const APP_TOKEN = '';
+    const DS = { viol: 'wvxf-dwi5', comp: 'ygpa-z7cr', lit: '59kj-x8nc', evict: '6z8x-wfk4' };
+    const CLASS = {
+      C: { name: 'immediately hazardous', when: 'Most must be fixed within 24 hours. Heat and hot water have no grace period; lead paint, mold, and pests get 21 days.' },
+      B: { name: 'hazardous', when: 'Must be fixed within 30 days.' },
+      A: { name: 'non-hazardous', when: 'Must be fixed within 90 days.' },
+      I: { name: 'HPD orders', when: 'Orders to repair or vacate issued by HPD.' }
+    };
+    const ORDER = ['C', 'B', 'A', 'I'];
+
+    const $ = id => document.getElementById(id);
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const fmt = n => Number(n || 0).toLocaleString('en-US');
+    const plural = (n, one, many) => `${fmt(n)} ${n === 1 ? one : (many || one + 's')}`;
+    const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const dstr = iso => { if (!iso) return ''; const [y, m, d] = iso.slice(0, 10).split('-').map(Number); return `${MON[m - 1]} ${d}, ${y}`; };
+    const ym = iso => iso.slice(0, 7);
+    const pad = n => String(n).padStart(2, '0');
+    const titleCase = s => String(s || '').toLowerCase().replace(/(^|[\s\-\/(])([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/\b(\d+)(St|Nd|Rd|Th)\b/g, (m, n, x) => n + x.toLowerCase());
+    const sentence = s => { const t = String(s || '').toLowerCase().trim(); return (t.charAt(0).toUpperCase() + t.slice(1)).replace(/([.!?]\s+)([a-z])/g, (m, p, c) => p + c.toUpperCase()); };
+
+    /* ---------- dates ---------- */
+    const now = new Date();
+    const monthsBack = k => { const d = new Date(now.getFullYear(), now.getMonth() - k, 1); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-01`; };
+    const since36 = monthsBack(35);
+    const since12 = monthsBack(11);
+    const inSeason = now.getMonth() >= 9 || now.getMonth() <= 4;
+    const seasonStartYear = now.getMonth() >= 9 ? now.getFullYear() : now.getFullYear() - 1;
+    const seasonStart = `${seasonStartYear}-10`;
+    const seasonEnd = `${seasonStartYear + 1}-05`;
+
+    /* ---------- NYC Open Data, politely ---------- */
+    let active = 0; const waiting = [];
+    async function slot(fn) {
+      while (active >= 3) await new Promise(r => waiting.push(r));
+      active++;
+      try { return await fn(); } finally { active--; const next = waiting.shift(); if (next) next(); }
+    }
+    function soda(id, params) {
+      const url = `https://data.cityofnewyork.us/resource/${id}.json?` + new URLSearchParams(params);
+      return slot(async () => {
+        let last;
+        for (let i = 0; i < 5; i++) {
+          const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 45000);
+          try {
+            const r = await fetch(url, { signal: ctrl.signal, headers: APP_TOKEN ? { 'X-App-Token': APP_TOKEN } : undefined });
+            clearTimeout(t);
+            if (r.ok) return await r.json();
+            last = new Error('HTTP ' + r.status);
+            if (![429, 500, 502, 503, 504].includes(r.status)) break;
+          } catch (e) { clearTimeout(t); last = e; }
+          await sleep(1100 * (i + 1) + Math.random() * 700);
+        }
+        throw last || new Error('No response');
+      });
+    }
+
+    /* ---------- address search ---------- */
+    const input = $('q'), list = $('suggest');
+    let sugg = [], idx = -1, timer = null, seq = 0;
+
+    async function geo(path, text) {
+      const r = await fetch(`https://geosearch.planninglabs.nyc/v2/${path}?text=${encodeURIComponent(text)}`);
+      if (!r.ok) throw new Error('GeoSearch ' + r.status);
+      const j = await r.json(); const seen = new Set(); const out = [];
+      for (const f of j.features || []) {
+        const p = f.properties || {}; const pd = p.addendum && p.addendum.pad;
+        if (!pd || !pd.bbl) continue;
+        const key = pd.bbl + '|' + p.name; if (seen.has(key)) continue; seen.add(key);
+        out.push({ name: titleCase(p.name), bbl: pd.bbl, bin: pd.bin || '', boro: p.borough || '', hood: p.neighbourhood || '', zip: p.postalcode || '' });
+      }
+      return out;
+    }
+    function closeList() { list.classList.add('hidden'); input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); idx = -1; }
+    function drawList() {
+      if (!sugg.length) { closeList(); return; }
+      list.innerHTML = sugg.slice(0, 6).map((s, i) =>
+        `<li role="option" id="opt${i}" aria-selected="${i === idx}" data-i="${i}">${esc(s.name)} <small>${esc([s.hood, s.boro].filter(Boolean).join(', '))}</small></li>`).join('');
+      list.classList.remove('hidden'); input.setAttribute('aria-expanded', 'true');
+      if (idx >= 0) input.setAttribute('aria-activedescendant', 'opt' + idx); else input.removeAttribute('aria-activedescendant');
+    }
+    input.addEventListener('input', () => {
+      clearTimeout(timer); const v = input.value.trim();
+      if (v.length < 3) { sugg = []; closeList(); return; }
+      timer = setTimeout(async () => {
+        const my = ++seq;
+        try { const s = await geo('autocomplete', v); if (my !== seq) return; sugg = s; idx = -1; drawList(); } catch (e) { /* typing continues; submit will retry */ }
+      }, 220);
+    });
+    input.addEventListener('keydown', e => {
+      if (list.classList.contains('hidden')) return;
+      const n = Math.min(sugg.length, 6);
+      if (e.key === 'ArrowDown') { e.preventDefault(); idx = (idx + 1) % n; drawList(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); idx = (idx - 1 + n) % n; drawList(); }
+      else if (e.key === 'Escape') { closeList(); }
+    });
+    list.addEventListener('mousedown', e => {
+      const li = e.target.closest('li'); if (!li) return; e.preventDefault();
+      pick(sugg[+li.dataset.i]);
+    });
+    input.addEventListener('blur', () => setTimeout(closeList, 120));
+    $('find').addEventListener('submit', async e => {
+      e.preventDefault();
+      if (idx >= 0 && sugg[idx]) return pick(sugg[idx]);
+      const v = input.value.trim(); if (v.length < 3) { input.focus(); return; }
+      setStatus('Finding that address…');
+      try {
+        const s = await geo('search', v);
+        if (!s.length) { setStatus("Couldn't match that to a New York City address. Try adding the borough or ZIP code."); $('report').classList.remove('hidden'); return; }
+        pick(s[0]);
+      } catch (err) { setStatus("The address lookup didn't respond. Check your connection and try again."); $('report').classList.remove('hidden'); }
+    });
+    function pick(s) { closeList(); input.value = `${s.name}${s.boro ? ', ' + s.boro : ''}`; load(s); }
+
+    /* ---------- report ---------- */
+    let run = 0, current = null;
+    function setStatus(t) { $('status').textContent = t; }
+
+    function cacheGet(key) {
+      try { const c = JSON.parse(sessionStorage.getItem('kyb:' + key) || 'null'); if (c && Date.now() - c.t < 15 * 60 * 1000) return c.d; } catch (e) {}
+      return null;
+    }
+    function cacheSet(key, d) { try { sessionStorage.setItem('kyb:' + key, JSON.stringify({ t: Date.now(), d })); } catch (e) {} }
+
+    function queries(col, val) {
+      const W = `${col}='${val}'`;
+      return {
+        violAgg: [DS.viol, { $select: 'class, violationstatus, rentimpairing, count(*) as n', $where: W, $group: 'class, violationstatus, rentimpairing', $limit: 200 }],
+        violOpen: [DS.viol, { $select: 'violationid, buildingid, class, apartment, story, novdescription, novissueddate, rentimpairing', $where: `${W} AND violationstatus='Open'`, $order: 'novissueddate DESC', $limit: 500 }],
+        compCat: [DS.comp, { $select: 'date_trunc_ym(received_date) as m, major_category, count(distinct complaint_id) as n', $where: `${W} AND received_date >= '${since12}'`, $group: 'm, major_category', $limit: 2000 }],
+        lit: [DS.lit, { $select: 'litigationid, buildingid, casetype, caseopendate, casestatus, casejudgement', $where: W, $order: 'caseopendate DESC', $limit: 300 }],
+        evict: [DS.evict, { $select: 'executed_date, residential_commercial_ind', $where: W, $order: 'executed_date DESC', $limit: 2000 }],
+        violMonths: [DS.viol, { $select: 'date_trunc_ym(novissueddate) as m, count(*) as n', $where: `${W} AND novissueddate >= '${since36}'`, $group: 'm', $limit: 200 }],
+        compMonths: [DS.comp, { $select: 'date_trunc_ym(received_date) as m, count(distinct complaint_id) as n', $where: `${W} AND received_date >= '${since36}'`, $group: 'm', $limit: 200 }]
+      };
+    }
+
+    async function load(b, { push = true } = {}) {
+      const my = ++run; current = b;
+      $('report').classList.remove('hidden');
+      $('addr').textContent = b.name || 'This building';
+      $('where').textContent = [b.hood, [b.boro, b.zip].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+      $('hpdLink').href = 'https://hpdonline.nyc.gov/hpdonline/';
+      $('wowLink').href = `https://whoownswhat.justfix.org/en/bbl/${b.bbl}`;
+      $('summary').innerHTML = '';
+      ['violBox', 'timeBox', 'compBox', 'litBox', 'evBox'].forEach(id => { $(id).innerHTML = '<p class="wait">Loading…</p>'; });
+      setStatus('Pulling city records. This can take 10 to 30 seconds.');
+      if (push) {
+        const p = new URLSearchParams({ bbl: b.bbl }); if (b.bin) p.set('bin', b.bin); if (b.name) p.set('a', b.name);
+        if (b.boro) p.set('boro', b.boro); if (b.hood) p.set('hood', b.hood); if (b.zip) p.set('zip', b.zip);
+        history.replaceState(null, '', '?' + p.toString());
+      }
+      document.title = `${b.name || 'Building'} · Know Your Building`;
+      $('report').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+
+      const cached = cacheGet(b.bbl);
+      if (cached) { renderAll(cached, b); setStatus(''); return; }
+
+      let data = await fetchAll('bbl', b.bbl, my);
+      if (my !== run) return;
+      const empty = d => !(d.violAgg.v || []).length && !(d.compCat.v || []).length && !(d.lit.v || []).length && !(d.evict.v || []).length;
+      const anyErr = d => Object.values(d).some(x => x.e);
+      if (empty(data) && !anyErr(data) && b.bin) {
+        setStatus('Nothing under the tax lot. Checking by building number…');
+        const alt = await fetchAll('bin', b.bin, my);
+        if (my !== run) return;
+        if (!empty(alt) && !anyErr(alt)) data = alt;
+      }
+      if (!anyErr(data)) cacheSet(b.bbl, data);
+      setStatus(anyErr(data) ? 'Some city records didn’t load. You can retry those parts below.' : '');
+      renderAll(data, b);
+    }
+
+    async function fetchAll(col, val, my) {
+      const qs = queries(col, val); const data = {};
+      const sections = { violAgg: 'violBox', violOpen: 'violBox', compCat: 'compBox', lit: 'litBox', evict: 'evBox', violMonths: 'timeBox', compMonths: 'timeBox' };
+      await Promise.all(Object.entries(qs).map(async ([k, [id, params]]) => {
+        try { data[k] = { v: await soda(id, params) }; }
+        catch (e) { data[k] = { e: String(e.message || e) }; }
+        if (my === run) partial(k, data, sections[k]);
+      }));
+      return data;
+    }
+
+    // Render sections as soon as their pieces arrive
+    function partial(k, data, box) {
+      const b = current;
+      if ((k === 'violAgg' || k === 'violOpen') && data.violAgg && data.violOpen) renderViol(data, b);
+      if (k === 'compCat') renderComp(data);
+      if (k === 'lit') renderLit(data);
+      if (k === 'evict') renderEvict(data);
+      if ((k === 'violMonths' || k === 'compMonths') && data.violMonths && data.compMonths) renderTime(data);
+      if (['violAgg', 'compCat', 'compMonths', 'lit', 'evict'].every(x => data[x])) renderSummary(data);
+    }
+    function renderAll(data, b) {
+      renderViol(data, b); renderComp(data); renderLit(data); renderEvict(data); renderTime(data); renderSummary(data);
+    }
+    function errBox(box) {
+      $(box).innerHTML = `<p class="err">NYC Open Data didn't answer for this part. <button type="button" data-retry>Try again</button></p>`;
+      $(box).querySelector('[data-retry]').addEventListener('click', () => { try { sessionStorage.removeItem('kyb:' + current.bbl); } catch (e) {} load(current, { push: false }); });
+    }
+
+    const boxW = (id, fallback) => Math.max(300, Math.round($(id).clientWidth || fallback));
+    let timeData = null, drawnW = 0;
+    window.addEventListener('resize', () => {
+      clearTimeout(window.__kybResize);
+      window.__kybResize = setTimeout(() => {
+        const w = boxW('timeBox', 720); if (Math.abs(w - drawnW) < 30) return;
+        if (timeData) renderTime(timeData);
+        if (violState && violState.floors && $('floorsBox')) $('floorsBox').innerHTML = floorsSVG(violState.floors, boxW('violBox', 640));
+      }, 200);
+    });
+
+    /* ---------- violations ---------- */
+    function cleanDesc(s) {
+      let t = String(s || '').replace(/[\u0000-\u001f]/g, ' ');
+      // HPD appends a note when a mold violation gets upgraded; say it plainly instead
+      let note = '';
+      const up = t.match(/ORIGINAL VIOLATION\s+\d+\s+ISSUED\s+(\d{1,2})-([A-Z]{3})-(\d{2})\s+HAS BEEN UPGRADED TO CLASS\s+([A-C]).*$/i);
+      if (up) {
+        const mi = MON.findIndex(m => m.toUpperCase() === up[2].toUpperCase());
+        note = ` Upgraded to class ${up[4].toUpperCase()} from a violation first issued ${mi >= 0 ? `${MON[mi]} ${+up[1]}, 20${up[3]}` : 'earlier'}.`;
+        t = t.slice(0, up.index);
+      }
+      t = t.replace(/§+\s*/g, ' ')
+           .replace(/\b(?:HMC|ADM(?:IN)?\.?\s*CODE|ADMINISTRATIVE\s*CODE|M\/?D\s*LAW|MDL|MULT(?:IPLE)?\s*DWELL(?:ING)?\s*LAW|SUBCHAPTER)\b:?/gi, ' ')
+           .replace(/\b[A-Z]?\d{1,3}-\d{2,4}(?:\.\d+[a-z]?)*(?:\([a-z0-9]+\))*/gi, ' ')
+           .replace(/(\s*,\s*){2,}/g, ', ');
+      let prev;
+      do { prev = t; t = t.replace(/^[^A-Za-z(]+/, '').replace(/^\([A-Za-z0-9]{1,3}\)/, ''); } while (t !== prev);
+      t = t.replace(/\s+,/g, ',').replace(/''/g, '"').replace(/\s{2,}/g, ' ').trim().replace(/[\s,;:]+$/, '');
+      t = sentence(t).replace(/\bapt\.?\s+([a-z0-9\-]+)/g, (m, a) => 'apt ' + a.toUpperCase());
+      if (t && !/[.!?]$/.test(t)) t += '.';
+      return (t || 'No description given.') + note;
+    }
+    function storyKey(s) {
+      const t = String(s ?? '').trim().toUpperCase();
+      if (/^\d+$/.test(t)) { const n = +t; return n === 0 ? 'cellar' : n; }
+      if (/CEL|BSMT|BASE|^B\d?$/.test(t)) return 'cellar';
+      if (/ROOF/.test(t)) return 'roof';
+      return 'other';
+    }
+    let violState = null;
+    function renderViol(data, b) {
+      if (data.violAgg.e || data.violOpen.e) return errBox('violBox');
+      const open = { C: 0, B: 0, A: 0, I: 0 }; let closed = 0, rent = 0;
+      for (const r of data.violAgg.v) {
+        const n = +r.n || 0; const c = ORDER.includes(r.class) ? r.class : 'I';
+        if (r.violationstatus === 'Open') { open[c] += n; if (r.rentimpairing === 'Y') rent += n; } else closed += n;
+      }
+      const rows = data.violOpen.v;
+      const bid = (rows.find(r => r.buildingid) || {}).buildingid || ((data.lit && data.lit.v) ? (data.lit.v.find(r => r.buildingid) || {}).buildingid : '');
+      if (bid) $('hpdLink').href = `https://hpdonline.nyc.gov/hpdonline/building/${encodeURIComponent(bid)}`;
+      const total = ORDER.reduce((s, c) => s + open[c], 0);
+      if (!total) {
+        $('violBox').innerHTML = `<p class="empty-note">No open violations on record${closed ? `. HPD has ${plural(closed, 'closed violation')} on file here.` : '.'}</p>`;
+        return;
+      }
+      const seg = ORDER.filter(c => open[c]).map(c => {
+        const pct = open[c] / total * 100;
+        return `<span class="${c}" style="width:${pct}%" title="${open[c]} class ${c}">${pct >= 7 ? fmt(open[c]) : ''}</span>`;
+      }).join('');
+      const legend = ORDER.filter(c => open[c]).map(c =>
+        `<li><i style="background:var(--${c.toLowerCase()})"></i><span><b>${fmt(open[c])}</b> ${CLASS[c].name} (class ${c})<small>${CLASS[c].when}</small></span></li>`).join('');
+
+      // floors from the open list (or note if the list was capped)
+      const floors = new Map(); let unplaced = 0;
+      for (const r of rows) {
+        const k = storyKey(r.story); const c = ORDER.includes(r.class) ? r.class : 'I';
+        if (k === 'other') { unplaced++; continue; }
+        if (!floors.has(k)) floors.set(k, { C: 0, B: 0, A: 0, I: 0 });
+        floors.get(k)[c]++;
+      }
+      const capped = rows.length < total;
+
+      violState = { rows, filter: 'all', shown: 20, floors };
+      $('violBox').innerHTML = `
+        <div class="sev" role="img" aria-label="${fmt(total)} open violations: ${ORDER.filter(c => open[c]).map(c => `${open[c]} class ${c}`).join(', ')}">${seg}</div>
+        <ul class="legend">${legend}</ul>
+        ${rent ? `<p class="sect-note" style="margin-top:12px">${plural(rent, 'open violation')} ${rent === 1 ? 'is' : 'are'} flagged rent-impairing.</p>` : ''}
+        ${floors.size ? `<div class="floors" id="floorsBox">${floorsSVG(floors, boxW('violBox', 640))}</div>
+          <p class="floors-cap">Where the open violations are, floor by floor. Each dot is one violation.${unplaced ? ` ${plural(unplaced, 'more isn’t', 'more aren’t')} tied to a floor.` : ''}${capped ? ` Showing the newest ${fmt(rows.length)} of ${fmt(total)}.` : ''}</p>` : ''}
+        <div class="filter" role="group" aria-label="Filter violations by class">
+          <button type="button" data-f="all" aria-pressed="true">All ${fmt(rows.length)}</button>
+          ${ORDER.filter(c => rows.some(r => r.class === c)).map(c => `<button type="button" data-f="${c}" aria-pressed="false">Class ${c}</button>`).join('')}
+        </div>
+        <ul class="vlist" id="vlist"></ul>
+        <button type="button" class="more hidden" id="vmore">Show more</button>`;
+      $('violBox').querySelector('.filter').addEventListener('click', e => {
+        const btn = e.target.closest('button'); if (!btn) return;
+        violState.filter = btn.dataset.f; violState.shown = 20;
+        $('violBox').querySelectorAll('.filter button').forEach(x => x.setAttribute('aria-pressed', String(x === btn)));
+        drawViolList();
+      });
+      $('vmore').addEventListener('click', () => { violState.shown += 30; drawViolList(); });
+      drawViolList();
+    }
+    function drawViolList() {
+      const { rows, filter, shown } = violState;
+      const pick = filter === 'all' ? rows : rows.filter(r => r.class === filter);
+      $('vlist').innerHTML = pick.slice(0, shown).map(r => {
+        const c = ORDER.includes(r.class) ? r.class : 'I';
+        const where = [r.apartment && r.apartment !== 'NA' ? `Apt ${esc(r.apartment)}` : 'Common area', storyKey(r.story) === 'cellar' ? 'cellar' : (/^\d+$/.test(String(r.story || '').trim()) && +r.story > 0 ? `floor ${+r.story}` : '')].filter(Boolean).join(', ');
+        return `<li><span class="badge ${c}" aria-label="Class ${c}">${c}</span><div>
+          <div class="vmeta">Issued ${dstr(r.novissueddate)}. ${where}${r.rentimpairing === 'Y' ? '<span class="tag">Rent-impairing</span>' : ''}</div>
+          <div class="vdesc">${esc(cleanDesc(r.novdescription))}</div></div></li>`;
+      }).join('');
+      $('vmore').classList.toggle('hidden', pick.length <= shown);
+      $('vmore').textContent = `Show more (${fmt(pick.length - shown)} left)`;
+    }
+    function floorsSVG(floors, W) {
+      const nums = [...floors.keys()].filter(k => typeof k === 'number');
+      const top = Math.max(1, ...nums);
+      // Rows from the roof down. Long runs of floors with nothing open collapse into one row,
+      // so a single typo (say, "48th story" in an 18-story building) can't stretch the drawing.
+      const order = [];
+      if (floors.has('roof')) order.push({ k: 'roof' });
+      let run = [];
+      const flush = () => {
+        if (run.length >= 4) order.push({ gap: [run[run.length - 1], run[0]] });
+        else run.forEach(f => order.push({ k: f }));
+        run = [];
+      };
+      for (let f = top; f >= 1; f--) {
+        if (floors.has(f) || f === top || f === 1) { flush(); order.push({ k: f }); } else run.push(f);
+      }
+      flush();
+      if (floors.has('cellar')) order.push({ k: 'cellar' });
+      const tall = order.length > 30;
+      const rowH = tall ? 13 : 20, labelW = 92, x0 = labelW, x1 = W - 8, gap = tall ? 9 : 12, r = tall ? 3.2 : 4.6;
+      const maxDots = Math.floor((x1 - x0 - 34) / gap);
+      const H = order.length * rowH + 16;
+      const txt = (x, y, str, extra = '') => `<text x="${x}" y="${y}" ${extra} font-size="${tall ? 10 : 12}" fill="#5a6c73" font-family="Public Sans, sans-serif">${str}</text>`;
+      let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Open violations by floor">`;
+      s += `<path d="M${x0 - 4} 10 L${x0 + 16} 2 L${x1 - 20} 2 L${x1} 10" fill="none" stroke="#9fb4ac" stroke-width="1.5"/>`;
+      s += `<rect x="${x0 - 4}" y="10" width="${x1 - x0 + 4}" height="${order.length * rowH}" fill="#fbfdfc" stroke="#b9cbc4"/>`;
+      order.forEach((row, i) => {
+        const y = 10 + i * rowH, cy = y + rowH / 2;
+        if (i) s += `<line x1="${x0 - 4}" x2="${x1}" y1="${y}" y2="${y}" stroke="#e3ebe7"/>`;
+        if (row.gap) {
+          s += `<line x1="${x0 + 6}" x2="${x1 - 6}" y1="${cy}" y2="${cy}" stroke="#b9cbc4" stroke-dasharray="3 5"/>`;
+          s += txt(x0 - 12, cy + 4, `Floors ${row.gap[0]}–${row.gap[1]}`, 'text-anchor="end"');
+          return;
+        }
+        const k = row.k;
+        const label = k === 'roof' ? 'Roof' : k === 'cellar' ? 'Cellar' : `Floor ${k}`;
+        const showLabel = !tall || k === 'roof' || k === 'cellar' || k === 1 || k === top || k % 5 === 0;
+        if (showLabel) s += txt(x0 - 12, cy + 4, label, 'text-anchor="end"');
+        const f = floors.get(k); if (!f) return;
+        const dots = []; ORDER.forEach(c => { for (let j = 0; j < f[c]; j++) dots.push(c); });
+        dots.slice(0, maxDots).forEach((c, j) => { s += `<circle cx="${x0 + 10 + j * gap}" cy="${cy}" r="${r}" fill="var(--${c.toLowerCase()})"/>`; });
+        if (dots.length > maxDots) s += txt(x0 + 14 + maxDots * gap, cy + 4, `+${dots.length - maxDots}`);
+      });
+      return s + '</svg>';
+    }
+
+    /* ---------- timeline ---------- */
+    function monthKeys() { const out = []; for (let k = 35; k >= 0; k--) out.push(monthsBack(k).slice(0, 7)); return out; }
+    function barsSVG(keys, map, color, label, W) {
+      const H = 120, top = 10, base = 92, left = 30, right = 6;
+      const bw = (W - left - right) / keys.length;
+      const max = Math.max(1, ...keys.map(k => map.get(k) || 0));
+      let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">`;
+      keys.forEach((k, i) => {
+        const m = +k.slice(5);
+        if (m >= 10 || m <= 5) s += `<rect x="${left + i * bw}" y="${top}" width="${bw}" height="${base - top}" fill="var(--heat)"/>`;
+      });
+      s += `<line x1="${left}" x2="${W - right}" y1="${base}" y2="${base}" stroke="#9fb4ac"/>`;
+      s += `<text x="${left - 6}" y="${top + 8}" text-anchor="end" font-size="11" fill="#5a6c73" font-family="Public Sans, sans-serif">${fmt(max)}</text>`;
+      s += `<text x="${left - 6}" y="${base}" text-anchor="end" font-size="11" fill="#5a6c73" font-family="Public Sans, sans-serif">0</text>`;
+      keys.forEach((k, i) => {
+        const v = map.get(k) || 0; const h = v / max * (base - top);
+        if (v) s += `<rect x="${left + i * bw + 1.5}" y="${base - h}" width="${Math.max(1, bw - 3)}" height="${h}" rx="1.5" fill="${color}"><title>${MON[+k.slice(5) - 1]} ${k.slice(0, 4)}: ${fmt(v)}</title></rect>`;
+        if (k.endsWith('-01') || (i === 0 && +k.slice(5) <= 10)) s += `<text x="${left + i * bw + 1}" y="${base + 16}" font-size="11" fill="#5a6c73" font-family="Public Sans, sans-serif">${k.endsWith('-01') ? k.slice(0, 4) : MON[+k.slice(5) - 1]}</text>`;
+      });
+      return s + '</svg>';
+    }
+    function renderTime(data) {
+      if (data.violMonths.e || data.compMonths.e) return errBox('timeBox');
+      timeData = data; drawnW = boxW('timeBox', 720);
+      const keys = monthKeys();
+      const vm = new Map(data.violMonths.v.filter(r => r.m).map(r => [ym(r.m), +r.n]));
+      const cm = new Map(data.compMonths.v.filter(r => r.m).map(r => [ym(r.m), +r.n]));
+      const vt = keys.reduce((s, k) => s + (vm.get(k) || 0), 0), ct = keys.reduce((s, k) => s + (cm.get(k) || 0), 0);
+      if (!vt && !ct) { $('timeBox').innerHTML = '<p class="empty-note">No violations issued or complaints filed in the last three years.</p>'; return; }
+      $('timeBox').innerHTML = `
+        <p class="chart-title">Violations issued each month (${fmt(vt)} total)</p>
+        <div class="chart">${barsSVG(keys, vm, '#12324a', `Violations issued per month over three years, ${vt} total`, boxW('timeBox', 720))}</div>
+        <p class="chart-title">Complaints each month (${fmt(ct)} total)</p>
+        <div class="chart">${barsSVG(keys, cm, '#3f7d70', `Complaints per month over three years, ${ct} total`, boxW('timeBox', 720))}</div>
+        <p class="keyline"><i></i>Heat season, October through May</p>`;
+    }
+
+    /* ---------- complaints ---------- */
+    let heatThisSeason = 0, compYear = 0;
+    function renderComp(data) {
+      if (data.compCat.e) return errBox('compBox');
+      const cats = new Map(); heatThisSeason = 0;
+      for (const r of data.compCat.v) {
+        const c = r.major_category || 'OTHER'; const n = +r.n || 0;
+        cats.set(c, (cats.get(c) || 0) + n);
+        const m = r.m ? ym(r.m) : '';
+        if (/HEAT/.test(c) && m >= seasonStart && m <= seasonEnd) heatThisSeason += n;
+      }
+      const sorted = [...cats.entries()].sort((a, b) => b[1] - a[1]);
+      compYear = sorted.reduce((s, [, n]) => s + n, 0);
+      if (!sorted.length) { $('compBox').innerHTML = '<p class="empty-note">No complaints to the city in the past twelve months.</p>'; return; }
+      const max = sorted[0][1];
+      $('compBox').innerHTML = `<div class="hbars">${sorted.slice(0, 10).map(([c, n]) =>
+        `<div class="hbar"><span>${esc(sentence(c.replace('/', ' and ')))}</span><span class="track"><span class="fill${/HEAT/.test(c) ? ' heat' : ''}" style="width:${n / max * 100}%"></span></span><b>${fmt(n)}</b></div>`).join('')}</div>
+        <p class="sect-note" style="margin-top:12px">${inSeason ? `${plural(heatThisSeason, 'heat or hot water complaint')} so far this heat season, which began October 1.` : `${plural(heatThisSeason, 'heat or hot water complaint')} last heat season.`}</p>`;
+    }
+
+    /* ---------- court cases ---------- */
+    let litOpen = 0, litTotal = 0;
+    function renderLit(data) {
+      if (data.lit.e) return errBox('litBox');
+      const rows = data.lit.v; litTotal = rows.length; litOpen = rows.filter(r => /OPEN|PENDING|ACTIVE/i.test(r.casestatus || '')).length;
+      if (!rows.length) { $('litBox').innerHTML = '<p class="empty-note">No Housing Court repair cases on record for this building.</p>'; return; }
+      const item = r => {
+        const open = /OPEN|PENDING|ACTIVE/i.test(r.casestatus || '');
+        const judg = /^Y/i.test(r.casejudgement || '');
+        return `<li><span><span class="ct">${esc((r.casetype || 'Case').replace(/Harrass/gi, 'Harass'))}</span>${open ? '<span class="open-pill">Open</span>' : ''}</span>
+          <span class="cs">Opened ${dstr(r.caseopendate)}${judg ? '. Judgment entered' : ''}</span></li>`;
+      };
+      const firstN = 12;
+      $('litBox').innerHTML = `<ul class="cases" id="caseList">${rows.slice(0, firstN).map(item).join('')}</ul>
+        ${rows.length > firstN ? `<button type="button" class="more" id="caseMore">Show all ${fmt(rows.length)}</button>` : ''}`;
+      const m = $('caseMore');
+      if (m) m.addEventListener('click', () => { $('caseList').innerHTML = rows.map(item).join(''); m.remove(); });
+    }
+
+    /* ---------- evictions ---------- */
+    let evTotal = 0, evLast = '';
+    function renderEvict(data) {
+      if (data.evict.e) return errBox('evBox');
+      const rows = data.evict.v.filter(r => !r.residential_commercial_ind || /RES/i.test(r.residential_commercial_ind));
+      evTotal = rows.length; evLast = rows[0] ? rows[0].executed_date : '';
+      if (!rows.length) { $('evBox').innerHTML = '<p class="empty-note">No marshal evictions recorded here since 2017.</p>'; return; }
+      const years = new Map(); rows.forEach(r => { const y = (r.executed_date || '').slice(0, 4); if (y) years.set(y, (years.get(y) || 0) + 1); });
+      const ys = []; for (let y = 2017; y <= now.getFullYear(); y++) ys.push(String(y));
+      const max = Math.max(1, ...ys.map(y => years.get(y) || 0));
+      $('evBox').innerHTML = `<div class="hbars">${ys.map(y =>
+        `<div class="hbar"><span>${y}</span><span class="track"><span class="fill ev" style="width:${(years.get(y) || 0) / max * 100}%"></span></span><b>${fmt(years.get(y) || 0)}</b></div>`).join('')}</div>
+        <p class="sect-note" style="margin-top:12px">Most recent: ${dstr(evLast)}.</p>`;
+    }
+
+    /* ---------- the plain-English summary ---------- */
+    function renderSummary(data) {
+      const parts = [];
+      if (data.violAgg && !data.violAgg.e) {
+        const open = { C: 0, B: 0, A: 0, I: 0 };
+        data.violAgg.v.forEach(r => { if (r.violationstatus === 'Open') open[ORDER.includes(r.class) ? r.class : 'I'] += +r.n || 0; });
+        const t = ORDER.reduce((s, c) => s + open[c], 0);
+        parts.push(t ? `This building has <b>${plural(t, 'open violation')}</b>${open.C ? `, ${fmt(open.C)} of them immediately hazardous` : ''}.` : 'This building has <b>no open violations</b> on record.');
+      }
+      if (data.compCat && !data.compCat.e) {
+        if (data.compMonths && !data.compMonths.e) {
+          const keys = monthKeys().slice(-12);
+          const cm = new Map(data.compMonths.v.filter(r => r.m).map(r => [ym(r.m), +r.n]));
+          compYear = keys.reduce((s, k) => s + (cm.get(k) || 0), 0);
+        }
+        parts.push(compYear
+          ? `Tenants made ${plural(compYear, 'complaint')} to the city in the past year${heatThisSeason ? `, including ${fmt(heatThisSeason)} about heat or hot water ${inSeason ? 'since heat season began October 1' : 'last heat season'}` : ''}.`
+          : 'No one has complained to the city about it in the past year.');
+      }
+      if (data.lit && !data.lit.e && litTotal) parts.push(`The records show ${plural(litTotal, 'Housing Court repair case')} here${litOpen ? `, ${fmt(litOpen)} still open` : ''}.`);
+      if (data.evict && !data.evict.e && evTotal) parts.push(`City marshals have carried out ${plural(evTotal, 'residential eviction')} here since 2017, most recently on ${dstr(evLast)}.`);
+      const none = data.violAgg && !data.violAgg.e && !data.violAgg.v.length && data.compCat && !data.compCat.e && !data.compCat.v.length && data.lit && !data.lit.e && !data.lit.v.length;
+      $('summary').innerHTML = parts.join(' ') + (none ? ` <span class="small">HPD has no records here at all. That usually means it isn't a privately owned rental building, or the address matched a different tax lot. Try a nearby house number from the same building.</span>` : '');
+    }
+
+    /* ---------- share ---------- */
+    $('copyLink').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(location.href); $('copyLink').textContent = 'Link copied'; }
+      catch (e) { $('copyLink').textContent = 'Copy failed. Use the address bar'; }
+      setTimeout(() => { $('copyLink').textContent = 'Copy link to this report'; }, 2200);
+    });
+
+    /* ---------- open a shared link ---------- */
+    const qp = new URLSearchParams(location.search);
+    if (/^\d{10}$/.test(qp.get('bbl') || '')) {
+      const b = { bbl: qp.get('bbl'), bin: /^\d{7}$/.test(qp.get('bin') || '') ? qp.get('bin') : '', name: qp.get('a') || '', boro: qp.get('boro') || '', hood: qp.get('hood') || '', zip: qp.get('zip') || '' };
+      if (b.name) input.value = b.name + (b.boro ? ', ' + b.boro : '');
+      load(b, { push: false });
+    }
+  })();
+  </script>
+</body>
+</html>

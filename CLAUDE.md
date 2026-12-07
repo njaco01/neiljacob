@@ -7,13 +7,19 @@ This is Neil's personal site: a hub for small side projects that run in the brow
 - Add each new project to the homepage list with a one-line description.
 - Shared look lives in `/styles.css`; homepage-only styles live in `/home.css`; project-specific styles go inside the project.
 - Homepage: projects are grouped by category (Games, Law stuff). Law stuff is split by practice area (h4.sub-title + its own
-  ul.index, no description lines): Employment, Discrimination and civil rights, Wage and hour, Administrative law.
+  ul.index, no description lines): Employment, Discrimination and civil rights, Wage and hour, Housing, Administrative law.
   Add new tools to the right practice area, or add a new one. The homepage tab title is just "NJ"; link previews still say Neil Jacob.
 - The projects section is underwater: light rays, kelp, fish, jellyfish, bubbles from the kelp beds, and bubbles that rise
   from a project on hover or focus. All of it lives in .ocean-deco and is skipped for reduced motion.
 - Before You Call a Lawyer (projects/before-you-call/) stores everything in localStorage only and never sends it anywhere.
   It hands off to Claim Deadlines with ?date=YYYY-MM-DD plus optional &where=ny, &kinds=disc,race,wages,equalpay,fmla,whistle,
   &gender=1 and &gov=1, all of which that page reads.
+- Know Your Building (projects/know-your-building/) pulls live from NYC Open Data in the browser: HPD violations (wvxf-dwi5),
+  complaints (ygpa-z7cr), Housing Litigations (59kj-x8nc), and marshal evictions (6z8x-wfk4), matched by BBL from NYC Planning
+  GeoSearch (falls back to BIN if the lot has nothing). No key needed; APP_TOKEN in the script is optional (Socrata app tokens are
+  public). Socrata is slow and throws 503s, so queries run 3 at a time with retries and cache 15 minutes in sessionStorage.
+  It shows building-level records only: no respondent, marshal, or tenant names, and no apartment numbers for evictions.
+  Shareable links: ?bbl=&bin=&a=&boro=&hood=&zip=.
 - Use RELATIVE links only (`projects/x/`, `../../styles.css`), never ones starting with `/`.
   The site is currently served from a subpath (njaco01.github.io/neiljacob/) and will later move
   to a custom domain at the root; relative links work in both places.
