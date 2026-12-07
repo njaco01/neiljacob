@@ -7,10 +7,10 @@
   <meta name="description" content="Neil Jacob: games, law stuff, and other things built for the browser.">
   <link rel="preload" href="fonts/libre-caslon-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261207c">
-  <link rel="stylesheet" href="home.css?v=20261207c">
+  <link rel="stylesheet" href="styles.css?v=20261207d">
+  <link rel="stylesheet" href="home.css?v=20261207d">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <script src="analytics.js?v=20261207c" defer></script>
+  <script src="analytics.js?v=20261207d" defer></script>
   <meta property="og:title" content="Neil Jacob">
   <meta property="og:description" content="Law student at Hofstra Law. Games, law tools, and other things built for the browser, plus an interactive resume.">
   <meta property="og:image" content="https://njaco01.github.io/neiljacob/og.png">
@@ -65,10 +65,26 @@
             <stop offset="0%" stop-color="#fff4d6" stop-opacity=".9"/>
             <stop offset="100%" stop-color="#ffd98a" stop-opacity="0"/>
           </radialGradient>
+          <radialGradient id="nSunGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f2b84b" stop-opacity=".42"/>
+            <stop offset="100%" stop-color="#f2b84b" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="nMoonGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#3fe8ff" stop-opacity=".16"/>
+            <stop offset="100%" stop-color="#3fe8ff" stop-opacity="0"/>
+          </radialGradient>
         </defs>
         <g id="sun">
           <circle cx="0" cy="0" r="190" fill="url(#glow)"/>
           <circle id="sun-disc" cx="0" cy="0" r="68" fill="#ffe3a3"/>
+          <g class="neon-only">
+            <circle r="170" fill="url(#nSunGlow)"/>
+            <circle r="58" fill="#f2b84b" opacity=".14"/>
+            <circle r="58" fill="none" stroke="#f2b84b" stroke-width="3"/>
+            <circle r="44" fill="none" stroke="#f2b84b" stroke-width="1" opacity=".5"/>
+            <circle class="n-orbit" r="76" fill="none" stroke="#f2b84b" stroke-width="1.4" stroke-dasharray="3 9" opacity=".7"/>
+            <path d="M0 -92 V-104 M0 92 V104 M-92 0 H-104 M92 0 H104" stroke="#f2b84b" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+          </g>
         </g>
         <g id="moon" style="display:none">
           <circle cx="0" cy="0" r="120" fill="#dfe6ff" opacity=".08"/>
@@ -76,6 +92,11 @@
           <circle cx="-12" cy="-8" r="7" fill="#dcd8c8"/>
           <circle cx="10" cy="12" r="5" fill="#dcd8c8"/>
           <circle cx="14" cy="-14" r="4" fill="#dcd8c8"/>
+          <g class="neon-only">
+            <circle r="110" fill="url(#nMoonGlow)"/>
+            <path d="M8 -38 A38 38 0 1 0 8 38 A28 38 0 1 1 8 -38 Z" fill="#3fe8ff" fill-opacity=".12" stroke="#9ff6ff" stroke-width="2" stroke-linejoin="round"/>
+            <circle class="n-orbit" r="56" fill="none" stroke="#3fe8ff" stroke-width="1" stroke-dasharray="2 10" opacity=".55"/>
+          </g>
         </g>
       </svg>
     </div>
@@ -295,6 +316,55 @@
       </svg>
     </div>
 
+    <!-- ===== 2099: a neon New York of the future (drawn by script) ===== -->
+    <div class="layer neon-only" data-speed="0.45">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <g id="nFarFill" fill="#040913"></g>
+        <g id="nFar" fill="none" stroke="#1f6d86" stroke-width="1"></g>
+      </svg>
+    </div>
+    <div class="layer neon-only" data-speed="0.3">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <g id="nMidFill" fill="#050b17"></g>
+        <g id="nFloors" class="n-fadein" stroke="#3fe8ff" stroke-width=".8" opacity=".16" fill="none"></g>
+        <g id="nWin" class="n-fadein"></g>
+        <g id="nMidGlow" fill="none" stroke="#3fe8ff" stroke-width="6" opacity=".14" stroke-linejoin="round"></g>
+        <g id="nMid" fill="none" stroke="#7af0ff" stroke-width="1.3" stroke-linejoin="round"></g>
+        <g id="nBeacons" fill="#f2b84b"></g>
+      </svg>
+    </div>
+    <div class="layer neon-only" data-speed="0.16">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="nFloorBg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#071a30"/>
+            <stop offset="1" stop-color="#01030a"/>
+          </linearGradient>
+          <linearGradient id="nLineFade" gradientUnits="userSpaceOnUse" x1="0" y1="612" x2="0" y2="900">
+            <stop offset="0" stop-color="#3fe8ff" stop-opacity="0"/>
+            <stop offset=".3" stop-color="#3fe8ff" stop-opacity=".3"/>
+            <stop offset="1" stop-color="#3fe8ff" stop-opacity="1"/>
+          </linearGradient>
+          <linearGradient id="nHaze" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3fe8ff" stop-opacity="0"/>
+            <stop offset=".8" stop-color="#3fe8ff" stop-opacity=".16"/>
+            <stop offset="1" stop-color="#bff6ff" stop-opacity=".3"/>
+          </linearGradient>
+        </defs>
+        <rect x="-200" y="560" width="1840" height="52" fill="url(#nHaze)" class="n-fadein"/>
+        <rect x="-200" y="612" width="1840" height="300" fill="url(#nFloorBg)"/>
+        <path id="nVglow" fill="none" stroke="url(#nLineFade)" stroke-width="5" opacity=".22"/>
+        <path id="nV" fill="none" stroke="url(#nLineFade)" stroke-width="1.3"/>
+        <path id="nHglow" fill="none" stroke="url(#nLineFade)" stroke-width="5" opacity=".22"/>
+        <path id="nH" fill="none" stroke="url(#nLineFade)" stroke-width="1.3"/>
+        <g id="nPulses" stroke-linecap="round"></g>
+        <g class="n-horizon">
+          <rect x="-200" y="607" width="1840" height="10" fill="#3fe8ff" opacity=".18"/>
+          <rect x="-200" y="611" width="1840" height="2" fill="#dffbff"/>
+        </g>
+      </svg>
+    </div>
+
     <div class="tint" id="tint"></div>
     <canvas class="precip" id="precip" aria-hidden="true"></canvas>
     <div class="fog" id="fog" aria-hidden="true"></div>
@@ -305,6 +375,7 @@
       <button type="button" data-scene="beach" class="on">Long Beach</button>
       <button type="button" data-scene="city">Manhattan</button>
       <button type="button" data-scene="derby">Churchill Downs</button>
+      <button type="button" data-scene="neon">2099</button>
     </div>
 
     <div class="hero-text" data-fade>
@@ -581,6 +652,13 @@
       { m: 10,  top: '#5a8cc4', mid: '#f0ad80', hor: '#ffd49c', tint: .1,  stars: 0 },
       { m: 90,  top: '#6fb9e3', mid: '#a9d8ef', hor: '#fde6c4', tint: 0,   stars: 0 },
     ];
+    // 2099 keeps a dark sky all day; the horizon still warms at sunrise and sunset
+    const NKEYS = [
+      { m: -75, top: '#010208', mid: '#030a1a', hor: '#0a2038', tint: .55, stars: 1 },
+      { m: -25, top: '#02061a', mid: '#120f33', hor: '#4e2a2c', tint: .45, stars: .85 },
+      { m: 10,  top: '#03102a', mid: '#0b2346', hor: '#3a4150', tint: .4,  stars: .65 },
+      { m: 90,  top: '#05183a', mid: '#0a2f55', hor: '#13506f', tint: .35, stars: .55 },
+    ];
     const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
     const mix = (a, b, t) => 'rgb(' + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * t)).join(',') + ')';
 
@@ -837,11 +915,125 @@
       raceTimer = setTimeout(runRace, 16000 + Math.random() * 10000);
     }
 
+    // ---- 2099: a neon New York of the future (generated once; the floor and light pulses animate) ----
+    const NH = 612, NEON = '#3fe8ff', NEON_SOFT = '#9ff6ff', AMBER = '#f2b84b';
+    (function buildNeon() {
+      const r = seeded(2099);
+      const out = (d, fillG, glowG, coreG) => {
+        el('path', { d: d + 'Z' }, D(fillG));
+        if (glowG) el('path', { d, pathLength: 1, class: 'n-draw' }, D(glowG));
+        el('path', { d, pathLength: 1, class: 'n-draw' }, D(coreG));
+      };
+      const box = (x, top, w) => `M${x} ${NH} V${top} H${x + w} V${NH}`;
+      const beacon = (x, y) => el('circle', { cx: x, cy: y, r: 2.6, class: 'n-beacon', style: `animation-delay:-${(r() * 2.4).toFixed(2)}s` }, D('nBeacons'));
+      const lit = (x, y) => { if (r() < .17) el('rect', { x, y, width: 6, height: 2.2, fill: r() < .14 ? AMBER : (r() < .5 ? NEON_SOFT : NEON), opacity: (.4 + r() * .6).toFixed(2) }, D('nWin')); };
+      const floors = (x, top, w) => {
+        for (let y = top + 13; y < NH - 6; y += 14) {
+          el('line', { x1: x + 3, y1: y, x2: x + w - 3, y2: y }, D('nFloors'));
+          for (let wx = x + 6; wx < x + w - 9; wx += 10) lit(wx, y - 6);
+        }
+      };
+      // far row: dim outlines
+      for (let x = -30; x < 1470;) {
+        const w = 26 + r() * 52, h = 46 + r() * 130;
+        out(box(x, NH - h, w), 'nFarFill', null, 'nFar');
+        x += w + r() * 5;
+      }
+      // near row, kept low in the middle so the name stays clear; gaps for three landmarks
+      const gaps = [[228, 334], [596, 846], [1056, 1186]];
+      for (let x = -14; x < 1460;) {
+        const w = 42 + r() * 58, mid = x + w > 470 && x < 970;
+        const h = mid ? 64 + r() * 96 : 96 + r() * 176;
+        if (!gaps.some(([a, b]) => x + w > a && x < b)) {
+          out(box(x, NH - h, w), 'nMidFill', 'nMidGlow', 'nMid');
+          floors(x, NH - h, w);
+          if (h > 190 && r() < .55) { el('line', { x1: x + w / 2, y1: NH - h, x2: x + w / 2, y2: NH - h - 26 - r() * 20, stroke: NEON, 'stroke-width': 1 }, D('nMid')); beacon(x + w / 2, NH - h - 48); }
+        }
+        x += w + 6 + r() * 12;
+      }
+      // landmark: tapered needle with a halo ring
+      (cx => {
+        const top = NH - 318;
+        out(`M${cx - 32} ${NH} L${cx - 13} ${top} H${cx + 13} L${cx + 32} ${NH}`, 'nMidFill', 'nMidGlow', 'nMid');
+        for (let y = top + 13; y < NH - 6; y += 14) { const half = 13 + 19 * (y - top) / 318 - 3; el('line', { x1: cx - half, y1: y, x2: cx + half, y2: y }, D('nFloors')); for (let wx = cx - half + 3; wx < cx + half - 8; wx += 10) lit(wx, y - 6); }
+        el('ellipse', { cx, cy: top + 62, rx: 54, ry: 9, pathLength: 1, class: 'n-draw', fill: 'none' }, D('nMidGlow'));
+        el('ellipse', { cx, cy: top + 62, rx: 54, ry: 9, pathLength: 1, class: 'n-draw', fill: 'none', stroke: AMBER }, D('nMid'));
+        el('line', { x1: cx, y1: top, x2: cx, y2: top - 58, stroke: NEON, 'stroke-width': 1.2 }, D('nMid'));
+        beacon(cx, top - 60);
+      })(281);
+      // landmark: a low lattice dome in the middle
+      (cx => {
+        out(`M${cx - 124} ${NH} A124 74 0 0 1 ${cx + 124} ${NH}`, 'nMidFill', 'nMidGlow', 'nMid');
+        [92, 58, 24].forEach(rx => el('path', { d: `M${cx - rx} ${NH} A${rx} 74 0 0 1 ${cx + rx} ${NH}` }, D('nFloors')));
+        [18, 38, 56].forEach(hh => { const half = 124 * Math.sqrt(1 - (hh / 74) ** 2); el('line', { x1: cx - half, y1: NH - hh, x2: cx + half, y2: NH - hh }, D('nFloors')); });
+        el('line', { x1: cx, y1: NH - 74, x2: cx, y2: NH - 100, stroke: NEON, 'stroke-width': 1 }, D('nMid'));
+        beacon(cx, NH - 102);
+      })(721);
+      // landmark: stepped tower
+      (cx => {
+        [[110, 0, 168], [80, 168, 234], [50, 234, 278], [20, 278, 298]].forEach(([w, a, b]) => {
+          out(`M${cx - w / 2} ${NH - a} V${NH - b} H${cx + w / 2} V${NH - a}`, 'nMidFill', 'nMidGlow', 'nMid');
+          for (let y = NH - b + 13; y < NH - a - 6; y += 14) { el('line', { x1: cx - w / 2 + 3, y1: y, x2: cx + w / 2 - 3, y2: y }, D('nFloors')); for (let wx = cx - w / 2 + 6; wx < cx + w / 2 - 9; wx += 10) lit(wx, y - 6); }
+        });
+        beacon(cx, NH - 304);
+      })(1121);
+      // grid floor: rays to the vanishing point (static)
+      let v = '';
+      for (let i = -44; i <= 44; i++) v += `M720 ${NH} L${720 + i * 180} ${NH + 600}`;
+      D('nV').setAttribute('d', v); D('nVglow').setAttribute('d', v);
+      drawGrid(0);
+    })();
+
+    function drawGrid(phase) {
+      let d = '';
+      for (let n = 1; n <= 44; n++) { const z = n - phase; if (z < .9) continue; const y = NH + 300 / z; d += `M-200 ${y.toFixed(1)}H1640`; }
+      D('nH').setAttribute('d', d); D('nHglow').setAttribute('d', d);
+    }
+    // light pulses that run along the grid toward you
+    const nState = { phase: 0, last: 0, raf: null, pulses: [], seen: true };
+    const pt = (i, z) => [720 + i * 90 / z, NH + 300 / z];
+    function newPulse(first) {
+      const g = el('g', {}, D('nPulses'));
+      const c = Math.random() < .35 ? AMBER : NEON_SOFT;
+      return { i: Math.round((Math.random() - .5) * 18), z: first ? 6 + Math.random() * 26 : 26 + Math.random() * 10, v: 2.4 + Math.random() * 2.6, g,
+        glow: el('line', { stroke: c, opacity: .3 }, g), core: el('line', { stroke: c }, g) };
+    }
+    function neonFrame(now) {
+      if (!(hero.dataset.scene === 'neon' && nState.seen && !document.hidden)) { nState.raf = null; return; }
+      const dt = Math.min(.05, (now - nState.last) / 1000); nState.last = now;
+      nState.phase = (nState.phase + dt * .55) % 1;
+      drawGrid(nState.phase);
+      if (!nState.pulses.length) for (let k = 0; k < 6; k++) nState.pulses.push(newPulse(true));
+      nState.pulses.forEach((p, k) => {
+        p.z -= p.v * dt;
+        if (p.z < .85) { p.g.remove(); p = nState.pulses[k] = newPulse(false); }
+        const [x1, y1] = pt(p.i, p.z), [x2, y2] = pt(p.i, p.z + 1.6);
+        const w = Math.min(5, .9 + 2.4 / p.z), o = Math.min(1, .25 + 2 / p.z);
+        [p.glow, p.core].forEach((ln, j) => { ln.setAttribute('x1', x1.toFixed(1)); ln.setAttribute('y1', y1.toFixed(1)); ln.setAttribute('x2', x2.toFixed(1)); ln.setAttribute('y2', y2.toFixed(1)); ln.setAttribute('stroke-width', (j ? w : w * 3.2).toFixed(2)); });
+        p.core.setAttribute('opacity', o.toFixed(2));
+      });
+      nState.raf = requestAnimationFrame(neonFrame);
+    }
+    function neonKick() {
+      if (reduceMotion || nState.raf || hero.dataset.scene !== 'neon' || !nState.seen || document.hidden) return;
+      nState.last = performance.now(); nState.raf = requestAnimationFrame(neonFrame);
+    }
+    new IntersectionObserver(es => { nState.seen = es[0].isIntersecting; neonKick(); }).observe(hero);
+    document.addEventListener('visibilitychange', neonKick);
+    // a short power-up when the scene opens: the horizon spreads, outlines trace themselves, then the lights come on
+    let bootT = null;
+    function neonBoot() {
+      if (reduceMotion) return;
+      hero.classList.remove('n-boot'); void hero.offsetWidth; hero.classList.add('n-boot');
+      clearTimeout(bootT); bootT = setTimeout(() => hero.classList.remove('n-boot'), 2400);
+    }
+
     // ---- Scenes: each has its own place for sun times, weather, and the clock label ----
     const SCENES = {
       beach: { lat: 40.59, lon: -73.66, place: 'New York' },     // Long Beach, NY
       city:  { lat: 40.71, lon: -74.01, place: 'New York' },     // Lower Manhattan
       derby: { lat: 38.20, lon: -85.77, place: 'Louisville' },   // Churchill Downs
+      neon:  { lat: 40.71, lon: -74.01, place: 'New York 2099' }, // the future, same Manhattan sky
     };
     const sceneBtns = document.querySelectorAll('.scene-toggle button');
     function setScene(sc) {
@@ -852,6 +1044,8 @@
       if (typeof paintSky === 'function' && window.__skyReady) paintSky();
       if (window.__loadWeather) window.__loadWeather();
       if (sc === 'derby') { clearTimeout(raceTimer); raceTimer = setTimeout(runRace, 1200); }
+      if (sc === 'neon') neonBoot();
+      neonKick();
     }
     sceneBtns.forEach(b => b.addEventListener('click', () => setScene(b.dataset.scene)));
     (() => {
@@ -867,10 +1061,11 @@
       const up = h >= rise && h <= set;
       // signed minutes from the nearest horizon crossing
       const m = up ? Math.min(h - rise, set - h) * 60 : -Math.min(Math.abs(h - rise), Math.abs(h - set), (h < rise ? h + 24 - set : 24 - h + rise)) * 60;
-      let k = KEYS[0];
-      if (m >= KEYS[KEYS.length - 1].m) k = KEYS[KEYS.length - 1];
-      else if (m > KEYS[0].m) {
-        const i = KEYS.findIndex(x => x.m > m), a = KEYS[i - 1], b = KEYS[i], t = (m - a.m) / (b.m - a.m);
+      const neon = hero.dataset.scene === 'neon', K = neon ? NKEYS : KEYS;
+      let k = K[0];
+      if (m >= K[K.length - 1].m) k = K[K.length - 1];
+      else if (m > K[0].m) {
+        const i = K.findIndex(x => x.m > m), a = K[i - 1], b = K[i], t = (m - a.m) / (b.m - a.m);
         k = { top: mix(a.top, b.top, t), mid: mix(a.mid, b.mid, t), hor: mix(a.hor, b.hor, t),
               tint: a.tint + (b.tint - a.tint) * t, stars: a.stars + (b.stars - a.stars) * t };
       }
@@ -878,12 +1073,13 @@
       hero.style.setProperty('--sky-mid', k.mid);
       hero.style.setProperty('--sky-hor', k.hor);
       tint.style.opacity = k.tint;
-      document.getElementById('clouds').style.filter = `brightness(${1 - k.tint * .9})`;
-      starsG.style.opacity = k.stars;
-      hero.classList.toggle('dark', k.tint > .25);
+      document.getElementById('clouds').style.filter = neon ? 'brightness(.16)' : `brightness(${1 - k.tint * .9})`;
+      document.getElementById('clouds').style.opacity = neon ? 0 : '';
+      starsG.style.opacity = neon ? Math.max(.55, k.stars) : k.stars;
+      hero.classList.toggle('dark', neon || k.tint > .25);
       paintCity(Math.min(1, k.tint / .55));
       paintDerby(Math.min(1, k.tint / .55));
-      window.__night = Math.min(1, k.tint / .55);
+      window.__night = neon ? 1 : Math.min(1, k.tint / .55);
 
       // sun arc from sunrise to sunset; moon arc across the night
       const arc = t => ({ x: 160 + t * 1120, y: 560 - Math.sin(Math.PI * t) * 420 });
@@ -961,17 +1157,19 @@
       function repaint() {
         const n = window.__night || 0, k = W.kind;
         const veilOp = { clear: 0, partly: 0, overcast: .42, fog: .3, rain: .48 + W.level * .06, snow: .38, storm: .62 }[k] || 0;
-        veil.style.background = mix('#a9b2ba', '#141a28', n);
+        const neon = hero.dataset.scene === 'neon';
+        veil.style.background = neon ? '#02060f' : mix('#a9b2ba', '#141a28', n);
         veil.style.opacity = veilOp;
         const cloudy = k !== 'clear' && !(k === 'partly' && W.level === 0);
         c2.style.opacity = cloudy ? (k === 'partly' ? .75 : 1) : 0;
-        c2f.setAttribute('fill', k === 'partly' ? '#ffffff' : k === 'snow' ? '#e9edf1' : '#c4cbd2');
-        c2.style.filter = `brightness(${1 - n * .8})`;
+        c2f.setAttribute('fill', neon ? '#0f2a3b' : k === 'partly' ? '#ffffff' : k === 'snow' ? '#e9edf1' : '#c4cbd2');
+        c2.style.filter = neon ? 'none' : `brightness(${1 - n * .8})`;
+        if (neon && cloudy) c2.style.opacity = k === 'partly' ? .5 : .8;
         document.getElementById('sun').style.opacity = { clear: 1, partly: .95, overcast: .3, fog: .35, rain: .15, snow: .3, storm: .1 }[k] ?? 1;
         document.getElementById('moon').style.opacity = { clear: 1, partly: .9, overcast: .25, fog: .3, rain: .15, snow: .3, storm: .1 }[k] ?? 1;
         document.getElementById('stars').style.visibility = (k === 'clear' || k === 'partly') ? 'visible' : 'hidden';
         fogEl.style.opacity = k === 'fog' ? 1 : 0;
-        fogEl.style.setProperty('--fog', mix('#dfe5ea', '#3a4458', n));
+        fogEl.style.setProperty('--fog', neon ? '#14485a' : mix('#dfe5ea', '#3a4458', n));
       }
 
       // ---- rain and snow on a canvas ----
@@ -990,14 +1188,14 @@
         const w = cv.clientWidth, h = cv.clientHeight, n = window.__night || 0;
         ctx.clearRect(0, 0, w, h);
         if (W.kind === 'snow') {
-          ctx.fillStyle = `rgba(255,255,255,${.85 - n * .25})`;
+          ctx.fillStyle = hero.dataset.scene === 'neon' ? 'rgba(190,246,255,.8)' : `rgba(255,255,255,${.85 - n * .25})`;
           for (const q of parts) {
             q.y += q.v; q.p += .02; q.x += Math.sin(q.p) * .5;
             if (q.y > h + 5) Object.assign(q, spawn(false));
             ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, 6.283); ctx.fill();
           }
         } else {
-          ctx.strokeStyle = `rgba(205,222,235,${.55 - n * .2})`; ctx.lineWidth = 1.1; ctx.beginPath();
+          ctx.strokeStyle = hero.dataset.scene === 'neon' ? 'rgba(110,236,255,.5)' : `rgba(205,222,235,${.55 - n * .2})`; ctx.lineWidth = 1.1; ctx.beginPath();
           for (const q of parts) {
             q.y += q.v; q.x -= q.v * .18;
             if (q.y > h + 20) Object.assign(q, spawn(false));

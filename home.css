@@ -98,7 +98,10 @@ html { scroll-behavior: smooth; }
 .hero:not([data-scene="beach"]) .beach-only,
 .hero:not([data-scene="city"]) .city-only,
 .hero:not([data-scene="derby"]) .derby-only,
-.hero:not([data-scene="beach"]) .tint { display: none; }
+.hero:not([data-scene="beach"]) .tint,
+.hero:not([data-scene="neon"]) .neon-only,
+.hero[data-scene="neon"] #sun > :not(.neon-only),
+.hero[data-scene="neon"] #moon > :not(.neon-only) { display: none; }
 .scene-toggle {
   position: absolute; right: 18px; top: 16px; z-index: 3; display: flex; padding: 3px; gap: 2px;
   border-radius: 999px; background: rgba(255,255,255,.35); backdrop-filter: blur(6px);
@@ -112,6 +115,29 @@ html { scroll-behavior: smooth; }
 .hero.dark .scene-toggle { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.25); }
 .hero.dark .scene-toggle button { color: #dfe7ff; }
 .hero.dark .scene-toggle button.on { background: rgba(255,255,255,.22); color: #fff; }
+/* ---------- 2099: neon ---------- */
+.hero[data-scene="neon"] .hero-text h1 { color: #effcff; text-shadow: 0 0 2px rgba(191,246,255,.9), 0 0 22px rgba(63,232,255,.55), 0 0 64px rgba(63,232,255,.28); }
+.hero[data-scene="neon"] .hero-links a { color: #bff6ff; }
+.hero[data-scene="neon"] .clock { color: #bff6ff; background: rgba(63,232,255,.07); box-shadow: inset 0 0 0 1px rgba(63,232,255,.3); }
+.hero[data-scene="neon"] .scene-toggle { background: rgba(3,12,24,.55); border-color: rgba(63,232,255,.35); }
+.hero[data-scene="neon"] .scene-toggle button { color: #9fdbe6; }
+.hero[data-scene="neon"] .scene-toggle button.on { background: rgba(63,232,255,.15); color: #effcff; box-shadow: inset 0 0 0 1px rgba(63,232,255,.7), 0 0 14px rgba(63,232,255,.35); }
+.hero[data-scene="neon"] .scroll-hint { color: #bff6ff; background: rgba(63,232,255,.07); border-color: rgba(63,232,255,.5); box-shadow: 0 0 18px rgba(63,232,255,.25); }
+.n-orbit { transform-box: fill-box; transform-origin: center; animation: nspin 90s linear infinite; }
+@keyframes nspin { to { transform: rotate(360deg); } }
+.n-beacon { animation: nblink 2.4s ease-in-out infinite; }
+@keyframes nblink { 50% { opacity: .15; } }
+/* power-up when the scene opens */
+.hero.n-boot .n-horizon { transform-box: fill-box; transform-origin: center; animation: nwide .8s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes nwide { from { transform: scaleX(0); } }
+.hero.n-boot #nV, .hero.n-boot #nVglow, .hero.n-boot #nH, .hero.n-boot #nHglow { animation: nfade .9s ease-out .25s both; }
+.hero.n-boot .n-draw { stroke-dasharray: 1; animation: ndraw 1.3s cubic-bezier(.35,.6,.2,1) .35s both; }
+.hero.n-boot #nFar .n-draw { animation-delay: .2s; }
+@keyframes ndraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.hero.n-boot .n-fadein, .hero.n-boot #nBeacons { animation: nfade 1s ease-out 1.2s both; }
+@keyframes nfade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .n-orbit, .n-beacon { animation: none; } }
+
 @media (max-width: 560px) {
   .clock { left: 0; right: 0; margin: 0 auto; width: max-content; max-width: calc(100% - 32px); text-align: center; top: 14px; }
   .scene-toggle { left: 0; right: 0; margin: 0 auto; width: max-content; top: 46px; }

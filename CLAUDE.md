@@ -45,9 +45,13 @@ This is Neil's personal site: a hub for small side projects that run in the brow
   arguments and stems, never copied from PrepTests) and `drills.js` (rounds, per-card history, review pile, skills panel).
   Its look is a coral reef, with a pink "made for Belen" note and heart in the hero. Keep that note.
   Its LSAT facts (format, the August 2027 change, test centers, Score Preview) were checked against lsac.org on Dec 4, 2026.
-- Homepage hero has three scenes (Long Beach, Manhattan, Churchill Downs) that share the sky/sun/moon time-of-day code.
-  The city and the racetrack are drawn by script in index.html; each scene has its own lat/lon in SCENES (Churchill Downs
-  uses Louisville sun times). Preview with ?scene=beach|city|derby and ?t=HH:MM. The toggle reads Long Beach, Manhattan, Churchill Downs.
+- Homepage hero has four scenes (Long Beach, Manhattan, Churchill Downs, 2099) that share the sky/sun/moon time-of-day code.
+  The city, the racetrack, and 2099 are drawn by script in index.html; each scene has its own lat/lon in SCENES (Churchill Downs
+  uses Louisville sun times). Preview with ?scene=beach|city|derby|neon and ?t=HH:MM. The toggle reads Long Beach, Manhattan,
+  Churchill Downs, 2099. 2099 (data-scene "neon") is an original neon New York: dark sky all day (NKEYS), wireframe skyline,
+  ring sun and crescent moon (.neon-only inside #sun/#moon), a grid floor and light pulses animated by one rAF loop that runs
+  only while 2099 is showing and on screen, and a short power-up (.n-boot) when opened. Keep it original: no light cycles,
+  discs, logos, or anything else from the TRON films. Reduced motion gets a still frame.
 - Live weather comes from Open-Meteo (free, no key, attribution required: keep the footer credit). It is per scene,
   cached 15 minutes in sessionStorage, and fails quietly to just the time. Preview with ?wx=clear|cloudy|overcast|fog|drizzle|rain|heavy|snow|storm.
 - 404.html is the message-in-a-bottle page. It is self-contained and sets <base> by script so links work at any depth.
