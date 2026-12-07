@@ -29,6 +29,9 @@ This is Neil's personal site: a hub for small side projects that run in the brow
   a printed "Notes for the lawyer" page; "Check a clause" matches pasted lease text against New York rules (238-a fees,
   7-108 deposits, 235-b, 5-321, 259-c, 235-f, 226-b, 227-e, 5-905, FARE Act, Good Cause). Not for rent-stabilized units
   (builder turns off). Saves only to localStorage (lease-rider-v1). Rules last checked Dec 7, 2026; ?mode=check opens the checker.
+  Look: the draft is a stapled sheet over the lease, with margin flags; editing a term highlights it in the draft (sun accent).
+  Terms are a numbered, collapsible list with "What the landlord gets / What the tenant gets" for each (keep it neutral);
+  the checker returns the pasted text marked up with numbered highlights tied to the findings.
 - Use RELATIVE links only (`projects/x/`, `../../styles.css`), never ones starting with `/`.
   The site is currently served from a subpath (njaco01.github.io/neiljacob/) and will later move
   to a custom domain at the root; relative links work in both places.

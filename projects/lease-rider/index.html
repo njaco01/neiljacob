@@ -8,120 +8,222 @@
   <link rel="stylesheet" href="../../styles.css?v=20261207c">
   <link rel="stylesheet" href="../law-tools.css?v=20261207c">
   <style>
-    :root { --void: #a63d2a; --cap: #8a5a0c; --ask: #1f5f8b; --info: #3f7d70; --paper2: #fff; }
-    .tool .wrap { max-width: 1120px; }
-    .tool .lede, .notice, .intro-note { max-width: 74ch; }
-    .linkbtn { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
-    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible { outline: 2px solid #f2b84b; outline-offset: 2px; }
+    :root { --void: #a63d2a; --cap: #8a5a0c; --ask: #1f5f8b; --info: #2e6a5d; --sun: #f2b84b; --rule: #c9d7d1; --field: #fbfdfc; }
+    .tool .wrap { max-width: 1180px; }
+    .tool .lede { max-width: 70ch; }
+    .notice { max-width: 74ch; }
+    .vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .ic { flex: none; display: block; }
+    .linkbtn { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .linkbtn[disabled] { color: var(--muted); text-decoration: none; cursor: default; opacity: .6; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--sun); outline-offset: 2px; }
 
-    /* mode switch */
-    .modes { display: inline-flex; border: 1px solid #b9cbc4; border-radius: 10px; overflow: hidden; margin: 6px 0 22px; background: #fbfdfc; }
-    .modes button { font: inherit; font-weight: 600; padding: 10px 18px; border: 0; background: none; color: var(--ink); cursor: pointer; }
-    .modes button[aria-selected=true] { background: var(--navy); color: #fff; }
-    .intro-note { color: var(--muted); font-size: .95rem; margin: -8px 0 20px; }
+    /* ---------- tabs ---------- */
+    .modes { display: flex; gap: 28px; border-bottom: 1px solid var(--rule); margin: 4px 0 26px; }
+    .modes button { font: inherit; font-weight: 600; padding: 10px 2px 12px; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; background: none; color: var(--muted); cursor: pointer; }
+    .modes button[aria-selected=true] { color: var(--navy); border-bottom-color: var(--navy); }
+    .modes button:hover { color: var(--navy); }
 
-    /* builder layout */
-    .builder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 440px); gap: 36px; align-items: start; }
-    .preview-col { position: sticky; top: 14px; }
-    @media (max-width: 980px) { .builder { grid-template-columns: 1fr; } .preview-col { position: static; } }
+    /* ---------- how it works ---------- */
+    .steps { list-style: none; padding: 0; margin: 0 0 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 30px; }
+    .steps li { display: grid; grid-template-columns: 30px 1fr; font-size: .92rem; color: var(--muted); line-height: 1.5; }
+    .steps .n { font-family: "Caslon Display", "Caslon", Georgia, serif; font-size: 1.7rem; line-height: 1; color: var(--glass); }
+    .steps b { color: var(--ink); font-weight: 600; }
+    @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
 
-    fieldset { border: 0; padding: 0; margin: 0 0 8px; min-width: 0; }
-    legend { font-family: "Caslon", Georgia, serif; font-size: 1.35rem; color: var(--navy); padding: 0; margin: 0 0 10px; }
-    .f { display: block; }
-    .f > span { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 4px; }
-    .f small { display: block; color: var(--muted); font-size: .8rem; margin-top: 3px; font-weight: 400; }
+    /* ---------- layout ---------- */
+    .builder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 470px); gap: 52px; align-items: start; }
+    .edit-col > section:first-child > h2, .preview-col > h2 { margin-top: 0; }
+    .preview-col { position: sticky; top: 16px; }
+    @media (max-width: 980px) { .builder { grid-template-columns: 1fr; gap: 10px; } .preview-col { position: static; } }
+
+    /* ---------- fields ---------- */
+    fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+    fieldset + fieldset { margin-top: 20px; }
+    legend { font-weight: 600; font-size: .95rem; color: var(--navy); padding: 0; margin: 0 0 8px; }
+    .f { display: block; min-width: 0; }
+    .f > span { display: block; font-weight: 600; font-size: .88rem; margin-bottom: 4px; }
+    .f small { display: block; color: var(--muted); font-size: .8rem; margin-top: 4px; font-weight: 400; line-height: 1.4; }
     .f input[type=text], .f input[type=number], .f input[type=date], .f select, .f textarea, textarea.big {
-      width: 100%; font: inherit; font-size: 16px; padding: 9px 11px; border-radius: 8px;
-      border: 1px solid #b9cbc4; background: #fbfdfc; color: var(--ink);
+      width: 100%; font: inherit; font-size: 16px; padding: 9px 11px; border-radius: 7px;
+      border: 1px solid #b4c7bf; background: var(--field); color: var(--ink);
     }
-    .f textarea { min-height: 76px; resize: vertical; }
-    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 14px; }
+    .f input:hover, .f select:hover, .f textarea:hover { border-color: #8fa9a0; }
+    .f textarea { min-height: 78px; resize: vertical; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 14px; }
     @media (max-width: 640px) { .grid3 { grid-template-columns: 1fr 1fr; } }
     .full { grid-column: 1 / -1; }
-    .chk { display: flex; gap: 9px; align-items: flex-start; font-size: .93rem; }
-    .chk input { width: 18px; height: 18px; margin-top: 3px; flex: none; }
-    .stab { margin: 14px 0 0; padding: 12px 14px; border-left: 4px solid var(--void); background: #fbeee9; border-radius: 0 8px 8px 0; font-size: .93rem; }
+    .chk { display: flex; gap: 9px; align-items: flex-start; font-size: .93rem; cursor: pointer; }
+    .chk input { width: 18px; height: 18px; margin-top: 3px; flex: none; accent-color: var(--navy); }
+    .parties { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0 16px; align-items: start; }
+    .parties .and { font-family: "Caslon", Georgia, serif; font-style: italic; font-size: 1.2rem; color: var(--muted); padding-top: 30px; }
+    @media (max-width: 640px) { .parties { grid-template-columns: 1fr; } .parties .and { padding: 4px 0 6px; } }
+    .stab { margin: 16px 0 0; padding: 12px 14px; border-left: 4px solid var(--void); background: #fbeee9; border-radius: 0 8px 8px 0; font-size: .93rem; }
 
-    .adder { margin: 26px 0 6px; }
-    .adder h2 { margin: 0 0 4px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .chips button { font: inherit; font-size: .9rem; padding: 7px 13px; border-radius: 999px; border: 1px solid #b9cbc4; background: #fbfdfc; color: var(--ink); cursor: pointer; }
-    .chips button:hover { border-color: var(--navy); }
-    .chips button[disabled] { opacity: .55; cursor: default; }
-
-    .clause { border-top: 2px solid var(--navy); padding: 16px 0 20px; margin-top: 22px; }
-    .clause-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-    .clause-head h3 { font-family: "Caslon", Georgia, serif; font-weight: 400; font-size: 1.3rem; color: var(--navy); margin: 0; }
-    .clause-head h3 span { color: var(--muted); font-size: 1rem; margin-right: 6px; }
-    .ctrl { display: flex; gap: 14px; font-size: .86rem; }
-    .clause .blurb { color: var(--muted); font-size: .9rem; margin: 4px 0 12px; max-width: 70ch; }
-    .reads { margin: 14px 0 0; padding: 12px 14px; background: #fff; border: 1px solid var(--line); border-radius: 8px; font-family: "Caslon", Georgia, serif; font-size: 1.02rem; line-height: 1.6; }
-    .reads b { font-family: "Public Sans", sans-serif; font-size: .78rem; color: var(--muted); display: block; font-weight: 600; margin-bottom: 4px; }
-    .talk { margin: 10px 0 0; font-size: .9rem; }
-    .talk summary { cursor: pointer; color: var(--accent); }
-    .talk ul { margin: 6px 0 0; padding-left: 20px; }
-
-    /* warnings */
-    .warns { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
-    .warn { border-left: 4px solid var(--info); background: #fff; padding: 9px 12px; border-radius: 0 8px 8px 0; font-size: .92rem; }
-    .warn.void { border-left-color: var(--void); background: #fdf1ed; }
-    .warn.cap { border-left-color: var(--cap); background: #fdf6e8; }
-    .warn.ask { border-left-color: var(--ask); background: #eef5fa; }
-    .pill { display: inline-block; font-size: .74rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; margin-right: 6px; vertical-align: 1px; color: #fff; background: var(--info); }
-    .void .pill { background: var(--void); } .cap .pill { background: var(--cap); } .ask .pill { background: var(--ask); }
+    /* ---------- your terms ---------- */
+    #clauses { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--rule); }
+    .clause { border-top: 1px solid var(--rule); }
+    .c-head { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; gap: 0 10px; align-items: start; padding: 15px 0 14px; cursor: pointer; }
+    .c-num { font-family: "Caslon Display", "Caslon", Georgia, serif; font-size: 1.8rem; line-height: 1.05; color: var(--glass); }
+    .c-h { margin: 0; font-size: 1rem; }
+    .c-toggle { display: inline-flex; align-items: center; gap: 7px; max-width: 100%; background: none; border: 0; padding: 0; font-family: "Caslon", Georgia, serif; font-size: 1.24rem; line-height: 1.3; color: var(--navy); cursor: pointer; text-align: left; }
+    .c-toggle .chev { color: var(--muted); transition: transform .2s ease; }
+    .open .c-toggle .chev { transform: rotate(180deg); }
+    .c-sum { margin: 3px 0 0; font-size: .86rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .open .c-sum { display: none; }
+    .c-flags { display: flex; gap: 9px; padding-top: 5px; }
+    .cf { display: inline-flex; align-items: center; gap: 3px; font-size: .8rem; font-weight: 700; }
+    .cf.void { color: var(--void); } .cf.cap { color: var(--cap); } .cf.ask { color: var(--ask); }
+    .c-body { padding: 0 0 26px 52px; }
+    .c-body .blurb { color: var(--muted); font-size: .92rem; margin: -2px 0 14px; max-width: 64ch; }
+    .reads { margin: 14px 0 0; padding: 13px 15px; background: #fff; border: 1px solid var(--line); border-radius: 6px; font-family: "Caslon", Georgia, serif; font-size: 1.02rem; line-height: 1.6; }
+    .reads b { font-family: "Public Sans", sans-serif; font-size: .8rem; color: var(--muted); display: block; font-weight: 600; margin-bottom: 4px; }
+    @media (min-width: 981px) { .reads { display: none; } }
+    .warns { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }
+    .warn { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 0 10px; padding: 10px 13px; border-radius: 7px; font-size: .92rem; line-height: 1.5; background: #e9f2ee; }
+    .warn .ic { margin-top: 2px; color: var(--info); }
+    .warn b { color: var(--info); }
+    .warn.void { background: #f9ece8; } .warn.void .ic, .warn.void b { color: var(--void); }
+    .warn.cap { background: #f8f0e0; } .warn.cap .ic, .warn.cap b { color: var(--cap); }
+    .warn.ask { background: #e8f0f7; } .warn.ask .ic, .warn.ask b { color: var(--ask); }
     .cites { display: block; font-size: .8rem; margin-top: 4px; color: var(--muted); }
     .cites a { color: var(--accent); }
+    .sides { display: grid; grid-template-columns: 1fr 1fr; margin: 16px 0 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .sides > div { padding: 11px 18px 12px 0; }
+    .sides > div + div { padding: 11px 0 12px 18px; border-left: 1px solid var(--line); }
+    .sides h4 { margin: 0 0 3px; font-family: "Public Sans", sans-serif; font-size: .82rem; font-weight: 600; color: var(--info); }
+    .sides p { margin: 0; font-size: .9rem; line-height: 1.5; }
+    @media (max-width: 640px) { .sides { grid-template-columns: 1fr; } .sides > div + div { padding: 11px 0 12px; border-left: 0; border-top: 1px solid var(--line); } }
+    .talk { margin: 12px 0 0; font-size: .9rem; }
+    .talk summary { cursor: pointer; color: var(--accent); width: max-content; max-width: 100%; }
+    .talk ul { margin: 6px 0 0; padding-left: 20px; }
+    .talk li { margin-bottom: 3px; }
+    .c-ctrl { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 16px 0 0; font-size: .86rem; }
+    .c-ctrl .rm { color: var(--void); margin-left: auto; }
+    .undo { margin: 12px 0 0; font-size: .92rem; color: var(--muted); }
 
-    /* the rider document */
-    .doc-wrap h2 { margin: 0 0 8px; }
-    .doc { background: #fff; border: 1px solid #cfdcd6; border-radius: 4px; box-shadow: 0 10px 28px rgba(18, 50, 74, .08); padding: 26px 26px 30px; max-height: calc(100vh - 250px); overflow: auto; }
-    @media (max-width: 980px) { .doc { max-height: none; } }
-    .doc .draftline { font-size: .78rem; color: var(--void); font-weight: 600; margin: 0 0 12px; }
-    .doc .doc-title { font-family: "Caslon Display", "Caslon", Georgia, serif; font-weight: 400; font-size: 1.6rem; text-align: center; margin: 0 0 14px; color: #1a2b33; }
-    .doc .parties { font-size: .9rem; margin: 0 0 14px; line-height: 1.55; }
-    .doc ol { padding-left: 22px; margin: 0; font-family: "Caslon", Georgia, serif; font-size: .98rem; line-height: 1.6; }
-    .doc ol li { margin: 0 0 12px; padding-left: 4px; }
-    .doc ol li b { font-family: "Caslon", Georgia, serif; }
-    .doc .lead { font-family: "Caslon", Georgia, serif; font-size: .98rem; line-height: 1.6; margin: 0 0 12px; }
-    .doc .empty { color: var(--muted); font-style: italic; font-family: "Public Sans", sans-serif; font-size: .92rem; }
-    .sigs { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 26px; margin-top: 26px; font-size: .86rem; }
-    .sig { border-top: 1px solid #1a2b33; padding-top: 4px; }
+    /* ---------- add a term ---------- */
+    #adder { margin-top: 30px; }
+    #adder > p { margin: -4px 0 14px; }
+    .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 34px; }
+    @media (max-width: 640px) { .menu { grid-template-columns: 1fr; } }
+    .group h3 { font-family: "Caslon", Georgia, serif; font-weight: 400; font-size: 1.12rem; color: var(--navy); margin: 0 0 4px; }
+    .group ul { list-style: none; margin: 0; padding: 0; }
+    .term { width: 100%; display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 11px; align-items: start; text-align: left; font: inherit; color: var(--ink); background: none; border: 0; border-top: 1px solid var(--line); padding: 10px 6px 10px 2px; cursor: pointer; }
+    .term .ic { color: var(--navy); margin-top: 2px; }
+    .term b { display: block; font-weight: 600; font-size: .95rem; }
+    .term small { display: block; color: var(--muted); font-size: .83rem; line-height: 1.4; margin-top: 1px; }
+    .term:hover b { text-decoration: underline; text-underline-offset: 3px; }
+    .term:hover { background: rgba(18, 50, 74, .03); }
+    .term.added .ic { color: var(--glass); } .term.added small { color: var(--info); }
+
+    /* ---------- the draft ---------- */
+    .review { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font-size: .88rem; margin: -2px 0 16px; min-height: 22px; }
+    .review .lbl { color: var(--muted); }
+    .rv { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-weight: 600; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; }
+    .rv:hover { text-decoration-color: currentColor; }
+    .rv.void { color: var(--void); } .rv.cap { color: var(--cap); } .rv.ask { color: var(--ask); } .rv.ok { color: var(--info); cursor: default; font-weight: 400; }
+    .sheet-stack { position: relative; }
+    .sheet-stack::before { content: ""; position: absolute; inset: 7px -6px -7px 6px; background: #f8faf9; border: 1px solid #d3dfda; border-radius: 3px; box-shadow: 0 10px 24px rgba(10, 34, 52, .07); }
+    @media (min-width: 981px) { .sheet-stack::before { inset: 8px -7px -8px 7px; transform: rotate(.9deg); } }
+    .staple { position: absolute; z-index: 2; top: 9px; left: -9px; width: 50px; height: 12px; transform: rotate(-38deg); pointer-events: none; }
+    .doc { position: relative; background: #fff; border: 1px solid #cfdcd6; border-radius: 3px; box-shadow: 0 1px 0 rgba(10, 34, 52, .04), 0 14px 32px rgba(10, 34, 52, .09); padding: 30px 28px 34px 50px; max-height: calc(100vh - 290px); min-height: 320px; overflow: auto; }
+    @media (max-width: 980px) { .doc { max-height: none; min-height: 0; } }
+    @media (max-width: 640px) { .doc { padding: 26px 18px 28px 38px; } }
+    .doc .draftline { font-size: .78rem; color: var(--void); font-weight: 600; margin: 0 0 14px; }
+    .doc .doc-title { font-family: "Caslon Display", "Caslon", Georgia, serif; font-weight: 400; font-size: 1.65rem; text-align: center; margin: 0 0 16px; color: #1a2b33; }
+    .doc .parties-list { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; font-size: .86rem; margin: 0 0 16px; padding: 10px 0; border-top: 1px solid #e3eae7; border-bottom: 1px solid #e3eae7; }
+    .doc .parties-list dt { color: var(--muted); }
+    .doc .parties-list dd { margin: 0; }
+    .doc .lead, .doc ol { font-family: "Caslon", Georgia, serif; font-size: .98rem; line-height: 1.62; }
+    .doc .lead { margin: 0 0 14px; }
+    .doc ol { padding-left: 22px; margin: 0; }
+    .doc ol li { position: relative; margin: 0 -8px 10px; padding: 5px 8px; border-radius: 4px; cursor: pointer; transition: background-color .2s ease, box-shadow .2s ease; }
+    .doc ol li::marker { font-family: "Caslon", Georgia, serif; }
+    .doc ol li:hover { background: rgba(18, 50, 74, .04); }
+    .doc ol li.active { background: rgba(242, 184, 75, .17); box-shadow: inset 3px 0 0 var(--sun); }
+    .mflag { position: absolute; left: -50px; top: 8px; }
+    @media (max-width: 640px) { .mflag { left: -40px; } }
+    .mflag.void { color: var(--void); } .mflag.cap { color: var(--cap); } .mflag.ask { color: var(--ask); }
+    .doc .empty { color: var(--muted); font-style: italic; font-family: "Public Sans", sans-serif; font-size: .92rem; padding: 18px 0; }
+    .sigs { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 26px; margin-top: 30px; font-size: .86rem; }
+    .sig { border-top: 1px solid #1a2b33; padding-top: 4px; min-height: 3em; }
     .sig span { display: block; color: var(--muted); }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 12px 0 0; }
-    .actions button { font: inherit; font-size: .9rem; padding: 8px 13px; border-radius: 8px; border: 1px solid #b9cbc4; background: #fbfdfc; color: var(--ink); cursor: pointer; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 18px 0 0; }
+    .actions button { font: inherit; font-size: .9rem; padding: 8px 13px; border-radius: 7px; border: 1px solid #b4c7bf; background: var(--field); color: var(--ink); cursor: pointer; }
+    .actions button:hover { border-color: var(--navy); }
     .actions button.primary { background: var(--navy); border-color: var(--navy); color: #fff; font-weight: 600; }
-    .saved { font-size: .8rem; color: var(--muted); margin: 8px 0 0; }
+    .saved { font-size: .82rem; color: var(--muted); margin: 10px 0 0; }
+    .saved .reset { color: var(--void); margin-left: 4px; white-space: nowrap; }
+    .back-terms { display: none; margin: 14px 0 0; font-size: .92rem; }
+    @media (max-width: 980px) { .back-terms { display: block; } }
+    @media (min-width: 760px) { .sources { columns: 2; column-gap: 40px; } .sources li { break-inside: avoid; } }
     .notes-sheet { display: none; }
     .nlist { list-style: none; padding: 0; } .nlist > li { margin: 0 0 10px; } .nlist ul { margin: 4px 0 0; padding-left: 18px; }
+    .jump { position: fixed; z-index: 30; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); font: inherit; font-weight: 600; font-size: .95rem; padding: 11px 18px; border: 0; border-radius: 999px; background: var(--navy); color: #fff; box-shadow: 0 8px 22px rgba(10, 34, 52, .28); cursor: pointer; }
+    @media (min-width: 981px) { .jump { display: none !important; } }
+    @media (max-width: 980px) { .tool .wrap { padding-bottom: 96px; } }
 
-    /* checker */
-    .checker { max-width: 820px; }
-    textarea.big { min-height: 190px; resize: vertical; font-family: "Caslon", Georgia, serif; font-size: 1rem; line-height: 1.55; }
-    .check-row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin: 12px 0 0; }
-    .check-row .f { width: 180px; }
-    .check-row .go { font: inherit; font-weight: 600; padding: 10px 20px; border-radius: 8px; border: 0; background: var(--navy); color: #fff; cursor: pointer; }
-    .results { margin-top: 24px; }
-    .results > p { max-width: 74ch; }
-    .result { border-top: 1px solid var(--line); padding: 16px 0; }
-    .result h3 { font-family: "Caslon", Georgia, serif; font-weight: 400; font-size: 1.25rem; color: var(--navy); margin: 6px 0 6px; }
-    .result p { margin: 0 0 8px; max-width: 72ch; }
-    .result .lbl { font-weight: 600; }
-    .result .quote { font-family: "Caslon", Georgia, serif; font-style: italic; color: var(--muted); border-left: 3px solid var(--line); padding-left: 10px; margin: 0 0 10px; }
-    .tagline { display: inline-block; font-size: .76rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; color: #fff; }
-    .tagline.void { background: var(--void); } .tagline.cap { background: var(--cap); } .tagline.ask { background: var(--ask); } .tagline.info { background: var(--info); }
-    .result .mk { font: inherit; font-size: .88rem; margin-top: 4px; padding: 6px 12px; border-radius: 8px; border: 1px solid #b9cbc4; background: #fbfdfc; cursor: pointer; }
+    /* ---------- checker ---------- */
+    .ck-input { max-width: 820px; }
+    .intro-note { color: var(--muted); font-size: .95rem; margin: 0 0 18px; max-width: 72ch; }
+    textarea.big { min-height: 200px; resize: vertical; font-family: "Caslon", Georgia, serif; font-size: 1rem; line-height: 1.6; background: #fff; }
+    .check-row { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: end; margin: 12px 0 0; }
+    .check-row .f { width: 190px; }
+    .check-row .go { font: inherit; font-weight: 600; padding: 10px 22px; border-radius: 7px; border: 0; background: var(--navy); color: #fff; cursor: pointer; margin-bottom: 21px; }
+    .check-row .linkbtn { margin-bottom: 30px; }
+    #ckOut { margin-top: 8px; }
+    .ck-sum { max-width: 72ch; }
+    .ck-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: start; margin-top: 18px; }
+    @media (max-width: 980px) { .ck-grid { grid-template-columns: 1fr; gap: 22px; } }
+    .marked-col { position: sticky; top: 16px; }
+    @media (max-width: 980px) { .marked-col { position: static; } }
+    .mk-h { font-family: "Public Sans", sans-serif; font-size: .88rem; font-weight: 600; color: var(--muted); margin: 0 0 8px; }
+    .marked { background: #fff; border: 1px solid #cfdcd6; border-radius: 3px; box-shadow: 0 12px 28px rgba(10, 34, 52, .08); padding: 22px 24px; font-family: "Caslon", Georgia, serif; font-size: 1rem; line-height: 1.8; max-height: calc(100vh - 80px); overflow: auto; }
+    @media (max-width: 980px) { .marked { max-height: 60vh; } }
+    .marked p { margin: 0 0 12px; } .marked p:last-child { margin: 0; }
+    mark.hl { color: inherit; padding: 1px 1px; border-radius: 2px; transition: background-color .3s ease; }
+    mark.hl.void { background: rgba(166, 61, 42, .12); box-shadow: inset 0 -2px 0 var(--void); }
+    mark.hl.cap { background: rgba(138, 90, 12, .12); box-shadow: inset 0 -2px 0 var(--cap); }
+    mark.hl.ask { background: rgba(31, 95, 139, .11); box-shadow: inset 0 -2px 0 var(--ask); }
+    mark.hl.info { background: rgba(63, 125, 112, .11); box-shadow: inset 0 -2px 0 var(--info); }
+    mark.hl.flash { background: rgba(242, 184, 75, .55); }
+    mark sup { font-family: "Public Sans", sans-serif; font-size: .68rem; font-weight: 700; margin-left: 2px; }
+    mark sup a { text-decoration: none; padding: 0 1px; }
+    .findings { list-style: none; margin: 0; padding: 0; }
+    .finding { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 0 10px; border-top: 1px solid var(--rule); padding: 16px 0 18px; }
+    .finding:first-child { border-top: 0; padding-top: 0; }
+    .f-num { font-family: "Caslon Display", "Caslon", Georgia, serif; font-size: 1.8rem; line-height: 1; color: var(--glass); }
+    .f-lvl { display: flex; align-items: center; gap: 6px; margin: 0 0 2px; font-size: .84rem; font-weight: 700; }
+    .finding.void .f-lvl { color: var(--void); } .finding.cap .f-lvl { color: var(--cap); } .finding.ask .f-lvl { color: var(--ask); } .finding.info .f-lvl { color: var(--info); }
+    .finding h3 { font-family: "Caslon", Georgia, serif; font-weight: 400; font-size: 1.25rem; color: var(--navy); margin: 0 0 8px; }
+    .finding p { margin: 0 0 8px; }
+    .finding .lbl { font-weight: 600; }
+    .finding .quote { font-family: "Caslon", Georgia, serif; font-style: italic; color: var(--muted); border-left: 3px solid var(--line); padding-left: 10px; }
+    @media (min-width: 981px) { .finding .quote { display: none; } }
+    .f-act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 10px; font-size: .88rem; }
+    .f-act .mk { font: inherit; padding: 6px 12px; border-radius: 7px; border: 1px solid #b4c7bf; background: var(--field); color: var(--ink); cursor: pointer; }
+    .f-act .mk:hover { border-color: var(--navy); }
 
-    .hidden { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { .c-toggle .chev, .doc ol li, mark.hl { transition: none; } }
 
     @media print {
       body.tool { background: #fff; }
+      .tool .wrap { max-width: none; padding: 0; }
       .tool .wrap > *:not(#builderPane):not(#checkerPane) { display: none !important; }
-      #builderPane .edit-col, #builderPane > .intro-note, .actions, .saved, .doc-wrap > h2, .check-row { display: none !important; }
+      #builderPane .edit-col, .steps, .review, .preview-col > h2, .actions, .saved, .back-terms, .staple, .mflag, .jump, .ck-input, .intro-note, .f-act { display: none !important; }
       .builder { display: block; }
-      .doc { box-shadow: none; border: 0; padding: 0; max-height: none; overflow: visible; }
+      .sheet-stack::before { display: none; }
+      .doc { box-shadow: none; border: 0; padding: 0; max-height: none; min-height: 0; overflow: visible; }
+      .doc ol li { cursor: auto; margin: 0 0 10px; padding: 0; }
+      .doc ol li.active { background: none; box-shadow: none; }
       .notes-sheet { display: block; break-before: page; font-size: 10.5pt; }
-      .notes-sheet h4 { font-family: "Caslon", Georgia, serif; font-size: 16pt; margin: 0 0 6pt; }
+      .notes-sheet h4 { font-family: "Caslon", Georgia, serif; font-size: 16pt; font-weight: 400; margin: 0 0 6pt; }
       .notes-sheet li { break-inside: avoid; }
+      .ck-grid { display: block; }
+      .marked-col { position: static; margin-bottom: 18pt; }
+      .marked { max-height: none; overflow: visible; box-shadow: none; }
+      .finding { break-inside: avoid; }
     }
   </style>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
@@ -139,9 +241,9 @@
   <main class="wrap">
     <a class="back" href="../../">← All projects</a>
     <h1>Lease Rider Builder</h1>
-    <p class="lede">For landlords and renters in New York. Turn the extra terms you've agreed on into clear lease language, see which ones New York law limits or won't enforce, and bring a clean draft to a lawyer. Clear terms protect both sides: fewer surprises, fewer disputes, and nothing in the lease that a court would throw out.</p>
+    <p class="lede">A rider is a page added to a lease to cover extra terms. This tool helps landlords and renters in New York write those terms in plain language, see which ones the law limits or won’t enforce, and bring a clean draft to a lawyer. Clear terms protect both sides.</p>
 
-    <div class="notice"><b>General information, not legal advice.</b> This drafts plain-language starting points and flags common New York rules. It doesn't know your whole lease or situation. Have a lawyer review any rider before anyone signs it. Built for market-rate residential leases; rent-stabilized apartments have extra rules. Everything you type stays on this device.</div>
+    <div class="notice"><b>General information, not legal advice.</b> This drafts plain-language starting points and flags common New York rules. It doesn’t know your whole lease or situation. Have a lawyer review any rider before anyone signs it. Built for market-rate residential leases; rent-stabilized apartments have extra rules. Everything you type stays on this device.</div>
 
     <div class="modes" role="tablist" aria-label="Choose a tool">
       <button type="button" role="tab" id="tabBuild" aria-controls="builderPane" aria-selected="true">Build a rider</button>
@@ -150,68 +252,96 @@
 
     <!-- ================= BUILDER ================= -->
     <section id="builderPane" role="tabpanel" aria-labelledby="tabBuild">
-      <p class="intro-note">Add the terms you've agreed on. Each one turns into a clause you can read right away, with any New York rules that affect it. The draft rider builds itself as you go.</p>
+      <ol class="steps">
+        <li><span class="n" aria-hidden="true">1</span><span><b>Fill in the basics.</b> Who the parties are, the apartment, and the rent.</span></li>
+        <li><span class="n" aria-hidden="true">2</span><span><b>Add the terms you’ve agreed on.</b> Each shows what each side gets and any New York rules that affect it.</span></li>
+        <li><span class="n" aria-hidden="true">3</span><span><b>Print the draft with its notes page</b> and have a lawyer review it before anyone signs.</span></li>
+      </ol>
+
       <div class="builder">
         <div class="edit-col">
-          <fieldset>
-            <legend>The basics</legend>
-            <div class="grid3">
-              <label class="f"><span>Landlord</span><input type="text" data-b="landlord" autocomplete="off"><small>Person or company</small></label>
-              <label class="f"><span>Tenant or tenants</span><input type="text" data-b="tenants" autocomplete="off"><small>Separate names with commas</small></label>
-              <label class="f"><span>Monthly rent</span><input type="number" min="0" step="1" inputmode="decimal" data-b="rent"><small>Used to check fees and deposits</small></label>
-              <label class="f full"><span>Apartment address</span><input type="text" data-b="address" autocomplete="off"></label>
-              <label class="f"><span>Lease starts</span><input type="date" data-b="start"></label>
-              <label class="f"><span>Lease ends</span><input type="date" data-b="end"></label>
-              <label class="f"><span>Where is it?</span><select data-b="city"><option value="nyc">New York City</option><option value="ny">Elsewhere in New York</option></select></label>
-              <label class="f"><span>Apartments in the building</span><select data-b="units"><option value="4+">Four or more</option><option value="3-">Three or fewer</option><option value="?">Not sure</option></select></label>
-              <label class="f"><span>Rent-stabilized?</span><select data-b="stab"><option value="no">No</option><option value="unsure">Not sure</option><option value="yes">Yes</option></select></label>
-            </div>
+          <section aria-labelledby="basicsH">
+            <h2 id="basicsH">The basics</h2>
+            <fieldset>
+              <legend>The parties</legend>
+              <div class="parties">
+                <label class="f"><span>Landlord</span><input type="text" data-b="landlord" autocomplete="off"><small>Person or company</small></label>
+                <span class="and" aria-hidden="true">and</span>
+                <label class="f"><span>Tenant or tenants</span><input type="text" data-b="tenants" autocomplete="off"><small>Separate names with commas</small></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>The apartment</legend>
+              <div class="grid3">
+                <label class="f full"><span>Address</span><input type="text" data-b="address" autocomplete="off"></label>
+                <label class="f"><span>Lease starts</span><input type="date" data-b="start"></label>
+                <label class="f"><span>Lease ends</span><input type="date" data-b="end"></label>
+                <label class="f"><span>Monthly rent ($)</span><input type="number" min="0" step="1" inputmode="decimal" data-b="rent"><small>Used to check fees and deposits</small></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>The building</legend>
+              <div class="grid3">
+                <label class="f"><span>Where is it?</span><select data-b="city"><option value="nyc">New York City</option><option value="ny">Elsewhere in New York</option></select></label>
+                <label class="f"><span>Apartments in the building</span><select data-b="units"><option value="4+">Four or more</option><option value="3-">Three or fewer</option><option value="?">Not sure</option></select></label>
+                <label class="f"><span>Rent-stabilized?</span><select data-b="stab"><option value="no">No</option><option value="unsure">Not sure</option><option value="yes">Yes</option></select></label>
+              </div>
+            </fieldset>
             <div class="stab hidden" id="stabNote"></div>
-          </fieldset>
+          </section>
 
-          <div class="adder" id="adder">
-            <h2>Add a term</h2>
-            <p class="small" style="margin:0">Pick what you've agreed on. You can add, reorder, and remove terms at any time.</p>
-            <div class="chips" id="chips"></div>
-          </div>
+          <section id="termsSec" class="hidden" aria-labelledby="termsH">
+            <h2 id="termsH">Your terms</h2>
+            <ol id="clauses"></ol>
+            <p class="undo hidden" id="undo" role="status"></p>
+          </section>
 
-          <div id="clauses"></div>
+          <section id="adder" aria-labelledby="adderH">
+            <h2 id="adderH">Add a term</h2>
+            <p class="small">Pick what you’ve agreed on. You can reorder or remove terms at any time.</p>
+            <div class="menu" id="menu"></div>
+          </section>
         </div>
 
         <div class="preview-col">
-          <div class="doc-wrap">
-            <h2>Your draft rider</h2>
+          <h2 id="draftH">Your draft rider</h2>
+          <div class="review" id="review" aria-live="polite"></div>
+          <div class="sheet-stack">
+            <svg class="staple" viewBox="0 0 50 12" aria-hidden="true" focusable="false"><rect x="1" y="3" width="48" height="6" rx="3" fill="#a9b4b8" stroke="#6f7c81" stroke-width="1"/><path d="M5 5.2h40" stroke="#e4eaec" stroke-width="1.2" stroke-linecap="round"/></svg>
             <div class="doc" id="doc" tabindex="0" role="region" aria-label="Draft rider"></div>
-            <div class="notes-sheet" id="notesSheet"></div>
-            <div class="actions">
-              <button type="button" class="primary" id="printBtn">Print or save as PDF</button>
-              <button type="button" id="wordBtn">Download for Word</button>
-              <button type="button" id="copyBtn">Copy text</button>
-              <button type="button" id="resetBtn">Start over</button>
-            </div>
-            <p class="saved" id="saved">Saved on this device as you type. Printing adds a page of notes for your lawyer.</p>
           </div>
+          <div class="notes-sheet" id="notesSheet"></div>
+          <div class="actions">
+            <button type="button" class="primary" id="printBtn">Print or save as PDF</button>
+            <button type="button" id="wordBtn">Download for Word</button>
+            <button type="button" id="copyBtn">Copy text</button>
+          </div>
+          <p class="saved">Saved on this device as you type. Printing adds a page of notes for your lawyer. <button type="button" class="linkbtn reset" id="resetBtn">Start over</button></p>
+          <p class="back-terms"><button type="button" class="linkbtn" id="backTerms">Back to your terms</button></p>
         </div>
       </div>
     </section>
 
     <!-- ================= CHECKER ================= -->
-    <section id="checkerPane" class="checker hidden" role="tabpanel" aria-labelledby="tabCheck">
-      <p class="intro-note">Paste a clause or a whole section of a lease. You'll get a plain-English reading and any New York rules that limit it or make it unenforceable. Works the same whether you wrote the lease or were handed it.</p>
-      <label class="f"><span>Lease text</span><textarea class="big" id="ckText" placeholder="Paste lease language here"></textarea></label>
-      <div class="check-row">
-        <label class="f"><span>Monthly rent (optional)</span><input type="number" min="0" step="1" inputmode="decimal" id="ckRent"><small>Lets it check fee math</small></label>
-        <button type="button" class="go" id="ckGo">Check it</button>
-        <button type="button" class="linkbtn" id="ckEx">Try an example</button>
-        <button type="button" class="linkbtn" id="ckClear">Clear</button>
+    <section id="checkerPane" class="hidden" role="tabpanel" aria-labelledby="tabCheck">
+      <div class="ck-input">
+        <p class="intro-note">Paste a clause or a whole section of a lease. You’ll get it back marked up, with a plain-English reading of each flagged part and the New York rules that limit it or make it unenforceable. Works the same whether you wrote the lease or were handed it.</p>
+        <label class="f"><span>Lease text</span><textarea class="big" id="ckText" placeholder="Paste lease language here"></textarea></label>
+        <div class="check-row">
+          <label class="f"><span>Monthly rent ($, optional)</span><input type="number" min="0" step="1" inputmode="decimal" id="ckRent"><small>Lets it check fee math</small></label>
+          <button type="button" class="go" id="ckGo">Check it</button>
+          <button type="button" class="linkbtn" id="ckEx">Try an example</button>
+          <button type="button" class="linkbtn" id="ckClear">Clear</button>
+        </div>
       </div>
-      <div class="results" id="ckOut" aria-live="polite"></div>
+      <div id="ckOut" aria-live="polite"></div>
     </section>
 
     <h2>Sources</h2>
     <ul class="sources" id="sourceList"></ul>
     <p class="updated">Rules last checked December 7, 2026.</p>
   </main>
+  <button type="button" class="jump hidden" id="jump">See the draft</button>
 
   <script>
   (() => {
@@ -227,6 +357,21 @@
     const fill = (v, alt = BLANK) => (v === undefined || v === null || String(v).trim() === '') ? alt : String(v).trim();
     const sentence = s => { const t = String(s || '').trim(); return t ? t.charAt(0).toUpperCase() + t.slice(1) : t; };
     const endDot = s => { const t = String(s || '').trim(); return !t ? t : /[.!?]$/.test(t) ? t : t + '.'; };
+    const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const wide = () => matchMedia('(min-width: 981px)').matches;
+    const RANK = { void: 0, cap: 1, ask: 2, info: 3 };
+
+    const ICON = {
+      void: '<circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15 15 5" stroke="currentColor" stroke-width="2"/>',
+      cap: '<circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.75a7.25 7.25 0 0 0 0 14.5z" fill="currentColor"/>',
+      ask: '<circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.8 8a2.3 2.3 0 1 1 3.2 2.1c-.6.3-1 .8-1 1.4v.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="14.3" r="1.1" fill="currentColor"/>',
+      info: '<circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="6.6" r="1.15" fill="currentColor"/><path d="M10 9.3v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+      ok: '<circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="2"/><path d="m6.6 10.2 2.3 2.3 4.6-4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+      plus: '<circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 6.4v7.2M6.4 10h7.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+      added: '<circle cx="10" cy="10" r="8.3" fill="currentColor"/><path d="m6.6 10.2 2.3 2.3 4.6-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+      chev: '<path d="m6 8 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+    };
+    const icon = (k, s = 16, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 20 20" width="${s}" height="${s}" aria-hidden="true" focusable="false">${ICON[k]}</svg>`;
 
     /* ---------- the law this tool cites ---------- */
     const NYS = (code, sec) => `https://www.nysenate.gov/legislation/laws/${code}/${sec}`;
@@ -270,6 +415,8 @@
     const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }, 250); };
     const rentNow = () => num(S.basics.rent);
     const uid = () => Math.random().toString(36).slice(2, 9);
+    const open = new Set(S.items.length === 1 ? [S.items[0].uid] : []);
+    let activeUid = null;
 
     /* ---------- the terms ---------- */
     // Each term: fields to fill, how it reads, the New York rules that touch it, and things to talk through.
@@ -277,6 +424,7 @@
       moveIn: {
         name: 'Move-in date and readiness',
         blurb: 'What happens if the apartment isn’t ready when the lease starts.',
+        sides: { L: "A firm cutoff if a renovation or a departing tenant runs late, instead of an open-ended dispute.", T: "No rent until the keys are handed over, and a way out with a full refund if the wait drags on." },
         fields: [
           { k: 'date', label: 'Move-in date', type: 'date', def: () => S.basics.start },
           { k: 'cancelAfter', label: 'Tenant can cancel after this many days of delay', type: 'number', def: 14 },
@@ -289,6 +437,7 @@
       repairs: {
         name: 'Work done before move-in',
         blurb: 'Specific repairs or upgrades the landlord will finish by a set date.',
+        sides: { L: "A written list sets exactly what was promised, so finished work is easy to show.", T: "Specific work on a set date, with a rent credit if it slips." },
         fields: [
           { k: 'items', label: 'The work, one item per line', type: 'textarea', def: '', hint: 'For example: replace the bathroom vanity' },
           { k: 'by', label: 'Finished by', type: 'date', def: () => S.basics.start },
@@ -314,6 +463,7 @@
       pets: {
         name: 'Pets',
         blurb: 'Which pets are allowed and on what terms.',
+        sides: { L: "Care rules and responsibility for damage, in writing.", T: "Written permission, so the pet can’t later be treated as a lease violation." },
         fields: [
           { k: 'pets', label: 'Allowed pets', type: 'text', def: '', hint: 'For example: one dog, about 40 pounds' },
           { k: 'monthly', label: 'Monthly pet charge ($, optional)', type: 'number', def: '' },
@@ -344,6 +494,7 @@
       parking: {
         name: 'Parking or storage',
         blurb: 'A parking space, storage unit, or other extra space.',
+        sides: { L: "The space ends with the lease and is used only for its purpose.", T: "The space and its price are set for the whole lease." },
         fields: [
           { k: 'what', label: 'The space', type: 'text', def: '', hint: 'For example: parking space 12 in the rear lot' },
           { k: 'charge', label: 'Monthly charge ($, blank if included)', type: 'number', def: '' },
@@ -360,6 +511,7 @@
       earlyEnd: {
         name: 'Ending the lease early',
         blurb: 'A set way for the tenant to leave before the lease ends.',
+        sides: { L: "Advance notice and a known fee, instead of chasing rent or re-renting on short notice.", T: "A set price for leaving early, instead of owing rent for the rest of the lease while the landlord looks for someone new." },
         fields: [
           { k: 'notice', label: 'Written notice required (days)', type: 'number', def: 60 },
           { k: 'feeType', label: 'Early-termination fee', type: 'select', def: 'none', opts: [['none', 'No fee'], ['fixed', 'A fixed amount'], ['months', 'A number of months of rent']] },
@@ -381,6 +533,7 @@
       renewal: {
         name: 'Option to renew',
         blurb: 'The tenant’s right to stay another term, with the rent set now.',
+        sides: { L: "A tenant likely to stay, and a known increase at renewal.", T: "The right to stay another term at a price known now." },
         fields: [
           { k: 'term', label: 'Renewal length (months)', type: 'number', def: 12 },
           { k: 'noticeBy', label: 'Tenant gives notice at least this many days before the lease ends', type: 'number', def: 60 },
@@ -405,6 +558,7 @@
       rentLate: {
         name: 'Rent due date and late fee',
         blurb: 'When rent is due, how it’s paid, and what happens if it’s late.',
+        sides: { L: "A clear due date and a late fee the law allows, so it will hold up if it’s ever needed.", T: "A grace period and a capped fee, known in advance." },
         fields: [
           { k: 'due', label: 'Rent due on day of month', type: 'number', def: 1 },
           { k: 'grace', label: 'Grace period (days)', type: 'number', def: 5 },
@@ -434,6 +588,7 @@
       deposit: {
         name: 'Security deposit',
         blurb: 'How much, how it’s held, and how it comes back.',
+        sides: { L: "A signed condition list makes damage easy to prove at move-out.", T: "A known amount and a firm deadline for getting it back, with an itemized list of anything kept." },
         fields: [
           { k: 'amount', label: 'Deposit ($)', type: 'number', def: '' },
           { k: 'bank', label: 'Held at (bank, optional)', type: 'text', def: '' },
@@ -458,6 +613,7 @@
       utilities: {
         name: 'Utilities',
         blurb: 'Who pays for what.',
+        sides: { L: "No confusion later over who owes which bill.", T: "The real monthly cost of the apartment, known up front." },
         fields: [
           { k: 'electric', label: 'Electricity', type: 'select', def: 'T', opts: [['T', 'Tenant pays'], ['L', 'Landlord pays'], ['NA', 'Not applicable']] },
           { k: 'gas', label: 'Cooking gas', type: 'select', def: 'T', opts: [['T', 'Tenant pays'], ['L', 'Landlord pays'], ['NA', 'Not applicable']] },
@@ -481,6 +637,7 @@
       sublet: {
         name: 'Subletting',
         blurb: 'Letting someone else live there for part of the lease.',
+        sides: { L: "A say in who lives there, and a set process for requests.", T: "A clear way to sublet, with a deadline for an answer." },
         fields: [
           { k: 'respond', label: 'Landlord answers a request within (days)', type: 'number', def: 30 },
           { k: 'conditions', label: 'Any conditions (optional)', type: 'text', def: '', hint: 'For example: subtenant passes the same screening' }
@@ -497,6 +654,7 @@
       guarantor: {
         name: 'Guarantor',
         blurb: 'Someone who promises to cover the rent if the tenant can’t.',
+        sides: { L: "Someone else stands behind the rent.", T: "Approval that might not happen otherwise, with a guarantee that has clear limits." },
         fields: [
           { k: 'name', label: 'Guarantor’s name', type: 'text', def: '' },
           { k: 'cap', label: 'Limit on the guarantee ($, optional)', type: 'number', def: '' },
@@ -509,6 +667,7 @@
       insurance: {
         name: 'Renter’s insurance',
         blurb: 'Requiring the tenant to carry coverage.',
+        sides: { L: "An insurer, not just the tenant, stands behind liability claims.", T: "Coverage for their own belongings and for accidents they’re responsible for." },
         fields: [
           { k: 'liability', label: 'Minimum liability coverage ($)', type: 'number', def: 100000 },
           { k: 'proof', label: 'Tenant shows proof before move-in and on request', type: 'check', def: true }
@@ -536,16 +695,20 @@
           return t;
         },
         warn: v => checkText(`${v.what || ''} ${v.ifNot || ''}`, rentNow()).filter(r => r.lvl !== 'info' || r.id === 'plain').map(r => ({ lvl: r.lvl, msg: `${r.title}: ${r.rule}`, law: r.law })),
-        talk: ['Is it specific enough that both sides would agree on whether it happened?', 'Is there a fair consequence if it doesn’t?']
+        talk: ['Is it specific enough that both sides would agree on whether it happened?', 'Is there a fair consequence if it doesn’t?', 'What does each side get from it? A promise with a clear benefit for both is easier to keep.']
       }
     };
-    const ORDER = ['moveIn', 'repairs', 'rentLate', 'deposit', 'pets', 'parking', 'utilities', 'earlyEnd', 'renewal', 'sublet', 'guarantor', 'insurance', 'custom'];
     function depositTotal() {
       let total = 0;
       S.items.forEach(it => { if (it.type === 'deposit') { total += num(it.v.amount) || 0; if (it.v.lastMonth) total += rentNow() || 0; } });
       return total;
     }
     const titleOf = it => it.type === 'custom' ? (String(it.v.title || '').trim() || 'Additional term') : T[it.type].name;
+    const GROUPS = [['Moving in', ['moveIn', 'repairs', 'deposit']], ['Money', ['rentLate', 'utilities', 'guarantor']], ['Living there', ['pets', 'parking', 'insurance']], ['Changes and endings', ['sublet', 'renewal', 'earlyEnd']], ['Anything else', ['custom']]];
+    const itemEl = u => document.querySelector(`#clauses [data-uid="${u}"]`);
+    const docLi = u => document.querySelector(`#doc li[data-uid="${u}"]`);
+    const warningsFor = it => { try { return T[it.type].warn(it.v) || []; } catch (e) { return []; } };
+    const worstOf = w => w.map(x => x.lvl).filter(l => l !== 'info').sort((a, b) => RANK[a] - RANK[b])[0] || null;
 
     /* ---------- the basics ---------- */
     document.querySelectorAll('[data-b]').forEach(el => {
@@ -563,28 +726,48 @@
         note.classList.remove('hidden');
       } else note.classList.add('hidden');
       $('adder').classList.toggle('hidden', stab === 'yes');
-      $('clauses').classList.toggle('hidden', stab === 'yes');
+      $('termsSec').classList.toggle('hidden', stab === 'yes' || !S.items.length);
       S.items.forEach(refreshItem);
       renderDoc();
     }
 
-    /* ---------- adding and editing terms ---------- */
-    function drawChips() {
-      $('chips').innerHTML = ORDER.map(t => {
-        const used = !T[t].multi && S.items.some(i => i.type === t);
-        return `<button type="button" data-add="${t}" ${used ? 'disabled aria-disabled="true"' : ''}>${used ? `${esc(T[t].name)} (added)` : esc(T[t].name)}</button>`;
-      }).join('');
+    /* ---------- the menu of terms ---------- */
+    function drawMenu() {
+      $('adderH').textContent = S.items.length ? 'Add another term' : 'Add a term';
+      $('menu').innerHTML = GROUPS.map(([g, ids]) => `<div class="group"><h3>${g}</h3><ul>${ids.map(t => {
+        const used = !T[t].multi && S.items.find(i => i.type === t);
+        return `<li><button type="button" class="term${used ? ' added' : ''}" data-add="${t}">${icon(used ? 'added' : 'plus', 20)}<span><b>${esc(T[t].name)}</b><small>${used ? 'Added. Select to go to it.' : esc(T[t].blurb)}</small></span></button></li>`;
+      }).join('')}</ul></div>`).join('');
     }
-    $('chips').addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (b && !b.disabled) addItem(b.dataset.add); });
-    function addItem(type, focus = true) {
+    $('menu').addEventListener('click', e => {
+      const b = e.target.closest('[data-add]'); if (!b) return;
+      const t = b.dataset.add; const used = !T[t].multi && S.items.find(i => i.type === t);
+      if (used) goTo(used.uid); else addItem(t);
+    });
+
+    /* ---------- your terms ---------- */
+    function addItem(type) {
       const v = {}; T[type].fields.forEach(f => { v[f.k] = typeof f.def === 'function' ? f.def() : f.def; });
       const it = { uid: uid(), type, v }; S.items.push(it); save();
-      drawItems(); renderDoc();
-      if (focus) {
-        const el = document.querySelector(`[data-uid="${it.uid}"]`);
-        if (el) { el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); const first = el.querySelector('input, select, textarea'); if (first) setTimeout(() => first.focus({ preventScroll: true }), 300); }
-      }
+      open.clear(); open.add(it.uid);
+      drawItems(); renderDoc(); setActive(it.uid);
+      const el = itemEl(it.uid);
+      if (el) { el.scrollIntoView({ behavior: RM() ? 'auto' : 'smooth', block: 'start' }); const first = el.querySelector('.c-body input, .c-body select, .c-body textarea'); if (first) setTimeout(() => first.focus({ preventScroll: true }), RM() ? 0 : 350); }
       return it;
+    }
+    function goTo(u) {
+      const el = itemEl(u); if (!el) return;
+      [...open].forEach(o => { if (o !== u) setOpen(o, false); });
+      setOpen(u, true); setActive(u);
+      el.scrollIntoView({ behavior: RM() ? 'auto' : 'smooth', block: 'start' });
+      el.querySelector('.c-toggle').focus({ preventScroll: true });
+    }
+    function setOpen(u, on) {
+      const el = itemEl(u); if (!el) return;
+      on ? open.add(u) : open.delete(u);
+      el.classList.toggle('open', on);
+      el.querySelector('.c-body').hidden = !on;
+      el.querySelector('.c-toggle').setAttribute('aria-expanded', String(on));
     }
     function fieldHTML(it, f) {
       const id = `f-${it.uid}-${f.k}`; const val = it.v[f.k];
@@ -598,94 +781,174 @@
       return `<label class="${wrapCls}${show}" data-fk="${f.k}"><span>${esc(f.label)}</span><input type="${t}" id="${id}" data-k="${f.k}" value="${esc(val)}" autocomplete="off">${hint}</label>`;
     }
     function drawItems() {
-      drawChips();
+      drawMenu();
+      $('termsSec').classList.toggle('hidden', !S.items.length || S.basics.stab === 'yes');
       $('clauses').innerHTML = S.items.map((it, i) => {
-        const t = T[it.type];
-        return `<section class="clause" data-uid="${it.uid}" aria-label="${esc(titleOf(it))}">
-          <div class="clause-head"><h3><span>${i + 1}.</span><span class="ttl" style="color:inherit;font-size:inherit;margin:0">${esc(titleOf(it))}</span></h3>
-            <div class="ctrl">
-              <button type="button" class="linkbtn" data-act="up" ${i === 0 ? 'disabled' : ''} aria-label="Move up: ${esc(titleOf(it))}">Move up</button>
-              <button type="button" class="linkbtn" data-act="down" ${i === S.items.length - 1 ? 'disabled' : ''} aria-label="Move down: ${esc(titleOf(it))}">Move down</button>
-              <button type="button" class="linkbtn" data-act="remove" aria-label="Remove: ${esc(titleOf(it))}">Remove</button>
-            </div></div>
-          <p class="blurb">${esc(t.blurb)}</p>
-          <div class="grid3">${t.fields.map(f => fieldHTML(it, f)).join('')}</div>
-          <div class="reads"><b>How it reads</b><span class="txt"></span></div>
-          <ul class="warns"></ul>
-          <details class="talk"><summary>Things to talk through</summary><ul>${t.talk.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>
-        </section>`;
+        const t = T[it.type]; const on = open.has(it.uid); const title = titleOf(it);
+        return `<li class="clause${on ? ' open' : ''}" data-uid="${it.uid}">
+          <div class="c-head">
+            <span class="c-num" aria-hidden="true">${i + 1}</span>
+            <div style="min-width:0">
+              <h3 class="c-h"><button type="button" class="c-toggle" aria-expanded="${on}" aria-controls="b-${it.uid}"><span class="vh">Term ${i + 1}: </span><span class="ttl">${esc(title)}</span>${icon('chev', 18, 'chev')}</button></h3>
+              <p class="c-sum"></p>
+            </div>
+            <span class="c-flags"></span>
+          </div>
+          <div class="c-body" id="b-${it.uid}"${on ? '' : ' hidden'}>
+            <p class="blurb">${esc(t.blurb)}</p>
+            <div class="grid3">${t.fields.map(f => fieldHTML(it, f)).join('')}</div>
+            <div class="reads"><b>How it reads</b><span class="txt"></span></div>
+            <ul class="warns"></ul>
+            ${t.sides ? `<div class="sides"><div><h4>What the landlord gets</h4><p>${esc(t.sides.L)}</p></div><div><h4>What the tenant gets</h4><p>${esc(t.sides.T)}</p></div></div>` : ''}
+            <details class="talk"><summary>Things to talk through</summary><ul>${t.talk.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>
+            <div class="c-ctrl">
+              <button type="button" class="linkbtn" data-act="up" ${i === 0 ? 'disabled' : ''} aria-label="Move up: ${esc(title)}">Move up</button>
+              <button type="button" class="linkbtn" data-act="down" ${i === S.items.length - 1 ? 'disabled' : ''} aria-label="Move down: ${esc(title)}">Move down</button>
+              <button type="button" class="linkbtn rm" data-act="remove" aria-label="Remove this term: ${esc(title)}">Remove this term</button>
+            </div>
+          </div>
+        </li>`;
       }).join('');
       S.items.forEach(refreshItem);
+      updateJump();
+    }
+    function refreshItem(it) {
+      const el = itemEl(it.uid); if (!el) return;
+      const text = T[it.type].text(it.v);
+      el.querySelector('.txt').textContent = text;
+      el.querySelector('.c-sum').textContent = text;
+      const w = warningsFor(it);
+      el.querySelector('.warns').innerHTML = w.map(x => `<li class="warn ${x.lvl}">${icon(x.lvl, 18)}<div><b>${LEVEL[x.lvl]}.</b> ${esc(x.msg)}${x.law && x.law.length ? cites(x.law) : ''}</div></li>`).join('');
+      const counts = {}; w.forEach(x => { if (x.lvl !== 'info') counts[x.lvl] = (counts[x.lvl] || 0) + 1; });
+      el.querySelector('.c-flags').innerHTML = ['void', 'cap', 'ask'].filter(l => counts[l]).map(l => `<span class="cf ${l}" title="${LEVEL[l]}">${icon(l, 16)}${counts[l] > 1 ? `<span aria-hidden="true">${counts[l]}</span>` : ''}<span class="vh">${LEVEL[l]}${counts[l] > 1 ? ` (${counts[l]})` : ''}</span></span>`).join('');
     }
     $('clauses').addEventListener('input', e => {
-      const sec = e.target.closest('.clause'); const k = e.target.dataset.k; if (!sec || !k) return;
-      const it = S.items.find(x => x.uid === sec.dataset.uid); if (!it) return;
+      const li = e.target.closest('.clause'); const k = e.target.dataset.k; if (!li || !k) return;
+      const it = S.items.find(x => x.uid === li.dataset.uid); if (!it) return;
       it.v[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
-      // show or hide fields that depend on this one
-      T[it.type].fields.forEach(f => { if (f.show) { const w = sec.querySelector(`[data-fk="${f.k}"]`); if (w) w.classList.toggle('hidden', !f.show(it.v)); } });
-      if (k === 'title') sec.querySelector('.ttl').textContent = titleOf(it);
+      T[it.type].fields.forEach(f => { if (f.show) { const w = li.querySelector(`[data-fk="${f.k}"]`); if (w) w.classList.toggle('hidden', !f.show(it.v)); } });
+      if (k === 'title') {
+        const t = titleOf(it); li.querySelector('.ttl').textContent = t;
+        const L = { up: 'Move up', down: 'Move down', remove: 'Remove this term' };
+        li.querySelectorAll('.c-ctrl [data-act]').forEach(b => b.setAttribute('aria-label', `${L[b.dataset.act]}: ${t}`));
+      }
       save(); refreshItem(it);
       // deposits affect pet warnings and the other way around
       S.items.forEach(o => { if (o !== it && (o.type === 'pets' || o.type === 'deposit')) refreshItem(o); });
       renderDoc();
     });
+    $('clauses').addEventListener('focusin', e => { const li = e.target.closest('.clause'); if (li) setActive(li.dataset.uid); });
     $('clauses').addEventListener('click', e => {
-      const b = e.target.closest('[data-act]'); if (!b) return;
-      const sec = b.closest('.clause'); const i = S.items.findIndex(x => x.uid === sec.dataset.uid); if (i < 0) return;
-      const act = b.dataset.act;
-      if (act === 'remove') { S.items.splice(i, 1); }
+      const li = e.target.closest('.clause'); if (!li) return;
+      const u = li.dataset.uid;
+      const act = e.target.closest('[data-act]');
+      if (act) { if (!act.disabled) control(u, act.dataset.act); return; }
+      if (e.target.closest('.c-toggle') || (e.target.closest('.c-head') && !e.target.closest('a, input, select, textarea'))) {
+        setOpen(u, !open.has(u)); setActive(u);
+        if (!e.target.closest('.c-toggle')) li.querySelector('.c-toggle').focus({ preventScroll: true });
+      }
+    });
+    let undoT = null, lastRemoved = null;
+    function control(u, act) {
+      const i = S.items.findIndex(x => x.uid === u); if (i < 0) return;
+      if (act === 'remove') {
+        lastRemoved = { it: S.items[i], i }; S.items.splice(i, 1); open.delete(u);
+        const title = titleOf(lastRemoved.it);
+        $('undo').innerHTML = `Removed “${esc(title)}.” <button type="button" class="linkbtn" id="undoBtn">Undo</button>`;
+        $('undo').classList.remove('hidden');
+        clearTimeout(undoT); undoT = setTimeout(() => { $('undo').classList.add('hidden'); lastRemoved = null; }, 12000);
+      }
       if (act === 'up' && i > 0) [S.items[i - 1], S.items[i]] = [S.items[i], S.items[i - 1]];
       if (act === 'down' && i < S.items.length - 1) [S.items[i + 1], S.items[i]] = [S.items[i], S.items[i + 1]];
       save(); drawItems(); renderDoc();
-      const again = act !== 'remove' && document.querySelector(`[data-uid="${sec.dataset.uid}"] [data-act="${act}"]`);
-      if (again && !again.disabled) again.focus(); else { const c = document.querySelector('#chips button:not([disabled])'); if (act === 'remove' && c) c.focus(); }
+      if (act === 'remove') { const b = $('undoBtn'); if (b && S.items.length) b.focus(); else { const m = document.querySelector('#menu .term'); if (m) m.focus(); } return; }
+      const again = itemEl(u) && itemEl(u).querySelector(`[data-act="${act}"]`);
+      if (again && !again.disabled) again.focus(); else if (itemEl(u)) itemEl(u).querySelector('.c-toggle').focus();
+    }
+    $('undo').addEventListener('click', e => {
+      if (!e.target.closest('#undoBtn') || !lastRemoved) return;
+      S.items.splice(Math.min(lastRemoved.i, S.items.length), 0, lastRemoved.it);
+      const u = lastRemoved.it.uid; lastRemoved = null; clearTimeout(undoT);
+      $('undo').classList.add('hidden'); $('undo').textContent = '';
+      open.add(u); save(); drawItems(); renderDoc(); goTo(u);
     });
-    function warningsFor(it) {
-      try { return T[it.type].warn(it.v) || []; } catch (e) { return []; }
-    }
-    function refreshItem(it) {
-      const sec = document.querySelector(`[data-uid="${it.uid}"]`); if (!sec) return;
-      sec.querySelector('.txt').textContent = T[it.type].text(it.v);
-      const w = warningsFor(it);
-      sec.querySelector('.warns').innerHTML = w.map(x => `<li class="warn ${x.lvl}"><span class="pill">${LEVEL[x.lvl]}</span>${esc(x.msg)}${x.law && x.law.length ? cites(x.law) : ''}</li>`).join('');
-    }
 
     /* ---------- the rider document ---------- */
     const tenantNames = () => String(S.basics.tenants || '').split(/,|\band\b|&/).map(s => s.trim()).filter(Boolean);
+    const signers = () => [['Landlord', S.basics.landlord], ...(tenantNames().length ? tenantNames() : ['']).map(n => ['Tenant', n])];
     function docParts() {
       const b = S.basics;
       const term = b.start || b.end ? `${fill(dlong(b.start))} to ${fill(dlong(b.end))}` : BLANK;
       return {
-        parties: [['Apartment', fill(b.address)], ['Landlord', fill(b.landlord)], ['Tenant', fill(tenantNames().join(', '))], ['Lease term', term], ['Monthly rent', num(b.rent) ? money(num(b.rent)) : BLANK]],
+        parties: [['Apartment', fill(b.address)], ['Landlord', fill(b.landlord)], [tenantNames().length > 1 ? 'Tenants' : 'Tenant', fill(tenantNames().join(', '))], ['Lease term', term], ['Monthly rent', num(b.rent) ? money(num(b.rent)) : BLANK]],
         lead: 'This rider is part of the lease for the apartment named above. If this rider and the lease conflict, this rider controls. Everything else in the lease stays the same.',
-        clauses: S.items.map(it => ({ title: titleOf(it), text: T[it.type].text(it.v) }))
+        clauses: S.items.map(it => ({ uid: it.uid, title: titleOf(it), text: T[it.type].text(it.v), worst: worstOf(warningsFor(it)) }))
       };
     }
-    function renderDoc() {
-      if (S.basics.stab === 'yes') { $('doc').innerHTML = '<p class="empty">The builder is off for rent-stabilized apartments.</p>'; $('notesSheet').innerHTML = ''; return; }
-      const p = docParts();
-      const signers = [['Landlord', S.basics.landlord], ...(tenantNames().length ? tenantNames() : ['']).map(n => ['Tenant', n])];
-      $('doc').innerHTML = `<p class="draftline">Draft for attorney review. Not signed.</p>
-        <h3 class="doc-title">Rider to Lease</h3>
-        <p class="parties">${p.parties.map(([k, v]) => `<b>${k}:</b> ${esc(v)}`).join('<br>')}</p>
-        <p class="lead">${esc(p.lead)}</p>
-        ${p.clauses.length ? `<ol>${p.clauses.map(c => `<li><b>${esc(c.title)}.</b> ${esc(c.text)}</li>`).join('')}</ol>` : '<p class="empty">Add a term and it will appear here.</p>'}
-        <div class="sigs">${signers.map(([role, n]) => `<div class="sig">${n ? esc(n) : '&nbsp;'}<span>${role}, signature and date</span></div>`).join('')}</div>`;
-      // notes for the lawyer (printed on a separate page)
+    function notesHTML() {
       const notes = S.items.map((it, i) => {
         const w = warningsFor(it);
         return `<li><b>${i + 1}. ${esc(titleOf(it))}</b>${w.length ? `<ul>${w.map(x => `<li>${LEVEL[x.lvl]}: ${esc(x.msg)}${x.law ? ` (${x.law.map(k => esc(LAW[k][0])).join('; ')})` : ''}</li>`).join('')}</ul>` : ''}<p style="margin:4px 0 0">To talk through: ${esc(T[it.type].talk.join(' '))}</p></li>`;
       }).join('');
-      $('notesSheet').innerHTML = `<h4>Notes for the lawyer reviewing this rider</h4><p>Drafted with the Lease Rider Builder as a plain-language starting point. These notes list New York rules the tool flagged for each term. They are general information, not legal advice, and may not cover everything that applies.</p><ul class="nlist">${notes}</ul>`;
+      return `<h4>Notes for the lawyer reviewing this rider</h4><p>Drafted with the Lease Rider Builder as a plain-language starting point. These notes list New York rules the tool flagged for each term. They are general information, not legal advice, and may not cover everything that applies.</p><ul class="nlist">${notes}</ul>`;
     }
+    function renderDoc() {
+      renderReview();
+      if (S.basics.stab === 'yes') { $('doc').innerHTML = '<p class="empty">The builder is off for rent-stabilized apartments.</p>'; $('notesSheet').innerHTML = ''; updateJump(); return; }
+      const p = docParts();
+      $('doc').innerHTML = `<p class="draftline">Draft for attorney review. Not signed.</p>
+        <h3 class="doc-title">Rider to Lease</h3>
+        <dl class="parties-list">${p.parties.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+        <p class="lead">${esc(p.lead)}</p>
+        ${p.clauses.length ? `<ol>${p.clauses.map(c => `<li data-uid="${c.uid}"${c.uid === activeUid ? ' class="active"' : ''}>${c.worst ? `<span class="mflag ${c.worst}" title="${LEVEL[c.worst]}">${icon(c.worst, 16)}<span class="vh">Flagged: ${LEVEL[c.worst]}.</span></span>` : ''}<b>${esc(c.title)}.</b> ${esc(c.text)}</li>`).join('')}</ol>` : '<p class="empty">Add a term and it will appear here.</p>'}
+        <div class="sigs">${signers().map(([role, n]) => `<div class="sig">${n ? esc(n) : '&nbsp;'}<span>${role}, signature and date</span></div>`).join('')}</div>`;
+      $('notesSheet').innerHTML = notesHTML();
+      updateJump();
+    }
+    const rvIdx = {};
+    function renderReview() {
+      const el = $('review');
+      if (!S.items.length || S.basics.stab === 'yes') { el.innerHTML = ''; return; }
+      const by = { void: [], cap: [], ask: [] };
+      S.items.forEach(it => { const lv = new Set(warningsFor(it).map(w => w.lvl)); ['void', 'cap', 'ask'].forEach(l => { if (lv.has(l)) by[l].push(it.uid); }); });
+      const phr = { void: n => `${n} won’t hold up as written`, cap: n => `${n} limited by law`, ask: n => `${n} to ask a lawyer about` };
+      const parts = ['void', 'cap', 'ask'].filter(l => by[l].length).map(l => `<button type="button" class="rv ${l}" data-l="${l}" data-uids="${by[l].join(' ')}">${icon(l, 16)}<span>${phr[l](by[l].length)}</span></button>`);
+      el.innerHTML = parts.length ? `<span class="lbl">Flagged terms:</span>${parts.join('')}` : `<span class="rv ok">${icon('ok', 16)}<span>Nothing flagged. A lawyer should still read it before anyone signs.</span></span>`;
+    }
+    $('review').addEventListener('click', e => {
+      const b = e.target.closest('[data-uids]'); if (!b) return;
+      const list = b.dataset.uids.split(' '); const l = b.dataset.l;
+      rvIdx[l] = ((rvIdx[l] ?? -1) + 1) % list.length;
+      goTo(list[rvIdx[l]]);
+    });
+    function setActive(u) {
+      activeUid = u;
+      document.querySelectorAll('#doc li[data-uid]').forEach(li => li.classList.toggle('active', li.dataset.uid === u));
+      const li = docLi(u); const d = $('doc');
+      if (li && wide() && d.scrollHeight > d.clientHeight) {
+        const top = li.offsetTop, bottom = top + li.offsetHeight;
+        if (top < d.scrollTop + 10 || bottom > d.scrollTop + d.clientHeight - 10) d.scrollTo({ top: Math.max(0, top - 40), behavior: RM() ? 'auto' : 'smooth' });
+      }
+    }
+    $('doc').addEventListener('click', e => { const li = e.target.closest('li[data-uid]'); if (li) goTo(li.dataset.uid); });
+
     function plainText() {
       const p = docParts(); const lines = ['RIDER TO LEASE', 'Draft for attorney review. Not signed.', ''];
       p.parties.forEach(([k, v]) => lines.push(`${k}: ${v}`));
       lines.push('', p.lead, '');
       p.clauses.forEach((c, i) => { lines.push(`${i + 1}. ${c.title}. ${c.text}`, ''); });
-      lines.push('', `Landlord: ${S.basics.landlord || BLANK}   Signature and date: ____________________`);
-      (tenantNames().length ? tenantNames() : ['']).forEach(n => lines.push(`Tenant: ${n || BLANK}   Signature and date: ____________________`));
+      lines.push('');
+      signers().forEach(([r, n]) => lines.push(`${r}: ${n || BLANK}   Signature and date: ____________________`));
       return lines.join('\n');
+    }
+    function exportHTML() {
+      const p = docParts();
+      return `<html><head><meta charset="utf-8"><title>Rider to Lease</title><style>body{font-family:'Times New Roman',serif;font-size:12pt;line-height:1.45}h1{text-align:center;font-size:16pt;font-weight:normal}p,li{margin:0 0 8pt}.draft{color:#a63d2a;font-size:10pt}table.sig{margin-top:28pt;width:100%}table.sig td{padding:26pt 12pt 0 0;border-top:1px solid #000;font-size:10pt;vertical-align:top;width:50%}.notes{page-break-before:always;font-size:10.5pt}.nlist{list-style:none;padding:0}</style></head><body>
+        <p class="draft">Draft for attorney review. Not signed.</p><h1>Rider to Lease</h1>
+        <p>${p.parties.map(([k, v]) => `<b>${k}:</b> ${esc(v)}`).join('<br>')}</p><p>${esc(p.lead)}</p>
+        <ol>${p.clauses.map(c => `<li><b>${esc(c.title)}.</b> ${esc(c.text)}</li>`).join('')}</ol>
+        <table class="sig">${signers().map(([r, n]) => `<tr><td>${n ? esc(n) : '&nbsp;'}<br>${r}, signature and date</td></tr>`).join('')}</table>
+        <div class="notes">${notesHTML()}</div></body></html>`;
     }
     $('printBtn').addEventListener('click', () => window.print());
     $('copyBtn').addEventListener('click', async () => {
@@ -694,8 +957,7 @@
       setTimeout(() => { b.textContent = 'Copy text'; }, 1800);
     });
     $('wordBtn').addEventListener('click', () => {
-      const html = `<html><head><meta charset="utf-8"><title>Rider to Lease</title><style>body{font-family:'Times New Roman',serif;font-size:12pt;line-height:1.45}h1{text-align:center;font-size:16pt}p,li{margin:0 0 8pt}.draft{color:#a63d2a;font-size:10pt}table{margin-top:28pt;width:100%}td{padding:22pt 12pt 0 0;border-top:1px solid #000;font-size:10pt;vertical-align:top;width:50%}.notes{page-break-before:always;font-size:10.5pt}</style></head><body>${$('doc').innerHTML.replace(/<h3 class="doc-title">/g, '<h1>').replace(/<\/h3>/g, '</h1>').replace('class="draftline"', 'class="draft"').replace(/<div class="sigs">[\s\S]*<\/div>\s*$/, '')}<table><tr>${[['Landlord', S.basics.landlord], ...(tenantNames().length ? tenantNames() : ['']).map(n => ['Tenant', n])].map(([r, n]) => `<td>${n ? esc(n) : '&nbsp;'}<br>${r}, signature and date</td>`).join('</tr><tr>')}</tr></table><div class="notes">${$('notesSheet').innerHTML}</div></body></html>`;
-      const blob = new Blob(['﻿', html], { type: 'application/msword' });
+      const blob = new Blob(['﻿', exportHTML()], { type: 'application/msword' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Lease rider (draft).doc'; a.textContent = 'Download'; a.hidden = true;
       document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
     });
@@ -703,10 +965,25 @@
     $('resetBtn').addEventListener('click', () => {
       const b = $('resetBtn');
       if (!resetArmed) { resetArmed = true; b.textContent = 'Tap again to erase everything'; setTimeout(() => { resetArmed = false; b.textContent = 'Start over'; }, 3500); return; }
-      S = fresh(); try { localStorage.removeItem(KEY); } catch (e) {}
+      S = fresh(); open.clear(); activeUid = null; try { localStorage.removeItem(KEY); } catch (e) {}
       document.querySelectorAll('[data-b]').forEach(el => { el.value = S.basics[el.dataset.b] ?? ''; });
+      $('undo').classList.add('hidden'); lastRemoved = null;
       resetArmed = false; b.textContent = 'Start over'; drawItems(); basicsChanged();
+      document.querySelector('[data-b=landlord]').focus();
     });
+
+    /* ---------- phone: jump to the draft ---------- */
+    let docVisible = false;
+    function updateJump() {
+      const n = S.items.length;
+      const show = S.mode === 'build' && n > 0 && S.basics.stab !== 'yes' && !docVisible && !wide();
+      $('jump').classList.toggle('hidden', !show);
+      $('jump').textContent = `See the draft (${n} ${n === 1 ? 'term' : 'terms'})`;
+    }
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { docVisible = es[0].isIntersecting; updateJump(); }).observe($('doc'));
+    $('backTerms').addEventListener('click', () => { const t = S.items.length ? $('termsSec') : $('adder'); t.scrollIntoView({ behavior: RM() ? 'auto' : 'smooth', block: 'start' }); const f = t.querySelector('button'); if (f) f.focus({ preventScroll: true }); });
+    $('jump').addEventListener('click', () => { $('draftH').scrollIntoView({ behavior: RM() ? 'auto' : 'smooth', block: 'start' }); $('doc').focus({ preventScroll: true }); });
+    addEventListener('resize', updateJump);
 
     /* ---------- the clause checker ---------- */
     const WORDNUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, 'one and a half': 1.5 };
@@ -761,9 +1038,9 @@
       { id: 'negligence', re: /not (be )?(liable|responsible) for (any )?(injur|damage|loss)|hold (the )?(landlord|owner) harmless|releases? (the )?(landlord|owner)|indemnify (and hold harmless )?(the )?(landlord|owner)/, title: 'Limits on the landlord’s liability', law: ['negligence', 'ag'],
         plain: 'Tries to keep the landlord from being responsible for injuries or damage.',
         eval: () => ({ lvl: 'void', rule: 'New York doesn’t allow lease clauses that exempt a landlord from liability for injuries or damage caused by the landlord’s own negligence. Clauses covering damage the tenant causes are a different matter.' }) },
-      { id: 'jury', re: /jury/, title: 'Jury trial waiver', law: ['jury', 'ag'],
+      { id: 'jury', re: /\bjury\b/, title: 'Jury trial waiver', law: ['jury', 'ag'],
         plain: 'Gives up the right to a jury if there’s a lawsuit.',
-        eval: t => ({ lvl: /waive/.test(t) ? 'cap' : 'info', rule: 'New York doesn’t allow a lease to waive the tenant’s right to a jury in lawsuits for personal injury or property damage. Waivers for other kinds of disputes are treated differently, so ask a lawyer.' }) },
+        eval: t => ({ lvl: /waive[^.]{0,60}\bjury\b|\bjury\b[^.]{0,60}waive/.test(t) ? 'cap' : 'info', rule: 'New York doesn’t allow a lease to waive the tenant’s right to a jury in lawsuits for personal injury or property damage. Waivers for other kinds of disputes are treated differently, so ask a lawyer.' }) },
       { id: 'occupancy', re: /occupied (only|solely) by|(only|solely) (by )?(the )?(tenants?|persons?) (named|listed)|no (other )?(occupants|roommates)|no one other than/, title: 'Who can live there', law: ['occ', 'ag'],
         plain: 'Limits who may live in the apartment.',
         eval: () => ({ lvl: 'void', rule: 'A New York lease can’t stop a tenant from living with immediate family, plus one additional occupant and that person’s dependent children. Landlords can still limit the total number of people to meet overcrowding standards.' }) },
@@ -799,7 +1076,7 @@
       for (const c of CHECKS) {
         if (!c.re.test(t)) continue;
         const r = c.eval(t, rent);
-        out.push({ id: c.id, title: c.title, plain: c.plain, rule: r.rule, lvl: r.lvl, law: c.law, build: c.build, quote: quoteOf(raw, c.re) });
+        out.push({ id: c.id, title: c.title, plain: c.plain, rule: r.rule, lvl: r.lvl, law: c.law, build: c.build, re: c.re, quote: quoteOf(raw, c.re) });
       }
       // plain-language check
       const words = t.split(/\s+/).filter(Boolean).length;
@@ -809,40 +1086,76 @@
       const rank = { void: 0, cap: 1, ask: 2, info: 3 };
       return out.sort((a, b) => rank[a.lvl] - rank[b.lvl]);
     }
-    function runCheck() {
-      const raw = $('ckText').value; const rent = num($('ckRent').value);
-      S.ckText = raw; S.ckRent = $('ckRent').value; save();
-      if (!raw.trim()) { $('ckOut').innerHTML = '<p class="small">Paste some lease language above, then choose Check it.</p>'; return; }
-      const res = checkText(raw, rent);
-      const counts = ['void', 'cap'].map(l => res.filter(r => r.lvl === l).length);
-      const head = res.length
-        ? `<p>${res.length === 1 ? 'One thing' : `${res.length} things`} to look at${counts[0] ? `, including ${counts[0]} term${counts[0] === 1 ? '' : 's'} New York won’t enforce as written` : ''}. These notes are general information about New York law, not advice about your lease.</p>`
-        : '<p>Nothing here matched the rules this tool knows about. That doesn’t mean the clause is fine; it only checks common New York issues. A lawyer can review the rest.</p>';
-      $('ckOut').innerHTML = '<h2>What it found</h2>' + head + res.map(r => `<div class="result">
-          <span class="tagline ${r.lvl}">${LEVEL[r.lvl]}</span>
+    function markUp(raw, res) {
+      const items = res.map((r, i) => ({ n: i + 1, r })).filter(x => x.r.re);
+      const has = new Set();
+      const html = String(raw).split(/\n\s*\n/).map(p => p.replace(/\s+/g, ' ').trim()).filter(Boolean).map(p => {
+        const sents = p.replace(/([.;])\s+(?=[A-Z(“"])/g, '$1\u0001').split('\u0001');
+        return `<p>${sents.map(s => {
+          const norm = ' ' + s.toLowerCase().replace(/[’‘]/g, "'") + ' ';
+          const hits = items.filter(x => x.r.re.test(norm));
+          if (!hits.length) return esc(s);
+          hits.forEach(h => has.add(h.n));
+          const worst = hits.map(h => h.r.lvl).sort((a, b) => RANK[a] - RANK[b])[0];
+          return `<mark class="hl ${worst}" data-f="${hits.map(h => h.n).join(' ')}">${esc(s)}${hits.map(h => `<sup><a href="#ck-f${h.n}" aria-label="See finding ${h.n}">${h.n}</a></sup>`).join('')}</mark>`;
+        }).join(' ')}</p>`;
+      }).join('');
+      return { html, has };
+    }
+    function findingHTML(r, n, inText) {
+      return `<li class="finding ${r.lvl}" id="ck-f${n}" tabindex="-1">
+        <span class="f-num" aria-hidden="true">${n}</span>
+        <div>
+          <p class="f-lvl">${icon(r.lvl, 16)}<span>${LEVEL[r.lvl]}</span></p>
           <h3>${esc(r.title)}</h3>
           ${r.quote ? `<p class="quote">${esc(r.quote)}</p>` : ''}
           <p><span class="lbl">In plain English:</span> ${esc(r.plain)}</p>
           <p><span class="lbl">New York law:</span> ${esc(r.rule)}</p>
           ${cites(r.law)}
-          ${r.build && S.basics.stab !== 'yes' ? `<button type="button" class="mk" data-build="${r.build}">Write a clear version in the builder</button>` : ''}
-        </div>`).join('');
+          ${inText || (r.build && S.basics.stab !== 'yes') ? `<div class="f-act">${inText ? `<button type="button" class="linkbtn" data-show="${n}">Show in your text</button>` : ''}${r.build && S.basics.stab !== 'yes' ? `<button type="button" class="mk" data-build="${r.build}">Write a clear version in the builder</button>` : ''}</div>` : ''}
+        </div>
+      </li>`;
+    }
+    function runCheck() {
+      const raw = $('ckText').value; const rent = num($('ckRent').value);
+      S.ckText = raw; S.ckRent = $('ckRent').value; save();
+      if (!raw.trim()) { $('ckOut').innerHTML = '<p class="small">Paste some lease language above, then choose Check it.</p>'; return; }
+      const res = checkText(raw, rent);
+      const nVoid = res.filter(r => r.lvl === 'void').length;
+      if (!res.length) { $('ckOut').innerHTML = '<h2>What it found</h2><p class="ck-sum">Nothing here matched the rules this tool knows about. That doesn’t mean the clause is fine; it only checks common New York issues. A lawyer can review the rest.</p>'; return; }
+      const m = markUp(raw, res);
+      $('ckOut').innerHTML = `<h2>What it found</h2>
+        <p class="ck-sum">${res.length === 1 ? 'One thing' : `${res.length} things`} to look at${nVoid ? `, including ${nVoid} term${nVoid === 1 ? '' : 's'} New York won’t enforce as written` : ''}. These notes are general information about New York law, not advice about your lease.</p>
+        <div class="ck-grid">
+          <div class="marked-col"><h3 class="mk-h">Your text, marked up</h3><div class="marked" id="marked" tabindex="0" role="region" aria-label="Your text, marked up">${m.html}</div></div>
+          <ol class="findings">${res.map((r, i) => findingHTML(r, i + 1, m.has.has(i + 1))).join('')}</ol>
+        </div>`;
     }
     $('ckGo').addEventListener('click', runCheck);
     $('ckText').addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') runCheck(); });
     $('ckClear').addEventListener('click', () => { $('ckText').value = ''; $('ckOut').innerHTML = ''; S.ckText = ''; save(); $('ckText').focus(); });
     $('ckEx').addEventListener('click', () => {
-      $('ckText').value = 'Tenant shall pay a late charge of $100 if rent is not received by the 3rd day of the month. Tenant shall deposit two months’ rent as security and shall also pay last month’s rent in advance. A non-refundable move-in fee of $250 is due at lease signing. Tenant accepts the premises as is and waives any claim regarding their condition. Landlord shall not be liable for any injury or damage to persons or property in or about the premises. Tenant waives trial by jury in any action arising out of this lease. Tenant shall pay Landlord’s attorneys’ fees in any proceeding to enforce this lease. The premises shall be occupied only by the Tenant named herein, and Tenant shall not sublet the premises. If Tenant vacates early, Tenant remains liable for the balance of the rent for the remainder of the term.';
+      $('ckText').value = 'Tenant shall pay a late charge of $100 if rent is not received by the 3rd day of the month. Tenant shall deposit two months’ rent as security and shall also pay last month’s rent in advance. A non-refundable move-in fee of $250 is due at lease signing.\n\nTenant accepts the premises as is and waives any claim regarding their condition. Landlord shall not be liable for any injury or damage to persons or property in or about the premises. Tenant waives trial by jury in any action arising out of this lease. Tenant shall pay Landlord’s attorneys’ fees in any proceeding to enforce this lease.\n\nThe premises shall be occupied only by the Tenant named herein, and Tenant shall not sublet the premises. If Tenant vacates early, Tenant remains liable for the balance of the rent for the remainder of the term.';
       $('ckRent').value = $('ckRent').value || '2400';
-      runCheck(); $('ckOut').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      runCheck(); $('ckOut').scrollIntoView({ behavior: RM() ? 'auto' : 'smooth', block: 'start' });
     });
     $('ckOut').addEventListener('click', e => {
+      const sh = e.target.closest('[data-show]');
+      if (sh) {
+        const mk = document.querySelector(`#marked mark[data-f~="${sh.dataset.show}"]`); if (!mk) return;
+        const box = $('marked');
+        if (wide() && box.scrollHeight > box.clientHeight) box.scrollTo({ top: Math.max(0, mk.offsetTop - box.offsetTop - 60), behavior: RM() ? 'auto' : 'smooth' });
+        else mk.scrollIntoView({ behavior: RM() ? 'auto' : 'smooth', block: 'center' });
+        mk.classList.add('flash'); setTimeout(() => mk.classList.remove('flash'), 1400);
+        return;
+      }
+      const sup = e.target.closest('mark sup a');
+      if (sup) { e.preventDefault(); const f = document.querySelector(sup.getAttribute('href')); if (f) { f.scrollIntoView({ behavior: RM() ? 'auto' : 'smooth', block: 'start' }); f.focus({ preventScroll: true }); } return; }
       const b = e.target.closest('[data-build]'); if (!b) return;
       const type = b.dataset.build;
       setMode('build');
       const existing = !T[type].multi && S.items.find(i => i.type === type);
-      if (existing) { const el = document.querySelector(`[data-uid="${existing.uid}"]`); if (el) el.scrollIntoView({ block: 'start' }); }
-      else addItem(type);
+      if (existing) goTo(existing.uid); else addItem(type);
     });
 
     /* ---------- modes ---------- */
@@ -853,6 +1166,7 @@
       $('tabBuild').tabIndex = m === 'build' ? 0 : -1; $('tabCheck').tabIndex = m === 'check' ? 0 : -1;
       $('builderPane').classList.toggle('hidden', m !== 'build');
       $('checkerPane').classList.toggle('hidden', m !== 'check');
+      updateJump();
     }
     $('tabBuild').addEventListener('click', () => setMode('build'));
     $('tabCheck').addEventListener('click', () => setMode('check'));
