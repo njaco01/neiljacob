@@ -19,7 +19,11 @@ This is Neil's personal site: a hub for small side projects that run in the brow
   GeoSearch (falls back to BIN if the lot has nothing). No key needed; APP_TOKEN in the script is optional (Socrata app tokens are
   public). Socrata is slow and throws 503s, so queries run 3 at a time with retries and cache 15 minutes in sessionStorage.
   It shows building-level records only: no respondent, marshal, or tenant names, and no apartment numbers for evictions.
-  Shareable links: ?bbl=&bin=&a=&boro=&hood=&zip=.
+  Floors, apartments, and year built come from MapPLUTO through NYC Planning's public Carto SQL API
+  (planninglabs.carto.com, table dcp_mappluto); the facade drawing uses that floor count and drops impossible floors.
+  The heat panel uses Open-Meteo (credit is in Sources) plus New York time. The apartment box filters violations and
+  fetches that apartment's complaints on demand. Recently viewed buildings live in localStorage (kyb-recent) only.
+  Shareable links: ?bbl=&bin=&a=&boro=&hood=&zip=&lat=&lon=.
 - Use RELATIVE links only (`projects/x/`, `../../styles.css`), never ones starting with `/`.
   The site is currently served from a subpath (njaco01.github.io/neiljacob/) and will later move
   to a custom domain at the root; relative links work in both places.
