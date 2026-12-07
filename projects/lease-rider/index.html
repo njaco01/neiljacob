@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lease Rider Builder · Neil Jacob</title>
+  <meta name="description" content="Put extra lease terms into clear writing both sides can read, check clauses against New York rules, and take the draft to a lawyer.">
+  <link rel="stylesheet" href="../../styles.css?v=20261207c">
+  <link rel="stylesheet" href="../law-tools.css?v=20261207c">
+  <style>
+    :root { --void: #a63d2a; --cap: #8a5a0c; --ask: #1f5f8b; --info: #3f7d70; --paper2: #fff; }
+    .tool .wrap { max-width: 1120px; }
+    .tool .lede, .notice, .intro-note { max-width: 74ch; }
+    .linkbtn { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible { outline: 2px solid #f2b84b; outline-offset: 2px; }
+
+    /* mode switch */
+    .modes { display: inline-flex; border: 1px solid #b9cbc4; border-radius: 10px; overflow: hidden; margin: 6px 0 22px; background: #fbfdfc; }
+    .modes button { font: inherit; font-weight: 600; padding: 10px 18px; border: 0; background: none; color: var(--ink); cursor: pointer; }
+    .modes button[aria-selected=true] { background: var(--navy); color: #fff; }
+    .intro-note { color: var(--muted); font-size: .95rem; margin: -8px 0 20px; }
+
+    /* builder layout */
+    .builder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 440px); gap: 36px; align-items: start; }
+    .preview-col { position: sticky; top: 14px; }
+    @media (max-width: 980px) { .builder { grid-template-columns: 1fr; } .preview-col { position: static; } }
+
+    fieldset { border: 0; padding: 0; margin: 0 0 8px; min-width: 0; }
+    legend { font-family: "Caslon", Georgia, serif; font-size: 1.35rem; color: var(--navy); padding: 0; margin: 0 0 10px; }
+    .f { display: block; }
+    .f > span { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 4px; }
+    .f small { display: block; color: var(--muted); font-size: .8rem; margin-top: 3px; font-weight: 400; }
+    .f input[type=text], .f input[type=number], .f input[type=date], .f select, .f textarea, textarea.big {
+      width: 100%; font: inherit; font-size: 16px; padding: 9px 11px; border-radius: 8px;
+      border: 1px solid #b9cbc4; background: #fbfdfc; color: var(--ink);
+    }
+    .f textarea { min-height: 76px; resize: vertical; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 14px; }
+    @media (max-width: 640px) { .grid3 { grid-template-columns: 1fr 1fr; } }
+    .full { grid-column: 1 / -1; }
+    .chk { display: flex; gap: 9px; align-items: flex-start; font-size: .93rem; }
+    .chk input { width: 18px; height: 18px; margin-top: 3px; flex: none; }
+    .stab { margin: 14px 0 0; padding: 12px 14px; border-left: 4px solid var(--void); background: #fbeee9; border-radius: 0 8px 8px 0; font-size: .93rem; }
+
+    .adder { margin: 26px 0 6px; }
+    .adder h2 { margin: 0 0 4px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chips button { font: inherit; font-size: .9rem; padding: 7px 13px; border-radius: 999px; border: 1px solid #b9cbc4; background: #fbfdfc; color: var(--ink); cursor: pointer; }
+    .chips button:hover { border-color: var(--navy); }
+    .chips button[disabled] { opacity: .55; cursor: default; }
+
+    .clause { border-top: 2px solid var(--navy); padding: 16px 0 20px; margin-top: 22px; }
+    .clause-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .clause-head h3 { font-family: "Caslon", Georgia, serif; font-weight: 400; font-size: 1.3rem; color: var(--navy); margin: 0; }
+    .clause-head h3 span { color: var(--muted); font-size: 1rem; margin-right: 6px; }
+    .ctrl { display: flex; gap: 14px; font-size: .86rem; }
+    .clause .blurb { color: var(--muted); font-size: .9rem; margin: 4px 0 12px; max-width: 70ch; }
+    .reads { margin: 14px 0 0; padding: 12px 14px; background: #fff; border: 1px solid var(--line); border-radius: 8px; font-family: "Caslon", Georgia, serif; font-size: 1.02rem; line-height: 1.6; }
+    .reads b { font-family: "Public Sans", sans-serif; font-size: .78rem; color: var(--muted); display: block; font-weight: 600; margin-bottom: 4px; }
+    .talk { margin: 10px 0 0; font-size: .9rem; }
+    .talk summary { cursor: pointer; color: var(--accent); }
+    .talk ul { margin: 6px 0 0; padding-left: 20px; }
+
+    /* warnings */
+    .warns { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+    .warn { border-left: 4px solid var(--info); background: #fff; padding: 9px 12px; border-radius: 0 8px 8px 0; font-size: .92rem; }
+    .warn.void { border-left-color: var(--void); background: #fdf1ed; }
+    .warn.cap { border-left-color: var(--cap); background: #fdf6e8; }
+    .warn.ask { border-left-color: var(--ask); background: #eef5fa; }
+    .pill { display: inline-block; font-size: .74rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; margin-right: 6px; vertical-align: 1px; color: #fff; background: var(--info); }
+    .void .pill { background: var(--void); } .cap .pill { background: var(--cap); } .ask .pill { background: var(--ask); }
+    .cites { display: block; font-size: .8rem; margin-top: 4px; color: var(--muted); }
+    .cites a { color: var(--accent); }
+
+    /* the rider document */
+    .doc-wrap h2 { margin: 0 0 8px; }
+    .doc { background: #fff; border: 1px solid #cfdcd6; border-radius: 4px; box-shadow: 0 10px 28px rgba(18, 50, 74, .08); padding: 26px 26px 30px; max-height: calc(100vh - 250px); overflow: auto; }
+    @media (max-width: 980px) { .doc { max-height: none; } }
+    .doc .draftline { font-size: .78rem; color: var(--void); font-weight: 600; margin: 0 0 12px; }
+    .doc .doc-title { font-family: "Caslon Display", "Caslon", Georgia, serif; font-weight: 400; font-size: 1.6rem; text-align: center; margin: 0 0 14px; color: #1a2b33; }
+    .doc .parties { font-size: .9rem; margin: 0 0 14px; line-height: 1.55; }
+    .doc ol { padding-left: 22px; margin: 0; font-family: "Caslon", Georgia, serif; font-size: .98rem; line-height: 1.6; }
+    .doc ol li { margin: 0 0 12px; padding-left: 4px; }
+    .doc ol li b { font-family: "Caslon", Georgia, serif; }
+    .doc .lead { font-family: "Caslon", Georgia, serif; font-size: .98rem; line-height: 1.6; margin: 0 0 12px; }
+    .doc .empty { color: var(--muted); font-style: italic; font-family: "Public Sans", sans-serif; font-size: .92rem; }
+    .sigs { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 26px; margin-top: 26px; font-size: .86rem; }
+    .sig { border-top: 1px solid #1a2b33; padding-top: 4px; }
+    .sig span { display: block; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 12px 0 0; }
+    .actions button { font: inherit; font-size: .9rem; padding: 8px 13px; border-radius: 8px; border: 1px solid #b9cbc4; background: #fbfdfc; color: var(--ink); cursor: pointer; }
+    .actions button.primary { background: var(--navy); border-color: var(--navy); color: #fff; font-weight: 600; }
+    .saved { font-size: .8rem; color: var(--muted); margin: 8px 0 0; }
+    .notes-sheet { display: none; }
+    .nlist { list-style: none; padding: 0; } .nlist > li { margin: 0 0 10px; } .nlist ul { margin: 4px 0 0; padding-left: 18px; }
+
+    /* checker */
+    .checker { max-width: 820px; }
+    textarea.big { min-height: 190px; resize: vertical; font-family: "Caslon", Georgia, serif; font-size: 1rem; line-height: 1.55; }
+    .check-row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin: 12px 0 0; }
+    .check-row .f { width: 180px; }
+    .check-row .go { font: inherit; font-weight: 600; padding: 10px 20px; border-radius: 8px; border: 0; background: var(--navy); color: #fff; cursor: pointer; }
+    .results { margin-top: 24px; }
+    .results > p { max-width: 74ch; }
+    .result { border-top: 1px solid var(--line); padding: 16px 0; }
+    .result h3 { font-family: "Caslon", Georgia, serif; font-weight: 400; font-size: 1.25rem; color: var(--navy); margin: 6px 0 6px; }
+    .result p { margin: 0 0 8px; max-width: 72ch; }
+    .result .lbl { font-weight: 600; }
+    .result .quote { font-family: "Caslon", Georgia, serif; font-style: italic; color: var(--muted); border-left: 3px solid var(--line); padding-left: 10px; margin: 0 0 10px; }
+    .tagline { display: inline-block; font-size: .76rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; color: #fff; }
+    .tagline.void { background: var(--void); } .tagline.cap { background: var(--cap); } .tagline.ask { background: var(--ask); } .tagline.info { background: var(--info); }
+    .result .mk { font: inherit; font-size: .88rem; margin-top: 4px; padding: 6px 12px; border-radius: 8px; border: 1px solid #b9cbc4; background: #fbfdfc; cursor: pointer; }
+
+    .hidden { display: none !important; }
+
+    @media print {
+      body.tool { background: #fff; }
+      .tool .wrap > *:not(#builderPane):not(#checkerPane) { display: none !important; }
+      #builderPane .edit-col, #builderPane > .intro-note, .actions, .saved, .doc-wrap > h2, .check-row { display: none !important; }
+      .builder { display: block; }
+      .doc { box-shadow: none; border: 0; padding: 0; max-height: none; overflow: visible; }
+      .notes-sheet { display: block; break-before: page; font-size: 10.5pt; }
+      .notes-sheet h4 { font-family: "Caslon", Georgia, serif; font-size: 16pt; margin: 0 0 6pt; }
+      .notes-sheet li { break-inside: avoid; }
+    }
+  </style>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <script src="../../analytics.js?v=20261207c" defer></script>
+  <meta property="og:title" content="Lease Rider Builder · Neil Jacob">
+  <meta property="og:description" content="Put extra lease terms into clear writing both sides can read, check clauses against New York rules, and take the draft to a lawyer.">
+  <meta property="og:image" content="https://njaco01.github.io/neiljacob/og.png">
+  <meta property="og:url" content="https://njaco01.github.io/neiljacob/projects/lease-rider/">
+  <link rel="canonical" href="https://njaco01.github.io/neiljacob/projects/lease-rider/">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="tool">
+  <main class="wrap">
+    <a class="back" href="../../">← All projects</a>
+    <h1>Lease Rider Builder</h1>
+    <p class="lede">For landlords and renters in New York. Turn the extra terms you've agreed on into clear lease language, see which ones New York law limits or won't enforce, and bring a clean draft to a lawyer. Clear terms protect both sides: fewer surprises, fewer disputes, and nothing in the lease that a court would throw out.</p>
+
+    <div class="notice"><b>General information, not legal advice.</b> This drafts plain-language starting points and flags common New York rules. It doesn't know your whole lease or situation. Have a lawyer review any rider before anyone signs it. Built for market-rate residential leases; rent-stabilized apartments have extra rules. Everything you type stays on this device.</div>
+
+    <div class="modes" role="tablist" aria-label="Choose a tool">
+      <button type="button" role="tab" id="tabBuild" aria-controls="builderPane" aria-selected="true">Build a rider</button>
+      <button type="button" role="tab" id="tabCheck" aria-controls="checkerPane" aria-selected="false">Check a clause</button>
+    </div>
+
+    <!-- ================= BUILDER ================= -->
+    <section id="builderPane" role="tabpanel" aria-labelledby="tabBuild">
+      <p class="intro-note">Add the terms you've agreed on. Each one turns into a clause you can read right away, with any New York rules that affect it. The draft rider builds itself as you go.</p>
+      <div class="builder">
+        <div class="edit-col">
+          <fieldset>
+            <legend>The basics</legend>
+            <div class="grid3">
+              <label class="f"><span>Landlord</span><input type="text" data-b="landlord" autocomplete="off"><small>Person or company</small></label>
+              <label class="f"><span>Tenant or tenants</span><input type="text" data-b="tenants" autocomplete="off"><small>Separate names with commas</small></label>
+              <label class="f"><span>Monthly rent</span><input type="number" min="0" step="1" inputmode="decimal" data-b="rent"><small>Used to check fees and deposits</small></label>
+              <label class="f full"><span>Apartment address</span><input type="text" data-b="address" autocomplete="off"></label>
+              <label class="f"><span>Lease starts</span><input type="date" data-b="start"></label>
+              <label class="f"><span>Lease ends</span><input type="date" data-b="end"></label>
+              <label class="f"><span>Where is it?</span><select data-b="city"><option value="nyc">New York City</option><option value="ny">Elsewhere in New York</option></select></label>
+              <label class="f"><span>Apartments in the building</span><select data-b="units"><option value="4+">Four or more</option><option value="3-">Three or fewer</option><option value="?">Not sure</option></select></label>
+              <label class="f"><span>Rent-stabilized?</span><select data-b="stab"><option value="no">No</option><option value="unsure">Not sure</option><option value="yes">Yes</option></select></label>
+            </div>
+            <div class="stab hidden" id="stabNote"></div>
+          </fieldset>
+
+          <div class="adder" id="adder">
+            <h2>Add a term</h2>
+            <p class="small" style="margin:0">Pick what you've agreed on. You can add, reorder, and remove terms at any time.</p>
+            <div class="chips" id="chips"></div>
+          </div>
+
+          <div id="clauses"></div>
+        </div>
+
+        <div class="preview-col">
+          <div class="doc-wrap">
+            <h2>Your draft rider</h2>
+            <div class="doc" id="doc" tabindex="0" role="region" aria-label="Draft rider"></div>
+            <div class="notes-sheet" id="notesSheet"></div>
+            <div class="actions">
+              <button type="button" class="primary" id="printBtn">Print or save as PDF</button>
+              <button type="button" id="wordBtn">Download for Word</button>
+              <button type="button" id="copyBtn">Copy text</button>
+              <button type="button" id="resetBtn">Start over</button>
+            </div>
+            <p class="saved" id="saved">Saved on this device as you type. Printing adds a page of notes for your lawyer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CHECKER ================= -->
+    <section id="checkerPane" class="checker hidden" role="tabpanel" aria-labelledby="tabCheck">
+      <p class="intro-note">Paste a clause or a whole section of a lease. You'll get a plain-English reading and any New York rules that limit it or make it unenforceable. Works the same whether you wrote the lease or were handed it.</p>
+      <label class="f"><span>Lease text</span><textarea class="big" id="ckText" placeholder="Paste lease language here"></textarea></label>
+      <div class="check-row">
+        <label class="f"><span>Monthly rent (optional)</span><input type="number" min="0" step="1" inputmode="decimal" id="ckRent"><small>Lets it check fee math</small></label>
+        <button type="button" class="go" id="ckGo">Check it</button>
+        <button type="button" class="linkbtn" id="ckEx">Try an example</button>
+        <button type="button" class="linkbtn" id="ckClear">Clear</button>
+      </div>
+      <div class="results" id="ckOut" aria-live="polite"></div>
+    </section>
+
+    <h2>Sources</h2>
+    <ul class="sources" id="sourceList"></ul>
+    <p class="updated">Rules last checked December 7, 2026.</p>
+  </main>
+
+  <script>
+  (() => {
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const num = v => { const n = parseFloat(String(v ?? '').replace(/[$,\s]/g, '')); return isFinite(n) ? n : null; };
+    const money = n => '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+    const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const dlong = iso => { if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || '')) return ''; const [y, m, d] = iso.split('-').map(Number); return `${MONTHS[m - 1]} ${d}, ${y}`; };
+    const ordinal = n => { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
+    const listify = a => a.length < 2 ? (a[0] || '') : a.length === 2 ? `${a[0]} and ${a[1]}` : `${a.slice(0, -1).join(', ')}, and ${a[a.length - 1]}`;
+    const BLANK = '________';
+    const fill = (v, alt = BLANK) => (v === undefined || v === null || String(v).trim() === '') ? alt : String(v).trim();
+    const sentence = s => { const t = String(s || '').trim(); return t ? t.charAt(0).toUpperCase() + t.slice(1) : t; };
+    const endDot = s => { const t = String(s || '').trim(); return !t ? t : /[.!?]$/.test(t) ? t : t + '.'; };
+
+    /* ---------- the law this tool cites ---------- */
+    const NYS = (code, sec) => `https://www.nysenate.gov/legislation/laws/${code}/${sec}`;
+    const LAW = {
+      plain: ['N.Y. Gen. Oblig. Law § 5-702', NYS('GOB', '5-702')],
+      fees: ['N.Y. Real Prop. Law § 238-a', NYS('RPP', '238-A')],
+      deposit: ['N.Y. Gen. Oblig. Law § 7-108', NYS('GOB', '7-108')],
+      atty: ['N.Y. Real Prop. Law § 234', NYS('RPP', '234')],
+      habit: ['N.Y. Real Prop. Law § 235-b', NYS('RPP', '235-B')],
+      uncon: ['N.Y. Real Prop. Law § 235-c', NYS('RPP', '235-C')],
+      occ: ['N.Y. Real Prop. Law § 235-f', NYS('RPP', '235-F')],
+      sublet: ['N.Y. Real Prop. Law § 226-b', NYS('RPP', '226-B')],
+      notice: ['N.Y. Real Prop. Law § 226-c', NYS('RPP', '226-C')],
+      mitigate: ['N.Y. Real Prop. Law § 227-e', NYS('RPP', '227-E')],
+      seniors: ['N.Y. Real Prop. Law § 227-a', NYS('RPP', '227-A')],
+      possession: ['N.Y. Real Prop. Law § 223-a', NYS('RPP', '223-A')],
+      pledge: ['N.Y. Real Prop. Law § 231', NYS('RPP', '231')],
+      children: ['N.Y. Real Prop. Law § 237', NYS('RPP', '237')],
+      jury: ['N.Y. Real Prop. Law § 259-c', NYS('RPP', '259-C')],
+      negligence: ['N.Y. Gen. Oblig. Law § 5-321', NYS('GOB', '5-321')],
+      autorenew: ['N.Y. Gen. Oblig. Law § 5-905', NYS('GOB', '5-905')],
+      ag: ['NY Attorney General: Residential Tenants’ Rights Guide', 'https://ag.ny.gov/publications/residential-tenants-rights-guide'],
+      ag2019: ['NY Attorney General: Changes in New York Rent Law (2019)', 'https://ag.ny.gov/sites/default/files/2019-changesinnyrentlaw.pdf'],
+      goodcause: ['NYC HPD: Good Cause Eviction', 'https://www.nyc.gov/site/hpd/services-and-information/good-cause-eviction.page'],
+      hcrGood: ['NYS HCR: Good Cause Eviction', 'https://hcr.ny.gov/good-cause-eviction'],
+      fare: ['NYC DCWP: FARE Act and broker fees', 'https://www.nyc.gov/site/dca/about/FAQ-Broker-Fees.page'],
+      hud: ['HUD: Assistance animals', 'https://www.hud.gov/program_offices/fair_housing_equal_opp/assistance_animals'],
+      hudRescind: ['Holland & Knight: HUD rescinds 2020 assistance animal guidance (June 2026)', 'https://www.hklaw.com/en/insights/publications/2026/06/hud-rescinds-emotional-support-animal-guidance'],
+      comptroller: ['NYC Comptroller: Tenants’ Bill of Rights', 'https://comptroller.nyc.gov/reports/nyc-tenants-bill-of-rights/']
+    };
+    const cites = keys => `<span class="cites">${keys.map(k => `<a href="${LAW[k][1]}" target="_blank" rel="noopener">${esc(LAW[k][0])}</a>`).join('; ')}</span>`;
+    const LEVEL = { void: 'Won’t hold up', cap: 'Limited by law', ask: 'Ask a lawyer', info: 'Good to know' };
+
+    /* ---------- state, saved on this device ---------- */
+    const KEY = 'lease-rider-v1';
+    const fresh = () => ({ basics: { landlord: '', tenants: '', rent: '', address: '', start: '', end: '', city: 'nyc', units: '4+', stab: 'no' }, items: [], mode: 'build', ckText: '', ckRent: '' });
+    let S;
+    try { S = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY) || 'null') || {}); } catch (e) { S = fresh(); }
+    S.basics = Object.assign(fresh().basics, S.basics || {});
+    let saveT = null;
+    const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }, 250); };
+    const rentNow = () => num(S.basics.rent);
+    const uid = () => Math.random().toString(36).slice(2, 9);
+
+    /* ---------- the terms ---------- */
+    // Each term: fields to fill, how it reads, the New York rules that touch it, and things to talk through.
+    const T = {
+      moveIn: {
+        name: 'Move-in date and readiness',
+        blurb: 'What happens if the apartment isn’t ready when the lease starts.',
+        fields: [
+          { k: 'date', label: 'Move-in date', type: 'date', def: () => S.basics.start },
+          { k: 'cancelAfter', label: 'Tenant can cancel after this many days of delay', type: 'number', def: 14 },
+          { k: 'refundWithin', label: 'Refund due within (days)', type: 'number', def: 10 }
+        ],
+        text: v => `The Landlord will deliver the apartment to the Tenant vacant, clean, and ready to live in on ${fill(dlong(v.date))}. Rent and other charges begin on the day the Landlord delivers the apartment, and nothing is owed for any day before that. If the apartment has not been delivered within ${fill(v.cancelAfter)} days after that date, the Tenant may cancel this lease by written notice to the Landlord at any time before delivery. If the Tenant cancels, the Landlord will return all money the Tenant has paid under this lease within ${fill(v.refundWithin)} days after receiving the notice, and neither side will owe the other anything further under this lease.`,
+        warn: () => [{ lvl: 'info', msg: 'New York already reads into every lease a promise to deliver possession when the term begins, and lets the tenant cancel and get back what was paid if that doesn’t happen, unless the lease says otherwise. Spelling it out settles the “unless the lease says otherwise” question for both sides.', law: ['possession'] }],
+        talk: ['What counts as “ready to live in”? Consider listing it: keys, working utilities, finished repairs, a valid certificate of occupancy.', 'If the move-in is late, who covers temporary housing or storage?', 'Does the Tenant’s current lease end on a fixed date that makes a delay costly?']
+      },
+      repairs: {
+        name: 'Work done before move-in',
+        blurb: 'Specific repairs or upgrades the landlord will finish by a set date.',
+        fields: [
+          { k: 'items', label: 'The work, one item per line', type: 'textarea', def: '', hint: 'For example: replace the bathroom vanity' },
+          { k: 'by', label: 'Finished by', type: 'date', def: () => S.basics.start },
+          { k: 'credit', label: 'Rent credit per day if late ($)', type: 'number', def: '' },
+          { k: 'cancel', label: 'Tenant may cancel if the work is more than 30 days late', type: 'check', def: false }
+        ],
+        text: v => {
+          const items = String(v.items || '').split('\n').map(s => s.trim().replace(/[.;]$/, '')).filter(Boolean);
+          const list = items.length ? items.map((s, i) => `(${String.fromCharCode(97 + i)}) ${s}`).join('; ') : BLANK;
+          let t = `By ${fill(dlong(v.by))}, the Landlord will complete the following work at the Landlord’s own cost, in a good and workmanlike manner and in compliance with applicable codes: ${list}.`;
+          if (num(v.credit)) t += ` For each day after that date that any of this work is not complete, the rent will be reduced by ${money(num(v.credit))}.`;
+          if (v.cancel) t += ` If the work is not complete within 30 days after that date, the Tenant may cancel this lease by written notice, and the Landlord will return all money the Tenant has paid under this lease within 10 days after receiving the notice.`;
+          return t;
+        },
+        warn: v => {
+          const w = [];
+          if (!String(v.items || '').trim()) w.push({ lvl: 'ask', msg: 'List at least one specific item so both sides can tell when the work is done.' });
+          w.push({ lvl: 'info', msg: 'Repairs needed to keep the apartment safe and livable are already the landlord’s duty under the warranty of habitability, and a lease can’t waive that. This clause is for specific work on a firm date.', law: ['habit', 'ag'] });
+          return w;
+        },
+        talk: ['Who decides the work is finished? A joint walkthrough with photos avoids arguments.', 'Is the rent credit enough to motivate finishing on time without being punitive?']
+      },
+      pets: {
+        name: 'Pets',
+        blurb: 'Which pets are allowed and on what terms.',
+        fields: [
+          { k: 'pets', label: 'Allowed pets', type: 'text', def: '', hint: 'For example: one dog, about 40 pounds' },
+          { k: 'monthly', label: 'Monthly pet charge ($, optional)', type: 'number', def: '' },
+          { k: 'petDeposit', label: 'Extra pet deposit ($, optional)', type: 'number', def: '' },
+          { k: 'rules', label: 'Include basic care rules (leash in common areas, clean up, pay for damage)', type: 'check', def: true }
+        ],
+        text: v => {
+          let t = `The Tenant may keep the following pets in the apartment: ${fill(v.pets)}.`;
+          if (v.rules) t += ' The Tenant will keep each pet under control and leashed or carried in common areas, clean up after it, and pay for any damage it causes beyond normal wear and tear.';
+          if (num(v.monthly)) t += ` The Tenant will pay ${money(num(v.monthly))} per month for the pets, due with the rent.`;
+          if (num(v.petDeposit)) t += ` The Tenant will pay an additional deposit of ${money(num(v.petDeposit))}, held and returned under the same terms as the security deposit.`;
+          t += ' Adding another pet requires the Landlord’s written consent.';
+          return t;
+        },
+        warn: v => {
+          const w = []; const rent = rentNow(); const pd = num(v.petDeposit) || 0;
+          const dep = depositTotal();
+          if (pd) {
+            if (rent && dep + pd > rent) w.push({ lvl: 'void', msg: `New York limits all deposits and advances together to one month’s rent. With this pet deposit, the total would be ${money(dep + pd)} against rent of ${money(rent)}.`, law: ['deposit', 'ag'] });
+            else w.push({ lvl: 'cap', msg: 'A pet deposit counts toward New York’s one-month limit on all deposits and advances combined.', law: ['deposit'] });
+          }
+          if (num(v.monthly)) w.push({ lvl: 'ask', msg: 'New York bars fees charged before or at the start of a tenancy, other than a background and credit check fee of up to $20. Ask a lawyer how a monthly pet charge fits with that rule and with the rent.', law: ['fees'] });
+          w.push({ lvl: 'info', msg: 'An animal kept because of a disability is treated as a request for a reasonable accommodation under fair housing laws, not as a pet, so pet rules and charges may not apply to it. Federal guidance on this was rescinded in 2026, so check current federal, state, and city rules. Blind or deaf tenants may keep guide or service dogs regardless of a no-pet clause.', law: ['hud', 'hudRescind', 'ag'] });
+          return w;
+        },
+        talk: ['Any limits on size, breed, or number, and are they written the same way for every tenant?', 'What does move-out cleaning look like, and is any cost within the deposit rules?']
+      },
+      parking: {
+        name: 'Parking or storage',
+        blurb: 'A parking space, storage unit, or other extra space.',
+        fields: [
+          { k: 'what', label: 'The space', type: 'text', def: '', hint: 'For example: parking space 12 in the rear lot' },
+          { k: 'charge', label: 'Monthly charge ($, blank if included)', type: 'number', def: '' },
+          { k: 'ends', label: 'The right ends when the lease ends', type: 'check', def: true }
+        ],
+        text: v => {
+          let t = `The Landlord gives the Tenant the use of ${fill(v.what)}${num(v.charge) ? ` for ${money(num(v.charge))} per month, due with the rent` : ' at no additional charge'}.`;
+          if (v.ends) t += ' This right ends when this lease ends.';
+          return t + ' The Tenant will use the space only for its intended purpose and keep it free of hazards.';
+        },
+        warn: () => [],
+        talk: ['Is the space assigned or first come, first served?', 'Who is responsible for snow, towing, or damage to anything stored there?']
+      },
+      earlyEnd: {
+        name: 'Ending the lease early',
+        blurb: 'A set way for the tenant to leave before the lease ends.',
+        fields: [
+          { k: 'notice', label: 'Written notice required (days)', type: 'number', def: 60 },
+          { k: 'feeType', label: 'Early-termination fee', type: 'select', def: 'none', opts: [['none', 'No fee'], ['fixed', 'A fixed amount'], ['months', 'A number of months of rent']] },
+          { k: 'feeAmount', label: 'Fee amount ($)', type: 'number', def: '', show: v => v.feeType === 'fixed' },
+          { k: 'feeMonths', label: 'Months of rent', type: 'number', def: 1, show: v => v.feeType === 'months' }
+        ],
+        text: v => {
+          let fee = '';
+          if (v.feeType === 'fixed') fee = `, and paying the Landlord an early-termination fee of ${num(v.feeAmount) ? money(num(v.feeAmount)) : BLANK} by the move-out date`;
+          if (v.feeType === 'months') { const m = num(v.feeMonths); fee = `, and paying the Landlord an early-termination fee equal to ${m ? (m === 1 ? 'one month’s' : `${m} months’`) : BLANK} rent by the move-out date`; }
+          return `The Tenant may end this lease early by giving the Landlord at least ${fill(v.notice)} days’ written notice that states the move-out date${fee}. Once the Tenant moves out and returns the keys, neither side owes the other rent or other charges for any period after the move-out date. Amounts that came due before that date, and the return of the security deposit, are handled as this lease and the law provide.`;
+        },
+        warn: () => [
+          { lvl: 'info', msg: 'Even without this clause, a New York landlord whose tenant leaves early must make reasonable efforts to re-rent, and a lease can’t remove that duty. An agreed exit trades that uncertainty for known terms on both sides.', law: ['mitigate', 'ag'] },
+          { lvl: 'info', msg: 'Some tenants have separate legal rights to end a lease early, such as seniors moving into care or senior housing. This clause adds to those rights rather than replacing them.', law: ['seniors'] }
+        ],
+        talk: ['Is the fee a fair estimate of what re-renting really costs? Ask your lawyer how a court might view a larger one.', 'Should the fee drop if the Tenant finds a qualified replacement?']
+      },
+      renewal: {
+        name: 'Option to renew',
+        blurb: 'The tenant’s right to stay another term, with the rent set now.',
+        fields: [
+          { k: 'term', label: 'Renewal length (months)', type: 'number', def: 12 },
+          { k: 'noticeBy', label: 'Tenant gives notice at least this many days before the lease ends', type: 'number', def: 60 },
+          { k: 'method', label: 'Renewal rent', type: 'select', def: 'pct', opts: [['pct', 'Capped at a percentage increase'], ['fixed', 'A set amount']] },
+          { k: 'pct', label: 'Maximum increase (%)', type: 'number', def: 3, show: v => v.method === 'pct' },
+          { k: 'newRent', label: 'Renewal rent ($ per month)', type: 'number', def: '', show: v => v.method === 'fixed' }
+        ],
+        text: v => `The Tenant may renew this lease once, for ${fill(v.term)} months, by giving the Landlord written notice at least ${fill(v.noticeBy)} days before this lease ends. The rent for the renewal term will be ${v.method === 'fixed' ? `${num(v.newRent) ? money(num(v.newRent)) : BLANK} per month` : `no more than ${fill(v.pct)}% above the monthly rent in effect when this lease ends`}. All other terms of this lease stay the same for the renewal term unless both sides agree otherwise in writing.`,
+        warn: v => {
+          const w = []; const rent = rentNow();
+          let inc = null;
+          if (v.method === 'pct') inc = num(v.pct);
+          if (v.method === 'fixed' && rent && num(v.newRent)) inc = (num(v.newRent) - rent) / rent * 100;
+          const gc = 'If the apartment is covered by New York’s Good Cause Eviction Law, increases above the local rent standard (inflation plus 5%, never more than 10%) are presumed unreasonable, though a court can still find a higher increase reasonable. The law covers many New York City apartments, and its protections can’t be signed away in a lease.';
+          if (inc != null && inc > 10) w.push({ lvl: 'cap', msg: `This works out to about a ${inc.toFixed(1)}% increase. ${gc}`, law: ['goodcause', 'hcrGood'] });
+          else if (S.basics.city === 'nyc') w.push({ lvl: 'info', msg: gc, law: ['goodcause', 'hcrGood'] });
+          w.push({ lvl: 'info', msg: 'Separately, a landlord who plans an increase of 5% or more, or won’t renew, must give written notice: 30, 60, or 90 days depending on how long the tenant has lived there.', law: ['notice', 'ag'] });
+          return w;
+        },
+        talk: ['Should the option depend on the Tenant being current on rent?', 'Does the renewal itself carry another renewal option, or is this a one-time choice?']
+      },
+      rentLate: {
+        name: 'Rent due date and late fee',
+        blurb: 'When rent is due, how it’s paid, and what happens if it’s late.',
+        fields: [
+          { k: 'due', label: 'Rent due on day of month', type: 'number', def: 1 },
+          { k: 'grace', label: 'Grace period (days)', type: 'number', def: 5 },
+          { k: 'fee', label: 'Late fee ($, blank for none)', type: 'number', def: '' },
+          { k: 'methods', label: 'Accepted payment methods', type: 'text', def: 'check, money order, or electronic transfer' }
+        ],
+        text: v => {
+          const due = Math.max(1, Math.min(31, parseInt(v.due, 10) || 1));
+          let t = `Rent is due on the ${ordinal(due)} day of each month.`;
+          if (String(v.methods || '').trim()) t += ` The Tenant may pay by ${String(v.methods).trim().replace(/\.$/, '')}.`;
+          t += num(v.fee) ? ` If rent is not received within ${fill(v.grace)} days after it is due, the Tenant will pay a late fee of ${money(num(v.fee))}.` : ' No late fee will be charged.';
+          return t;
+        },
+        warn: v => {
+          const w = []; const fee = num(v.fee); const rent = rentNow(); const grace = num(v.grace);
+          if (fee) {
+            const cap = rent ? Math.min(50, rent * 0.05) : 50;
+            if (fee > cap) w.push({ lvl: 'void', msg: `New York caps late fees at $50 or 5% of the monthly rent, whichever is less${rent ? `, which here is ${money(Math.round(cap * 100) / 100)}` : ''}. A ${money(fee)} fee is over that.`, law: ['fees', 'ag'] });
+            else w.push({ lvl: 'cap', msg: `Within New York’s cap: $50 or 5% of the monthly rent, whichever is less${rent ? ` (${money(Math.round(cap * 100) / 100)} here)` : ''}.`, law: ['fees'] });
+            if (grace != null && grace < 5) w.push({ lvl: 'void', msg: 'No late fee can be charged until rent is more than five days late, so the grace period needs to be at least five days.', law: ['fees', 'ag'] });
+            w.push({ lvl: 'info', msg: 'In a nonpayment case, a tenant can be evicted only for unpaid rent, not for late fees or other added charges.', law: ['ag2019'] });
+          }
+          return w;
+        },
+        talk: ['Pick payment methods both sides can document, so there’s never a dispute about whether rent arrived.']
+      },
+      deposit: {
+        name: 'Security deposit',
+        blurb: 'How much, how it’s held, and how it comes back.',
+        fields: [
+          { k: 'amount', label: 'Deposit ($)', type: 'number', def: '' },
+          { k: 'bank', label: 'Held at (bank, optional)', type: 'text', def: '' },
+          { k: 'lastMonth', label: 'The landlord is also collecting last month’s rent up front', type: 'check', def: false },
+          { k: 'walk', label: 'Do a joint move-in inspection with a signed condition list', type: 'check', def: true }
+        ],
+        text: v => {
+          let t = `The Tenant has given the Landlord a security deposit of ${num(v.amount) ? money(num(v.amount)) : BLANK}${String(v.bank || '').trim() ? `, held at ${String(v.bank).trim()}` : ''}. The Landlord will hold and account for the deposit as New York law requires.`;
+          if (v.walk) t += ' Before the Tenant moves in, the Landlord and the Tenant will inspect the apartment together and sign a written list of its condition, with photos if either side wants them.';
+          return t + ' Within 14 days after the Tenant moves out, the Landlord will return the deposit, or give the Tenant an itemized statement of any amount kept, as the law allows, together with the rest of the deposit.';
+        },
+        warn: v => {
+          const w = []; const rent = rentNow(); const amt = num(v.amount) || 0;
+          if (v.lastMonth && amt) w.push({ lvl: 'void', msg: 'New York limits any deposit or advance to one month’s rent in total, so a landlord can’t collect both a security deposit and last month’s rent.', law: ['deposit', 'ag'] });
+          if (rent && amt > rent) w.push({ lvl: 'void', msg: `The deposit can’t be more than one month’s rent (${money(rent)} here).`, law: ['deposit', 'ag'] });
+          else if (amt) w.push({ lvl: 'cap', msg: 'Within New York’s one-month limit. Any other deposits, like a pet deposit, count toward the same limit.', law: ['deposit'] });
+          w.push({ lvl: 'info', msg: 'The 14-day return with an itemized statement mirrors New York law, which applies whether or not the lease says so.', law: ['comptroller', 'ag'] });
+          return w;
+        },
+        talk: ['Agree now on how damage will be priced, and keep the move-in condition list with the lease.']
+      },
+      utilities: {
+        name: 'Utilities',
+        blurb: 'Who pays for what.',
+        fields: [
+          { k: 'electric', label: 'Electricity', type: 'select', def: 'T', opts: [['T', 'Tenant pays'], ['L', 'Landlord pays'], ['NA', 'Not applicable']] },
+          { k: 'gas', label: 'Cooking gas', type: 'select', def: 'T', opts: [['T', 'Tenant pays'], ['L', 'Landlord pays'], ['NA', 'Not applicable']] },
+          { k: 'heat', label: 'Heat', type: 'select', def: 'L', opts: [['L', 'Landlord pays'], ['T', 'Tenant pays'], ['NA', 'Not applicable']] },
+          { k: 'hot', label: 'Hot water', type: 'select', def: 'L', opts: [['L', 'Landlord pays'], ['T', 'Tenant pays'], ['NA', 'Not applicable']] },
+          { k: 'water', label: 'Water and sewer', type: 'select', def: 'L', opts: [['L', 'Landlord pays'], ['T', 'Tenant pays'], ['NA', 'Not applicable']] },
+          { k: 'net', label: 'Internet', type: 'select', def: 'T', opts: [['T', 'Tenant pays'], ['L', 'Landlord pays'], ['NA', 'Not applicable']] }
+        ],
+        text: v => {
+          const names = { electric: 'electricity', gas: 'cooking gas', heat: 'heat', hot: 'hot water', water: 'water and sewer', net: 'internet' };
+          const L = [], Tn = [];
+          Object.keys(names).forEach(k => { if (v[k] === 'L') L.push(names[k]); if (v[k] === 'T') Tn.push(names[k]); });
+          let t = '';
+          if (L.length) t += `The Landlord will provide and pay for ${listify(L)}. `;
+          if (Tn.length) t += `The Tenant will pay for ${listify(Tn)} and will put those accounts in the Tenant’s name where the provider allows it.`;
+          return t.trim() || BLANK;
+        },
+        warn: () => [],
+        talk: ['Is each tenant-paid utility separately metered? If not, write down exactly how the bill is split.']
+      },
+      sublet: {
+        name: 'Subletting',
+        blurb: 'Letting someone else live there for part of the lease.',
+        fields: [
+          { k: 'respond', label: 'Landlord answers a request within (days)', type: 'number', def: 30 },
+          { k: 'conditions', label: 'Any conditions (optional)', type: 'text', def: '', hint: 'For example: subtenant passes the same screening' }
+        ],
+        text: v => `The Tenant may sublet the apartment with the Landlord’s prior written consent, which the Landlord will not unreasonably withhold. The Landlord will respond in writing within ${fill(v.respond)} days after receiving the Tenant’s written request${String(v.conditions || '').trim() ? `. ${endDot(sentence(v.conditions))}` : '.'} The Tenant remains responsible under this lease during any sublet.`.replace('..', '.'),
+        warn: () => {
+          const w = [];
+          if (S.basics.units === '3-') w.push({ lvl: 'info', msg: 'In buildings with three or fewer apartments, New York gives tenants no automatic right to sublet, so this clause is what creates one.', law: ['ag'] });
+          else w.push({ lvl: 'info', msg: 'In buildings with four or more apartments, tenants already have a right to sublet with the landlord’s advance written consent, which can’t be unreasonably withheld. The statute sets its own request steps, including certified mail.', law: ['sublet', 'ag'] });
+          return w;
+        },
+        talk: ['Any limits on how long a sublet can last or how often?', 'What screening will a proposed subtenant go through?']
+      },
+      guarantor: {
+        name: 'Guarantor',
+        blurb: 'Someone who promises to cover the rent if the tenant can’t.',
+        fields: [
+          { k: 'name', label: 'Guarantor’s name', type: 'text', def: '' },
+          { k: 'cap', label: 'Limit on the guarantee ($, optional)', type: 'number', def: '' },
+          { k: 'renewals', label: 'Also covers renewals', type: 'check', def: false }
+        ],
+        text: v => `${fill(v.name)} (the “Guarantor”) guarantees that the Tenant will pay the rent and other charges due under this lease${v.renewals ? ' and any renewal of it' : ' for its current term only'}${num(v.cap) ? `, up to a total of ${money(num(v.cap))}` : ''}. The Guarantor will sign a separate guarantee, and the Guarantor’s obligation ends when ${v.renewals ? 'the last renewal ends' : 'this lease ends'} and all amounts due for that period are paid.`,
+        warn: () => [],
+        talk: ['Does the guarantee cover only rent, or damage too?', 'Will the Guarantor be told promptly if rent is late?']
+      },
+      insurance: {
+        name: 'Renter’s insurance',
+        blurb: 'Requiring the tenant to carry coverage.',
+        fields: [
+          { k: 'liability', label: 'Minimum liability coverage ($)', type: 'number', def: 100000 },
+          { k: 'proof', label: 'Tenant shows proof before move-in and on request', type: 'check', def: true }
+        ],
+        text: v => `The Tenant will keep renter’s insurance in effect during this lease, including at least ${num(v.liability) ? money(num(v.liability)) : BLANK} of personal liability coverage${v.proof ? ', and will give the Landlord proof of coverage before moving in and on request' : ''}.`,
+        warn: () => [],
+        talk: ['Is the required amount easy to find and affordable for this Tenant?']
+      },
+      custom: {
+        name: 'Something else',
+        blurb: 'Any other promise. Be specific about who, what, and when.',
+        multi: true,
+        fields: [
+          { k: 'title', label: 'Short title', type: 'text', def: '' },
+          { k: 'who', label: 'Who promises', type: 'select', def: 'Landlord', opts: [['Landlord', 'The Landlord'], ['Tenant', 'The Tenant'], ['Both', 'Both sides']] },
+          { k: 'what', label: 'Promises to', type: 'textarea', def: '', hint: 'Start with a verb: “repaint the bedroom before move-in”' },
+          { k: 'by', label: 'By (optional)', type: 'date', def: '' },
+          { k: 'ifNot', label: 'If that doesn’t happen (optional)', type: 'textarea', def: '' }
+        ],
+        text: v => {
+          const who = v.who === 'Both' ? 'The Landlord and the Tenant each' : `The ${v.who}`;
+          const what = String(v.what || '').trim().replace(/[.]$/, '');
+          let t = `${who} will ${what || BLANK}${v.by ? ` by ${dlong(v.by)}` : ''}.`;
+          if (String(v.ifNot || '').trim()) t += ` If ${v.who === 'Both' ? 'either side' : `the ${v.who}`} does not, ${endDot(String(v.ifNot).trim().replace(/^if not,?\s*/i, ''))}`;
+          return t;
+        },
+        warn: v => checkText(`${v.what || ''} ${v.ifNot || ''}`, rentNow()).filter(r => r.lvl !== 'info' || r.id === 'plain').map(r => ({ lvl: r.lvl, msg: `${r.title}: ${r.rule}`, law: r.law })),
+        talk: ['Is it specific enough that both sides would agree on whether it happened?', 'Is there a fair consequence if it doesn’t?']
+      }
+    };
+    const ORDER = ['moveIn', 'repairs', 'rentLate', 'deposit', 'pets', 'parking', 'utilities', 'earlyEnd', 'renewal', 'sublet', 'guarantor', 'insurance', 'custom'];
+    function depositTotal() {
+      let total = 0;
+      S.items.forEach(it => { if (it.type === 'deposit') { total += num(it.v.amount) || 0; if (it.v.lastMonth) total += rentNow() || 0; } });
+      return total;
+    }
+    const titleOf = it => it.type === 'custom' ? (String(it.v.title || '').trim() || 'Additional term') : T[it.type].name;
+
+    /* ---------- the basics ---------- */
+    document.querySelectorAll('[data-b]').forEach(el => {
+      el.value = S.basics[el.dataset.b] ?? '';
+      el.addEventListener('input', () => { S.basics[el.dataset.b] = el.value; save(); basicsChanged(); });
+    });
+    function basicsChanged() {
+      const stab = S.basics.stab;
+      const note = $('stabNote');
+      if (stab === 'yes') {
+        note.innerHTML = 'Rent-stabilized leases follow extra rules set by New York’s housing agency, including a required rider from the agency and limits on what can change at renewal. This builder isn’t set up for them, so its terms are hidden. The clause checker still explains common lease language. <a href="https://hcr.ny.gov/" target="_blank" rel="noopener">NYS Homes and Community Renewal</a>';
+        note.classList.remove('hidden');
+      } else if (stab === 'unsure') {
+        note.innerHTML = 'If you’re not sure, check before relying on this. Rent-stabilized apartments follow extra rules, and tenants can request the apartment’s rent history from <a href="https://hcr.ny.gov/" target="_blank" rel="noopener">NYS Homes and Community Renewal</a>.';
+        note.classList.remove('hidden');
+      } else note.classList.add('hidden');
+      $('adder').classList.toggle('hidden', stab === 'yes');
+      $('clauses').classList.toggle('hidden', stab === 'yes');
+      S.items.forEach(refreshItem);
+      renderDoc();
+    }
+
+    /* ---------- adding and editing terms ---------- */
+    function drawChips() {
+      $('chips').innerHTML = ORDER.map(t => {
+        const used = !T[t].multi && S.items.some(i => i.type === t);
+        return `<button type="button" data-add="${t}" ${used ? 'disabled aria-disabled="true"' : ''}>${used ? `${esc(T[t].name)} (added)` : esc(T[t].name)}</button>`;
+      }).join('');
+    }
+    $('chips').addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (b && !b.disabled) addItem(b.dataset.add); });
+    function addItem(type, focus = true) {
+      const v = {}; T[type].fields.forEach(f => { v[f.k] = typeof f.def === 'function' ? f.def() : f.def; });
+      const it = { uid: uid(), type, v }; S.items.push(it); save();
+      drawItems(); renderDoc();
+      if (focus) {
+        const el = document.querySelector(`[data-uid="${it.uid}"]`);
+        if (el) { el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); const first = el.querySelector('input, select, textarea'); if (first) setTimeout(() => first.focus({ preventScroll: true }), 300); }
+      }
+      return it;
+    }
+    function fieldHTML(it, f) {
+      const id = `f-${it.uid}-${f.k}`; const val = it.v[f.k];
+      const hint = f.hint ? `<small>${esc(f.hint)}</small>` : '';
+      const wrapCls = f.type === 'textarea' || (f.type === 'text' && f.k !== 'bank' && f.k !== 'name' && f.k !== 'title') ? 'f full' : 'f';
+      const show = f.show && !f.show(it.v) ? ' hidden' : '';
+      if (f.type === 'check') return `<label class="chk full${show}" data-fk="${f.k}"><input type="checkbox" id="${id}" data-k="${f.k}" ${val ? 'checked' : ''}> <span>${esc(f.label)}</span></label>`;
+      if (f.type === 'select') return `<label class="${wrapCls}${show}" data-fk="${f.k}"><span>${esc(f.label)}</span><select id="${id}" data-k="${f.k}">${f.opts.map(([o, l]) => `<option value="${o}" ${o === val ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>${hint}</label>`;
+      if (f.type === 'textarea') return `<label class="${wrapCls}${show}" data-fk="${f.k}"><span>${esc(f.label)}</span><textarea id="${id}" data-k="${f.k}">${esc(val)}</textarea>${hint}</label>`;
+      const t = f.type === 'number' ? 'number" min="0" step="any" inputmode="decimal' : f.type;
+      return `<label class="${wrapCls}${show}" data-fk="${f.k}"><span>${esc(f.label)}</span><input type="${t}" id="${id}" data-k="${f.k}" value="${esc(val)}" autocomplete="off">${hint}</label>`;
+    }
+    function drawItems() {
+      drawChips();
+      $('clauses').innerHTML = S.items.map((it, i) => {
+        const t = T[it.type];
+        return `<section class="clause" data-uid="${it.uid}" aria-label="${esc(titleOf(it))}">
+          <div class="clause-head"><h3><span>${i + 1}.</span><span class="ttl" style="color:inherit;font-size:inherit;margin:0">${esc(titleOf(it))}</span></h3>
+            <div class="ctrl">
+              <button type="button" class="linkbtn" data-act="up" ${i === 0 ? 'disabled' : ''} aria-label="Move up: ${esc(titleOf(it))}">Move up</button>
+              <button type="button" class="linkbtn" data-act="down" ${i === S.items.length - 1 ? 'disabled' : ''} aria-label="Move down: ${esc(titleOf(it))}">Move down</button>
+              <button type="button" class="linkbtn" data-act="remove" aria-label="Remove: ${esc(titleOf(it))}">Remove</button>
+            </div></div>
+          <p class="blurb">${esc(t.blurb)}</p>
+          <div class="grid3">${t.fields.map(f => fieldHTML(it, f)).join('')}</div>
+          <div class="reads"><b>How it reads</b><span class="txt"></span></div>
+          <ul class="warns"></ul>
+          <details class="talk"><summary>Things to talk through</summary><ul>${t.talk.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>
+        </section>`;
+      }).join('');
+      S.items.forEach(refreshItem);
+    }
+    $('clauses').addEventListener('input', e => {
+      const sec = e.target.closest('.clause'); const k = e.target.dataset.k; if (!sec || !k) return;
+      const it = S.items.find(x => x.uid === sec.dataset.uid); if (!it) return;
+      it.v[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+      // show or hide fields that depend on this one
+      T[it.type].fields.forEach(f => { if (f.show) { const w = sec.querySelector(`[data-fk="${f.k}"]`); if (w) w.classList.toggle('hidden', !f.show(it.v)); } });
+      if (k === 'title') sec.querySelector('.ttl').textContent = titleOf(it);
+      save(); refreshItem(it);
+      // deposits affect pet warnings and the other way around
+      S.items.forEach(o => { if (o !== it && (o.type === 'pets' || o.type === 'deposit')) refreshItem(o); });
+      renderDoc();
+    });
+    $('clauses').addEventListener('click', e => {
+      const b = e.target.closest('[data-act]'); if (!b) return;
+      const sec = b.closest('.clause'); const i = S.items.findIndex(x => x.uid === sec.dataset.uid); if (i < 0) return;
+      const act = b.dataset.act;
+      if (act === 'remove') { S.items.splice(i, 1); }
+      if (act === 'up' && i > 0) [S.items[i - 1], S.items[i]] = [S.items[i], S.items[i - 1]];
+      if (act === 'down' && i < S.items.length - 1) [S.items[i + 1], S.items[i]] = [S.items[i], S.items[i + 1]];
+      save(); drawItems(); renderDoc();
+      const again = act !== 'remove' && document.querySelector(`[data-uid="${sec.dataset.uid}"] [data-act="${act}"]`);
+      if (again && !again.disabled) again.focus(); else { const c = document.querySelector('#chips button:not([disabled])'); if (act === 'remove' && c) c.focus(); }
+    });
+    function warningsFor(it) {
+      try { return T[it.type].warn(it.v) || []; } catch (e) { return []; }
+    }
+    function refreshItem(it) {
+      const sec = document.querySelector(`[data-uid="${it.uid}"]`); if (!sec) return;
+      sec.querySelector('.txt').textContent = T[it.type].text(it.v);
+      const w = warningsFor(it);
+      sec.querySelector('.warns').innerHTML = w.map(x => `<li class="warn ${x.lvl}"><span class="pill">${LEVEL[x.lvl]}</span>${esc(x.msg)}${x.law && x.law.length ? cites(x.law) : ''}</li>`).join('');
+    }
+
+    /* ---------- the rider document ---------- */
+    const tenantNames = () => String(S.basics.tenants || '').split(/,|\band\b|&/).map(s => s.trim()).filter(Boolean);
+    function docParts() {
+      const b = S.basics;
+      const term = b.start || b.end ? `${fill(dlong(b.start))} to ${fill(dlong(b.end))}` : BLANK;
+      return {
+        parties: [['Apartment', fill(b.address)], ['Landlord', fill(b.landlord)], ['Tenant', fill(tenantNames().join(', '))], ['Lease term', term], ['Monthly rent', num(b.rent) ? money(num(b.rent)) : BLANK]],
+        lead: 'This rider is part of the lease for the apartment named above. If this rider and the lease conflict, this rider controls. Everything else in the lease stays the same.',
+        clauses: S.items.map(it => ({ title: titleOf(it), text: T[it.type].text(it.v) }))
+      };
+    }
+    function renderDoc() {
+      if (S.basics.stab === 'yes') { $('doc').innerHTML = '<p class="empty">The builder is off for rent-stabilized apartments.</p>'; $('notesSheet').innerHTML = ''; return; }
+      const p = docParts();
+      const signers = [['Landlord', S.basics.landlord], ...(tenantNames().length ? tenantNames() : ['']).map(n => ['Tenant', n])];
+      $('doc').innerHTML = `<p class="draftline">Draft for attorney review. Not signed.</p>
+        <h3 class="doc-title">Rider to Lease</h3>
+        <p class="parties">${p.parties.map(([k, v]) => `<b>${k}:</b> ${esc(v)}`).join('<br>')}</p>
+        <p class="lead">${esc(p.lead)}</p>
+        ${p.clauses.length ? `<ol>${p.clauses.map(c => `<li><b>${esc(c.title)}.</b> ${esc(c.text)}</li>`).join('')}</ol>` : '<p class="empty">Add a term and it will appear here.</p>'}
+        <div class="sigs">${signers.map(([role, n]) => `<div class="sig">${n ? esc(n) : '&nbsp;'}<span>${role}, signature and date</span></div>`).join('')}</div>`;
+      // notes for the lawyer (printed on a separate page)
+      const notes = S.items.map((it, i) => {
+        const w = warningsFor(it);
+        return `<li><b>${i + 1}. ${esc(titleOf(it))}</b>${w.length ? `<ul>${w.map(x => `<li>${LEVEL[x.lvl]}: ${esc(x.msg)}${x.law ? ` (${x.law.map(k => esc(LAW[k][0])).join('; ')})` : ''}</li>`).join('')}</ul>` : ''}<p style="margin:4px 0 0">To talk through: ${esc(T[it.type].talk.join(' '))}</p></li>`;
+      }).join('');
+      $('notesSheet').innerHTML = `<h4>Notes for the lawyer reviewing this rider</h4><p>Drafted with the Lease Rider Builder as a plain-language starting point. These notes list New York rules the tool flagged for each term. They are general information, not legal advice, and may not cover everything that applies.</p><ul class="nlist">${notes}</ul>`;
+    }
+    function plainText() {
+      const p = docParts(); const lines = ['RIDER TO LEASE', 'Draft for attorney review. Not signed.', ''];
+      p.parties.forEach(([k, v]) => lines.push(`${k}: ${v}`));
+      lines.push('', p.lead, '');
+      p.clauses.forEach((c, i) => { lines.push(`${i + 1}. ${c.title}. ${c.text}`, ''); });
+      lines.push('', `Landlord: ${S.basics.landlord || BLANK}   Signature and date: ____________________`);
+      (tenantNames().length ? tenantNames() : ['']).forEach(n => lines.push(`Tenant: ${n || BLANK}   Signature and date: ____________________`));
+      return lines.join('\n');
+    }
+    $('printBtn').addEventListener('click', () => window.print());
+    $('copyBtn').addEventListener('click', async () => {
+      const b = $('copyBtn');
+      try { await navigator.clipboard.writeText(plainText()); b.textContent = 'Copied'; } catch (e) { b.textContent = 'Copy failed'; }
+      setTimeout(() => { b.textContent = 'Copy text'; }, 1800);
+    });
+    $('wordBtn').addEventListener('click', () => {
+      const html = `<html><head><meta charset="utf-8"><title>Rider to Lease</title><style>body{font-family:'Times New Roman',serif;font-size:12pt;line-height:1.45}h1{text-align:center;font-size:16pt}p,li{margin:0 0 8pt}.draft{color:#a63d2a;font-size:10pt}table{margin-top:28pt;width:100%}td{padding:22pt 12pt 0 0;border-top:1px solid #000;font-size:10pt;vertical-align:top;width:50%}.notes{page-break-before:always;font-size:10.5pt}</style></head><body>${$('doc').innerHTML.replace(/<h3 class="doc-title">/g, '<h1>').replace(/<\/h3>/g, '</h1>').replace('class="draftline"', 'class="draft"').replace(/<div class="sigs">[\s\S]*<\/div>\s*$/, '')}<table><tr>${[['Landlord', S.basics.landlord], ...(tenantNames().length ? tenantNames() : ['']).map(n => ['Tenant', n])].map(([r, n]) => `<td>${n ? esc(n) : '&nbsp;'}<br>${r}, signature and date</td>`).join('</tr><tr>')}</tr></table><div class="notes">${$('notesSheet').innerHTML}</div></body></html>`;
+      const blob = new Blob(['﻿', html], { type: 'application/msword' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Lease rider (draft).doc'; a.textContent = 'Download'; a.hidden = true;
+      document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    });
+    let resetArmed = false;
+    $('resetBtn').addEventListener('click', () => {
+      const b = $('resetBtn');
+      if (!resetArmed) { resetArmed = true; b.textContent = 'Tap again to erase everything'; setTimeout(() => { resetArmed = false; b.textContent = 'Start over'; }, 3500); return; }
+      S = fresh(); try { localStorage.removeItem(KEY); } catch (e) {}
+      document.querySelectorAll('[data-b]').forEach(el => { el.value = S.basics[el.dataset.b] ?? ''; });
+      resetArmed = false; b.textContent = 'Start over'; drawItems(); basicsChanged();
+    });
+
+    /* ---------- the clause checker ---------- */
+    const WORDNUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, 'one and a half': 1.5 };
+    const dollarsNear = (t, re, span = 120) => {
+      const m = t.match(re); if (!m) return null;
+      const around = t.slice(Math.max(0, m.index - span), m.index + m[0].length + span);
+      const d = around.match(/\$\s?([\d,]+(?:\.\d{1,2})?)/); return d ? num(d[1]) : null;
+    };
+    const quoteOf = (raw, re) => {
+      const sentences = raw.replace(/\s+/g, ' ').replace(/([.;])\s+(?=[A-Z(])/g, '$1\u0001').split('\u0001');
+      const s = sentences.find(x => re.test(x.toLowerCase())); if (!s) return '';
+      return s.length > 260 ? s.slice(0, 257) + '…' : s;
+    };
+    const CHECKS = [
+      { id: 'late', re: /late (fee|charge|payment)/, title: 'Late fee', build: 'rentLate', law: ['fees', 'ag'],
+        plain: 'Sets a charge if rent arrives after the due date.',
+        eval(t, rent) {
+          const fee = dollarsNear(t, /late (fee|charge|payment)/); const out = { lvl: 'cap', rule: 'New York allows a late fee only after rent is more than five days late, capped at $50 or 5% of the monthly rent, whichever is less. In a nonpayment eviction case, late fees can’t be the basis for eviction.' };
+          const cap = rent ? Math.min(50, rent * 0.05) : 50;
+          if (fee && fee > cap) { out.lvl = 'void'; out.rule = `This charges ${money(fee)}, over New York’s cap of $50 or 5% of the monthly rent, whichever is less${rent ? ` (${money(Math.round(cap * 100) / 100)} here)` : ''}. A late fee can apply only after rent is more than five days late.`; }
+          const early = t.match(/late[^.]{0,120}?(?:by|after|on) the (\d{1,2})(?:st|nd|rd|th)/) || t.match(/(?:within|after) (\w+) \(?\d*\)? ?days?[^.]{0,60}late|late[^.]{0,80}(?:within|after) (\w+) \(?\d*\)? ?days?/);
+          if (early) { const n = num(early[1]) ?? WORDNUM[(early[1] || early[2] || '').toLowerCase()] ?? num(early[2]); if (n != null && n < 5 && out.lvl !== 'void') { out.lvl = 'void'; out.rule = 'This seems to charge a late fee sooner than New York allows. No late fee can be charged until rent is more than five days late, and the fee is capped at $50 or 5% of the monthly rent, whichever is less.'; } }
+          return out;
+        } },
+      { id: 'deposit', re: /security deposit|security of|as security|deposit/, title: 'Security deposit', build: 'deposit', law: ['deposit', 'ag'],
+        plain: 'Money the landlord holds to cover unpaid rent or damage, returned at the end.',
+        eval(t, rent) {
+          const out = { lvl: 'info', rule: 'New York limits any deposit or advance to one month’s rent in total, and the landlord must return it, or give an itemized statement of what was kept, within 14 days after move-out.' };
+          const mo = t.match(/(one and a half|two|three|four|five|six|\d+(?:\.\d+)?) (?:\(\d+\) )?months?'?s?'? (?:rent )?(?:as |for )?(?:a )?(?:security|deposit)/) || t.match(/(?:security|deposit)[^.]{0,60}?(one and a half|two|three|four|five|six|\d+(?:\.\d+)?) (?:\(\d+\) )?months?/);
+          const n = mo ? (WORDNUM[mo[1]] ?? num(mo[1])) : null;
+          const amt = dollarsNear(t, /security deposit|as security/, 80);
+          const over = (n && n > 1) || (rent && amt && amt > rent);
+          const last = /last month'?s rent/.test(t);
+          if (over || last) {
+            out.lvl = 'void';
+            out.rule = `${over ? 'This asks for more than one month’s rent as a deposit. ' : ''}New York limits any deposit or advance to one month’s rent in total${last ? ', so a landlord can’t collect both last month’s rent and a security deposit' : ''}. The landlord must return the deposit, or an itemized statement of what was kept, within 14 days after move-out.`;
+          }
+          return out;
+        } },
+      { id: 'fees', re: /application fee|processing fee|move-?in fee|amenity fee|administrative fee|admin fee|holding fee|key money|non-?refundable (fee|deposit)|good faith deposit/, title: 'Up-front fees', law: ['fees', 'ag'],
+        plain: 'A charge collected when applying, signing, or moving in.',
+        eval: () => ({ lvl: 'void', rule: 'Apart from a background and credit check fee of up to $20, New York bars landlords from charging application, processing, or other fees before or at the start of a tenancy. Charging “key money” to rent an apartment is a crime.' }) },
+      { id: 'broker', re: /broker'?s? fee|brokerage fee|broker commission|real estate commission/, title: 'Broker fee', law: ['fare'],
+        plain: 'A fee for a real estate broker’s services.',
+        eval: () => ({ lvl: S.basics.city === 'ny' ? 'info' : 'void', rule: 'In New York City, the FARE Act bars landlords and their brokers, including listing agents, from charging tenants a broker fee. A tenant who hires their own broker pays that broker.' }) },
+      { id: 'atty', re: /attorneys?'? ?fees|attorney'?s fees|legal fees|counsel fees|costs of (enforcement|collection)/, title: 'Attorney’s fees', law: ['atty', 'ag'],
+        plain: 'Says who pays lawyers’ fees if there’s a legal dispute about the lease.',
+        eval: () => ({ lvl: 'info', rule: 'If the lease lets the landlord recover attorney’s fees, New York automatically gives the tenant the same right, and a clause waiving that is void. A one-sided fee clause works both ways in practice.' }) },
+      { id: 'habit', re: /as[- ]is|waives? (any )?(claim|right)s? [^.]{0,60}(condition|repair|habitab)|tenant (shall|will|agrees to) (make|be responsible for) (all )?repairs|landlord (shall|will) (not|have no obligation to) (make|perform) (any )?repairs|warranty of habitability/, title: 'Condition of the apartment and repairs', law: ['habit', 'ag'],
+        plain: 'Shifts responsibility for the apartment’s condition or repairs.',
+        eval: t => ({ lvl: /as[- ]is|waive|tenant (shall|will|agrees to) (make|be responsible for)|landlord (shall|will) (not|have no obligation)/.test(t) ? 'void' : 'info', rule: 'New York requires every residential landlord to keep the apartment fit to live in and not dangerous, under the warranty of habitability. A lease can’t waive it, so an “as is” clause doesn’t remove that duty. Tenants can still agree to care for the apartment and pay for damage they cause.' }) },
+      { id: 'negligence', re: /not (be )?(liable|responsible) for (any )?(injur|damage|loss)|hold (the )?(landlord|owner) harmless|releases? (the )?(landlord|owner)|indemnify (and hold harmless )?(the )?(landlord|owner)/, title: 'Limits on the landlord’s liability', law: ['negligence', 'ag'],
+        plain: 'Tries to keep the landlord from being responsible for injuries or damage.',
+        eval: () => ({ lvl: 'void', rule: 'New York doesn’t allow lease clauses that exempt a landlord from liability for injuries or damage caused by the landlord’s own negligence. Clauses covering damage the tenant causes are a different matter.' }) },
+      { id: 'jury', re: /jury/, title: 'Jury trial waiver', law: ['jury', 'ag'],
+        plain: 'Gives up the right to a jury if there’s a lawsuit.',
+        eval: t => ({ lvl: /waive/.test(t) ? 'cap' : 'info', rule: 'New York doesn’t allow a lease to waive the tenant’s right to a jury in lawsuits for personal injury or property damage. Waivers for other kinds of disputes are treated differently, so ask a lawyer.' }) },
+      { id: 'occupancy', re: /occupied (only|solely) by|(only|solely) (by )?(the )?(tenants?|persons?) (named|listed)|no (other )?(occupants|roommates)|no one other than/, title: 'Who can live there', law: ['occ', 'ag'],
+        plain: 'Limits who may live in the apartment.',
+        eval: () => ({ lvl: 'void', rule: 'A New York lease can’t stop a tenant from living with immediate family, plus one additional occupant and that person’s dependent children. Landlords can still limit the total number of people to meet overcrowding standards.' }) },
+      { id: 'children', re: /no children|child-?free|without children|not have children/, title: 'Children', law: ['children', 'ag'],
+        plain: 'Restricts tenants with children.',
+        eval: () => ({ lvl: 'void', rule: 'New York bars refusing to rent to people with children or giving them worse terms, and a lease can’t require a tenant to stay childless. Certain senior housing is exempt.' }) },
+      { id: 'sublet', re: /sublet|sublease|sub-let|assign (this|the) lease/, title: 'Subletting', build: 'sublet', law: ['sublet', 'ag'],
+        plain: 'Controls whether the tenant can let someone else live there or take over the lease.',
+        eval: t => ({ lvl: /(not|never|no) [^.]{0,30}(sublet|sublease)|(sublet|sublease|subletting)[^.]{0,30}(prohibited|not permitted|not allowed|forbidden)/.test(t) && !/consent/.test(t) && S.basics.units !== '3-' ? 'cap' : 'info', rule: 'In buildings with four or more apartments, tenants have a right to sublet with the landlord’s advance written consent, which can’t be unreasonably withheld, so a flat ban won’t hold up there. Buildings with three or fewer apartments have no such right.' }) },
+      { id: 'mitigate', re: /(balance|remainder|rest|entire) of the (rent|lease|term)|accelerat|(liable|responsible) for (all )?(the )?rent (until|through) the end/, title: 'Rent after an early move-out', build: 'earlyEnd', law: ['mitigate', 'ag'],
+        plain: 'Says what the tenant owes if they leave before the lease ends.',
+        eval: () => ({ lvl: 'cap', rule: 'If a tenant leaves early, a New York landlord must make reasonable efforts to re-rent, and a lease can’t remove that duty. If a new tenant pays the same or more, the old tenant owes no more rent.' }) },
+      { id: 'autorenew', re: /automatic(ally)? renew|auto-?renew|shall renew automatically/, title: 'Automatic renewal', build: 'renewal', law: ['autorenew', 'ag'],
+        plain: 'Renews the lease unless someone gives notice.',
+        eval: () => ({ lvl: 'cap', rule: 'For an automatic renewal clause to bind the tenant, the landlord must remind the tenant of it in writing 15 to 30 days before the tenant’s deadline to give notice.' }) },
+      { id: 'pledge', re: /pledge|lien on (the )?(tenant'?s )?(furniture|property|belongings|possessions)|security interest in/, title: 'Tenant’s belongings as security', law: ['pledge', 'ag'],
+        plain: 'Uses the tenant’s furniture or belongings as security for rent.',
+        eval: () => ({ lvl: 'void', rule: 'New York doesn’t allow a lease clause that pledges a tenant’s furniture as security for rent.' }) },
+      { id: 'pets', re: /\bpets?\b|\bdogs?\b|\bcats?\b|animals?/, title: 'Pets', build: 'pets', law: ['ag', 'hud', 'hudRescind'],
+        plain: 'Controls whether animals are allowed.',
+        eval: t => ({ lvl: 'info', rule: `${S.basics.city === 'nyc' && /no (pets|dogs|cats|animals)|(pets|animals)[^.]{0,30}(not permitted|prohibited|not allowed)/.test(t) ? 'In New York City apartment buildings, if a tenant keeps a pet openly for three months and the owner knows, a no-pet clause is waived. ' : ''}Animals kept because of a disability are handled as accommodation requests under fair housing laws, not as pets, and blind or deaf tenants may keep guide or service dogs regardless of a no-pet clause. Federal guidance on assistance animals was rescinded in 2026.` }) },
+      { id: 'possession', re: /possession|not (be )?ready|delay in (occupancy|delivery)|unable to deliver/, title: 'Move-in and possession', build: 'moveIn', law: ['possession'],
+        plain: 'Covers what happens if the apartment isn’t available when the lease starts.',
+        eval: t => ({ lvl: /(no|not) (be )?liable|no (claim|abatement)|shall not (terminate|affect)/.test(t) ? 'ask' : 'info', rule: 'Unless the lease says otherwise, New York treats every lease as promising possession when the term starts and lets the tenant cancel and get back what was paid if that doesn’t happen. A clause that limits this changes that default, so read it closely.' }) },
+      { id: 'increase', re: /rent increase|increase (the|in) rent|renewal (rent|lease)/, title: 'Rent increases and renewals', build: 'renewal', law: ['notice', 'goodcause', 'ag'],
+        plain: 'Sets how the rent can change.',
+        eval: () => ({ lvl: 'info', rule: 'A landlord planning an increase of 5% or more, or not renewing, must give 30, 60, or 90 days’ written notice depending on how long the tenant has lived there. Apartments covered by Good Cause Eviction have a presumed limit on increases (inflation plus 5%, never more than 10%).' }) }
+    ];
+    const LEGALESE = ['herein', 'hereinafter', 'heretofore', 'hereunder', 'hereby', 'thereof', 'therein', 'whereas', 'witnesseth', 'notwithstanding', 'aforesaid', 'aforementioned', 'said premises', 'pursuant to', 'inure'];
+    function checkText(raw, rent) {
+      const t = ' ' + String(raw || '').toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ') + ' ';
+      const out = [];
+      for (const c of CHECKS) {
+        if (!c.re.test(t)) continue;
+        const r = c.eval(t, rent);
+        out.push({ id: c.id, title: c.title, plain: c.plain, rule: r.rule, lvl: r.lvl, law: c.law, build: c.build, quote: quoteOf(raw, c.re) });
+      }
+      // plain-language check
+      const words = t.split(/\s+/).filter(Boolean).length;
+      const sents = Math.max(1, (String(raw).match(/[.;!?](\s|$)/g) || []).length);
+      const hits = LEGALESE.filter(w => t.includes(' ' + w));
+      if (words > 30 && (hits.length >= 3 || words / sents > 38)) out.push({ id: 'plain', title: 'Plain language', lvl: 'info', law: ['plain'], plain: `This reads like legalese${hits.length ? ` (${hits.slice(0, 5).join(', ')})` : ''}${words / sents > 38 ? `, with long sentences averaging about ${Math.round(words / sents)} words` : ''}.`, rule: 'New York requires residential leases to be written clearly, in words with common, everyday meanings. Plain wording also makes it easier for both sides to know what they agreed to.' });
+      const rank = { void: 0, cap: 1, ask: 2, info: 3 };
+      return out.sort((a, b) => rank[a.lvl] - rank[b.lvl]);
+    }
+    function runCheck() {
+      const raw = $('ckText').value; const rent = num($('ckRent').value);
+      S.ckText = raw; S.ckRent = $('ckRent').value; save();
+      if (!raw.trim()) { $('ckOut').innerHTML = '<p class="small">Paste some lease language above, then choose Check it.</p>'; return; }
+      const res = checkText(raw, rent);
+      const counts = ['void', 'cap'].map(l => res.filter(r => r.lvl === l).length);
+      const head = res.length
+        ? `<p>${res.length === 1 ? 'One thing' : `${res.length} things`} to look at${counts[0] ? `, including ${counts[0]} term${counts[0] === 1 ? '' : 's'} New York won’t enforce as written` : ''}. These notes are general information about New York law, not advice about your lease.</p>`
+        : '<p>Nothing here matched the rules this tool knows about. That doesn’t mean the clause is fine; it only checks common New York issues. A lawyer can review the rest.</p>';
+      $('ckOut').innerHTML = '<h2>What it found</h2>' + head + res.map(r => `<div class="result">
+          <span class="tagline ${r.lvl}">${LEVEL[r.lvl]}</span>
+          <h3>${esc(r.title)}</h3>
+          ${r.quote ? `<p class="quote">${esc(r.quote)}</p>` : ''}
+          <p><span class="lbl">In plain English:</span> ${esc(r.plain)}</p>
+          <p><span class="lbl">New York law:</span> ${esc(r.rule)}</p>
+          ${cites(r.law)}
+          ${r.build && S.basics.stab !== 'yes' ? `<button type="button" class="mk" data-build="${r.build}">Write a clear version in the builder</button>` : ''}
+        </div>`).join('');
+    }
+    $('ckGo').addEventListener('click', runCheck);
+    $('ckText').addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') runCheck(); });
+    $('ckClear').addEventListener('click', () => { $('ckText').value = ''; $('ckOut').innerHTML = ''; S.ckText = ''; save(); $('ckText').focus(); });
+    $('ckEx').addEventListener('click', () => {
+      $('ckText').value = 'Tenant shall pay a late charge of $100 if rent is not received by the 3rd day of the month. Tenant shall deposit two months’ rent as security and shall also pay last month’s rent in advance. A non-refundable move-in fee of $250 is due at lease signing. Tenant accepts the premises as is and waives any claim regarding their condition. Landlord shall not be liable for any injury or damage to persons or property in or about the premises. Tenant waives trial by jury in any action arising out of this lease. Tenant shall pay Landlord’s attorneys’ fees in any proceeding to enforce this lease. The premises shall be occupied only by the Tenant named herein, and Tenant shall not sublet the premises. If Tenant vacates early, Tenant remains liable for the balance of the rent for the remainder of the term.';
+      $('ckRent').value = $('ckRent').value || '2400';
+      runCheck(); $('ckOut').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    });
+    $('ckOut').addEventListener('click', e => {
+      const b = e.target.closest('[data-build]'); if (!b) return;
+      const type = b.dataset.build;
+      setMode('build');
+      const existing = !T[type].multi && S.items.find(i => i.type === type);
+      if (existing) { const el = document.querySelector(`[data-uid="${existing.uid}"]`); if (el) el.scrollIntoView({ block: 'start' }); }
+      else addItem(type);
+    });
+
+    /* ---------- modes ---------- */
+    function setMode(m) {
+      S.mode = m; save();
+      $('tabBuild').setAttribute('aria-selected', String(m === 'build'));
+      $('tabCheck').setAttribute('aria-selected', String(m === 'check'));
+      $('tabBuild').tabIndex = m === 'build' ? 0 : -1; $('tabCheck').tabIndex = m === 'check' ? 0 : -1;
+      $('builderPane').classList.toggle('hidden', m !== 'build');
+      $('checkerPane').classList.toggle('hidden', m !== 'check');
+    }
+    $('tabBuild').addEventListener('click', () => setMode('build'));
+    $('tabCheck').addEventListener('click', () => setMode('check'));
+    document.querySelector('.modes').addEventListener('keydown', e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      const next = S.mode === 'build' ? 'check' : 'build'; setMode(next); $(next === 'build' ? 'tabBuild' : 'tabCheck').focus();
+    });
+
+    /* ---------- sources ---------- */
+    $('sourceList').innerHTML = Object.keys(LAW).map(k => `<li><a href="${LAW[k][1]}" target="_blank" rel="noopener">${esc(LAW[k][0])}</a></li>`).join('');
+
+    /* ---------- start ---------- */
+    const qp = new URLSearchParams(location.search);
+    if (qp.get('mode') === 'check') S.mode = 'check';
+    $('ckText').value = S.ckText || ''; $('ckRent').value = S.ckRent || '';
+    drawItems(); basicsChanged(); setMode(S.mode || 'build');
+    if (S.mode === 'check' && S.ckText) runCheck();
+  })();
+  </script>
+</body>
+</html>

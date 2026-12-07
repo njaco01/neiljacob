@@ -24,6 +24,11 @@ This is Neil's personal site: a hub for small side projects that run in the brow
   The heat panel uses Open-Meteo (credit is in Sources) plus New York time. The apartment box filters violations and
   fetches that apartment's complaints on demand. Recently viewed buildings live in localStorage (kyb-recent) only.
   Shareable links: ?bbl=&bin=&a=&boro=&hood=&zip=&lat=&lon=.
+- Lease Rider Builder (projects/lease-rider/) is New York only and neutral between landlord and tenant. "Build a rider" turns
+  agreed terms into plain-language clauses with warnings (Won't hold up / Limited by law / Ask a lawyer / Good to know) and
+  a printed "Notes for the lawyer" page; "Check a clause" matches pasted lease text against New York rules (238-a fees,
+  7-108 deposits, 235-b, 5-321, 259-c, 235-f, 226-b, 227-e, 5-905, FARE Act, Good Cause). Not for rent-stabilized units
+  (builder turns off). Saves only to localStorage (lease-rider-v1). Rules last checked Dec 7, 2026; ?mode=check opens the checker.
 - Use RELATIVE links only (`projects/x/`, `../../styles.css`), never ones starting with `/`.
   The site is currently served from a subpath (njaco01.github.io/neiljacob/) and will later move
   to a custom domain at the root; relative links work in both places.
