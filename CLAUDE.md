@@ -76,3 +76,11 @@ This is Neil's personal site: a hub for small side projects that run in the brow
   Avoid generic tells: no all-caps eyebrow labels, no middle-dot meta strings, no arrows tacked onto links,
   no big-number stat tiles, no identical rounded cards for lists. Pre-refresh version: commit d346471.
 - Cache busting: every local CSS/JS link carries ?v=VERSION. Bump it in all pages whenever CSS or JS changes, or visitors may see new HTML with old styles (GitHub Pages caches files ~10 minutes).
+- Spanish: pages are written in English and i18n.js swaps in Spanish (?lang=es, or the switch by the back link; remembered per device).
+  Words live in es/<page>.js as ["English", "Spanish"] pairs, matched on the exact English text, so WHEN YOU CHANGE ENGLISH TEXT, UPDATE
+  ITS PAIR TOO or that line falls back to English. {0} is a value the page fills in, {1?s} is a conditional ending, {2*} is the user's own words.
+  A line must be all Spanish or all English, never mixed. Use usted, and the agency names New York uses in its own Spanish materials.
+  Mark things that must stay English with data-i18n="off" (the lease draft and lawyer notes, pasted contracts, HPD's violation notes).
+  To check: open each page with ?lang=es, use every option, and look for leftover English; check that numbers match in every pair.
+  Not translated: Deep Dicta and Sufficient Depth (answers are typed in English, and the LSAT is in English).
+  A fluent speaker has to review the legal tools before this merges to main.

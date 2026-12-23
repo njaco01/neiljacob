@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Know Your Building · Neil Jacob</title>
   <meta name="description" content="Look up any New York City apartment building's public record: housing code violations, tenant complaints, Housing Court repair cases, and evictions, live from NYC Open Data.">
-  <link rel="stylesheet" href="../../styles.css?v=20261223a">
-  <link rel="stylesheet" href="../law-tools.css?v=20261223a">
+  <link rel="stylesheet" href="../../styles.css?v=20261223b">
+  <link rel="stylesheet" href="../law-tools.css?v=20261223b">
   <style>
     :root {
       --c: #a63d2a; --b: #c98a1c; --a: #3f7d70; --i: #7a7f86;
@@ -180,12 +180,15 @@
     }
   </style>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-  <script src="../../analytics.js?v=20261223a" defer></script>
+  <script src="../../analytics.js?v=20261223b" defer></script>
   <meta property="og:title" content="Know Your Building · Neil Jacob">
   <meta property="og:description" content="Any NYC apartment building's public record: violations, complaints, Housing Court repair cases, and evictions, live from NYC Open Data.">
   <meta property="og:image" content="https://njaco01.github.io/neiljacob/og.png">
   <meta property="og:url" content="https://njaco01.github.io/neiljacob/projects/know-your-building/">
   <link rel="canonical" href="https://njaco01.github.io/neiljacob/projects/know-your-building/">
+  <link rel="alternate" hreflang="en" href="https://njaco01.github.io/neiljacob/projects/know-your-building/">
+  <link rel="alternate" hreflang="es" href="https://njaco01.github.io/neiljacob/projects/know-your-building/?lang=es">
+  <script src="../../i18n.js?v=20261223b" data-page="know-your-building"></script>
   <link rel="manifest" href="../../manifest.webmanifest">
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -835,7 +838,7 @@
         const where = [r.apartment && r.apartment !== 'NA' ? `Apt ${esc(r.apartment)}` : 'Common area', storyKey(r.story) === 'cellar' ? 'cellar' : (/^\d+$/.test(st) && +st > 0 ? `floor ${+st}` : '')].filter(Boolean).join(', ');
         return `<li><span class="badge ${c}" aria-label="Class ${c}">${c}</span><div>
           <div class="vmeta">Issued ${dstr(r.novissueddate)}. ${where}${r.rentimpairing === 'Y' ? '<span class="tag">Rent-impairing</span>' : ''}</div>
-          <div class="vdesc">${esc(cleanDesc(r.novdescription))}</div></div></li>`;
+          <div class="vdesc" lang="en" data-i18n="off">${esc(cleanDesc(r.novdescription))}</div></div></li>`;
       }).join('') : `<li><span class="none">${apt ? `No open violations listed for apartment ${esc(apt)}${violState.filter !== 'all' ? ' in this class' : ''}.` : 'None in this class.'}</span></li>`;
       $('vmore').classList.toggle('hidden', pick.length <= shown);
       $('vmore').textContent = `Show more (${fmt(Math.max(0, pick.length - shown))} left)`;

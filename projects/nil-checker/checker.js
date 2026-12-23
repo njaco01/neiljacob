@@ -282,7 +282,7 @@
       <h2 id="foundH">Terms to look at</h2>
       ${res.length ? `<p class="ck-sum">${res.length === 1 ? 'One thing to look at.' : `${res.length} things to look at.`}${stops ? ` ${stops === 1 ? 'One of them is worth getting help with before anyone signs.' : `${stops} of them are worth getting help with before anyone signs.`}` : ''} Where the bill doesn’t change a term, only today’s rules are listed.</p>
       <div class="ck-grid">
-        <div class="marked-col"><h3 class="mk-h">Your text, marked up</h3><div class="marked" id="marked" tabindex="0" role="region" aria-label="Your text, marked up">${m.html}</div></div>
+        <div class="marked-col"><h3 class="mk-h">Your text, marked up</h3><div class="marked" id="marked" data-i18n="off" tabindex="0" role="region" aria-label="Your text, marked up">${m.html}</div></div>
         <ol class="findings">${res.map((r, i) => finding(r, i + 1, m.has.has(i + 1))).join('')}</ol>
       </div>` : '<p class="ck-sum">Nothing here matched the terms this tool looks for. That doesn’t mean the deal is fine. A lawyer can review the rest.</p>'}
       <h2>Before and after signing</h2>

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lease Rider Builder · Neil Jacob</title>
   <meta name="description" content="Put extra lease terms into clear writing both sides can read, check clauses against New York rules, and take the draft to a lawyer.">
-  <link rel="stylesheet" href="../../styles.css?v=20261223a">
-  <link rel="stylesheet" href="../law-tools.css?v=20261223a">
+  <link rel="stylesheet" href="../../styles.css?v=20261223b">
+  <link rel="stylesheet" href="../law-tools.css?v=20261223b">
   <style>
     :root { --void: #a63d2a; --cap: #8a5a0c; --ask: #1f5f8b; --info: #2e6a5d; --sun: #f2b84b; --rule: #c9d7d1; --field: #fbfdfc; }
     .tool .wrap { max-width: 1180px; }
@@ -78,7 +78,7 @@
     .c-body .blurb { color: var(--muted); font-size: .92rem; margin: -2px 0 14px; max-width: 64ch; }
     .reads { margin: 14px 0 0; padding: 13px 15px; background: #fff; border: 1px solid var(--line); border-radius: 6px; font-family: "Caslon", Georgia, serif; font-size: 1.02rem; line-height: 1.6; }
     .reads b { font-family: "Public Sans", sans-serif; font-size: .8rem; color: var(--muted); display: block; font-weight: 600; margin-bottom: 4px; }
-    @media (min-width: 981px) { .reads { display: none; } }
+    @media (min-width: 981px) { html:not([lang=es]) .reads { display: none; } }  /* in Spanish, always show what the English clause says */
     .warns { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }
     .warn { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 0 10px; padding: 10px 13px; border-radius: 7px; font-size: .92rem; line-height: 1.5; background: #e9f2ee; }
     .warn .ic { margin-top: 2px; color: var(--info); }
@@ -227,12 +227,15 @@
     }
   </style>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-  <script src="../../analytics.js?v=20261223a" defer></script>
+  <script src="../../analytics.js?v=20261223b" defer></script>
   <meta property="og:title" content="Lease Rider Builder · Neil Jacob">
   <meta property="og:description" content="Put extra lease terms into clear writing both sides can read, check clauses against New York rules, and take the draft to a lawyer.">
   <meta property="og:image" content="https://njaco01.github.io/neiljacob/og.png">
   <meta property="og:url" content="https://njaco01.github.io/neiljacob/projects/lease-rider/">
   <link rel="canonical" href="https://njaco01.github.io/neiljacob/projects/lease-rider/">
+  <link rel="alternate" hreflang="en" href="https://njaco01.github.io/neiljacob/projects/lease-rider/">
+  <link rel="alternate" hreflang="es" href="https://njaco01.github.io/neiljacob/projects/lease-rider/?lang=es">
+  <script src="../../i18n.js?v=20261223b" data-page="lease-rider"></script>
   <link rel="manifest" href="../../manifest.webmanifest">
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -308,9 +311,9 @@
           <div class="review" id="review" aria-live="polite"></div>
           <div class="sheet-stack">
             <svg class="staple" viewBox="0 0 50 12" aria-hidden="true" focusable="false"><rect x="1" y="3" width="48" height="6" rx="3" fill="#a9b4b8" stroke="#6f7c81" stroke-width="1"/><path d="M5 5.2h40" stroke="#e4eaec" stroke-width="1.2" stroke-linecap="round"/></svg>
-            <div class="doc" id="doc" tabindex="0" role="region" aria-label="Draft rider"></div>
+            <div class="doc" id="doc" data-i18n="off" tabindex="0" role="region" aria-label="Draft rider"></div>
           </div>
-          <div class="notes-sheet" id="notesSheet"></div>
+          <div class="notes-sheet" id="notesSheet" data-i18n="off"></div>
           <div class="actions">
             <button type="button" class="primary" id="printBtn">Print or save as PDF</button>
             <button type="button" id="wordBtn">Download for Word</button>
@@ -894,13 +897,13 @@
     }
     function renderDoc() {
       renderReview();
-      if (S.basics.stab === 'yes') { $('doc').innerHTML = '<p class="empty">The builder is off for rent-stabilized apartments.</p>'; $('notesSheet').innerHTML = ''; updateJump(); return; }
+      if (S.basics.stab === 'yes') { $('doc').innerHTML = '<p class="empty" data-i18n="on">The builder is off for rent-stabilized apartments.</p>'; $('notesSheet').innerHTML = ''; updateJump(); return; }
       const p = docParts();
       $('doc').innerHTML = `<p class="draftline">Draft for attorney review. Not signed.</p>
         <h3 class="doc-title">Rider to Lease</h3>
         <dl class="parties-list">${p.parties.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
         <p class="lead">${esc(p.lead)}</p>
-        ${p.clauses.length ? `<ol>${p.clauses.map(c => `<li data-uid="${c.uid}"${c.uid === activeUid ? ' class="active"' : ''}>${c.worst ? `<span class="mflag ${c.worst}" title="${LEVEL[c.worst]}">${icon(c.worst, 16)}<span class="vh">Flagged: ${LEVEL[c.worst]}.</span></span>` : ''}<b>${esc(c.title)}.</b> ${esc(c.text)}</li>`).join('')}</ol>` : '<p class="empty">Add a term and it will appear here.</p>'}
+        ${p.clauses.length ? `<ol>${p.clauses.map(c => `<li data-uid="${c.uid}"${c.uid === activeUid ? ' class="active"' : ''}>${c.worst ? `<span class="mflag ${c.worst}" title="${LEVEL[c.worst]}">${icon(c.worst, 16)}<span class="vh">Flagged: ${LEVEL[c.worst]}.</span></span>` : ''}<b>${esc(c.title)}.</b> ${esc(c.text)}</li>`).join('')}</ol>` : '<p class="empty" data-i18n="on">Add a term and it will appear here.</p>'}
         <div class="sigs">${signers().map(([role, n]) => `<div class="sig">${n ? esc(n) : '&nbsp;'}<span>${role}, signature and date</span></div>`).join('')}</div>`;
       $('notesSheet').innerHTML = notesHTML();
       updateJump();
@@ -1108,7 +1111,7 @@
         <div>
           <p class="f-lvl">${icon(r.lvl, 16)}<span>${LEVEL[r.lvl]}</span></p>
           <h3>${esc(r.title)}</h3>
-          ${r.quote ? `<p class="quote">${esc(r.quote)}</p>` : ''}
+          ${r.quote ? `<p class="quote" data-i18n="off">${esc(r.quote)}</p>` : ''}
           <p><span class="lbl">In plain English:</span> ${esc(r.plain)}</p>
           <p><span class="lbl">New York law:</span> ${esc(r.rule)}</p>
           ${cites(r.law)}
@@ -1127,7 +1130,7 @@
       $('ckOut').innerHTML = `<h2>What it found</h2>
         <p class="ck-sum">${res.length === 1 ? 'One thing' : `${res.length} things`} to look at${nVoid ? `, including ${nVoid} term${nVoid === 1 ? '' : 's'} New York won’t enforce as written` : ''}. These notes are general information about New York law, not advice about your lease.</p>
         <div class="ck-grid">
-          <div class="marked-col"><h3 class="mk-h">Your text, marked up</h3><div class="marked" id="marked" tabindex="0" role="region" aria-label="Your text, marked up">${m.html}</div></div>
+          <div class="marked-col"><h3 class="mk-h">Your text, marked up</h3><div class="marked" id="marked" data-i18n="off" tabindex="0" role="region" aria-label="Your text, marked up">${m.html}</div></div>
           <ol class="findings">${res.map((r, i) => findingHTML(r, i + 1, m.has.has(i + 1))).join('')}</ol>
         </div>`;
     }

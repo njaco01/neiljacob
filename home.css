@@ -72,7 +72,7 @@ html { scroll-behavior: smooth; }
   text-shadow: 0 2px 40px rgba(255, 255, 255, .45);
 }
 .hero-text p { font-size: clamp(1.02rem, 2.4vw, 1.22rem); margin: 0 auto; max-width: 30em; color: #1f4a66; }
-.hero-links { margin-top: 18px; display: flex; gap: 28px; justify-content: center; }
+.hero-links { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px clamp(16px, 6vw, 28px); justify-content: center; }
 .hero-links a {
   color: #10324a; font-weight: 600; font-size: 1rem; text-decoration: none;
   padding: 4px 0; background: linear-gradient(currentColor, currentColor) left bottom / 100% 1.5px no-repeat;
