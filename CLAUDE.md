@@ -83,4 +83,5 @@ This is Neil's personal site: a hub for small side projects that run in the brow
   Mark things that must stay English with data-i18n="off" (the lease draft and lawyer notes, pasted contracts, HPD's violation notes).
   To check: open each page with ?lang=es, use every option, and look for leftover English; check that numbers match in every pair.
   Not translated: Deep Dicta and Sufficient Depth (answers are typed in English, and the LSAT is in English).
-  A fluent speaker has to review the legal tools before this merges to main.
+  Published Dec 23, 2026 at Neil's request BEFORE a fluent speaker reviewed it, so every Spanish page shows a "Traducción en revisión" note.
+  Keep the note until a page is reviewed, then add that page's name to REVIEWED in i18n.js.

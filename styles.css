@@ -50,4 +50,6 @@ a { color: var(--accent); }
 .lang-switch { font-size: .95rem; }
 .back + .lang-switch { float: right; color: inherit; }
 .tool .back + .lang-switch { color: var(--accent); }
-.lang-note { font-size: .85rem; color: var(--muted); margin: 0 0 14px; }
+.lang-note { font-size: .92rem; line-height: 1.5; max-width: 72ch; margin: 8px 0 20px; padding: 2px 0 2px 14px; border-left: 3px solid #f2b84b; color: inherit; }
+.lang-note a { color: inherit; }
+.ocean .lang-note { color: #dcebf0; }

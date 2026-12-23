@@ -10,6 +10,7 @@
   let lang = q === 'es' || q === 'en' ? q : '';
   try { if (lang) localStorage.setItem('lang', lang); else lang = localStorage.getItem('lang') || 'en'; } catch (e) { lang = lang || 'en'; }
   const es = lang === 'es';
+  const REVIEWED = [];   // pages whose Spanish a fluent speaker has approved, like 'claim-deadlines'
   window.tr = s => s;
 
   /* ---------- the switch ---------- */
@@ -20,11 +21,14 @@
     const u = new URL(location.href); u.searchParams.set('lang', es ? 'en' : 'es'); a.href = u.search + u.hash;
     const back = document.querySelector('.tool .back, .wrap > .back, a.back'), nav = document.querySelector('.hero-links');
     if (nav) nav.append(a); else if (back) back.after(a); else return;
-    if (es && document.body.classList.contains('tool')) {
-      const n = document.createElement('p'); n.className = 'lang-note'; n.dataset.i18n = 'off';
-      n.textContent = 'Traducción para su comodidad. Las leyes y los formularios enlazados están en inglés.';
-      const h = document.querySelector('h1'); if (h) h.after(n);
-    }
+    if (!es) return;
+    // Shown until a fluent speaker has read the page. To take it down for reviewed pages, add their names to REVIEWED.
+    const n = document.createElement('p'), en = document.createElement('a'), h = document.querySelector(nav ? '#projects .section-title' : 'h1');
+    n.className = 'lang-note'; n.dataset.i18n = 'off';
+    const b = document.createElement('b'), tool = document.body.classList.contains('tool'), pending = !REVIEWED.includes(page);
+    if (pending) { b.textContent = 'Traducción en revisión.'; n.append(b, ' Todavía no la ha revisado una persona con dominio del español, así que puede tener errores. Si algo no queda claro, guíese por la '); en.href = a.href; en.textContent = 'versión en inglés'; en.hreflang = 'en'; n.append(en, '.'); }
+    if (tool) n.append(' Las leyes y los formularios enlazados están en inglés.');
+    if (h && n.textContent) h.after(n);
   }
   const ready = f => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', f) : f();
   if (!es) { ready(addSwitch); return; }
