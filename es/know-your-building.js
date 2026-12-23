@@ -150,7 +150,7 @@
 ["Show the whole building","Mostrar todo el edificio"],
 ["All classes","Todas las clases"],
 ["Show more","Mostrar más"],
-["Apt {0}","Apto. {0*}"],
+["Apt {0}","Apto. {0}"],
 ["Common area","Área común"],
 ["floor {0}","piso {0}"],
 ["Rent-impairing","Afecta la renta"],
@@ -317,7 +317,6 @@
 ["none","ninguna"],
 ["e.g. 9B","p. ej., 9B"],
 ["Opened","Abierto (sin fecha)"],
-["Issued {0}. {1}, {2}","Emitida el {0}. {1}, {2}"],
 ["Issued {0}. {1}","Emitida el {0}. {1}"],
 ["immediately hazardous (class C)","de peligro inmediato (clase C)"],
 ["hazardous (class B)","peligrosas (clase B)"],
@@ -327,5 +326,11 @@
 ["{0} open violation is flagged rent-impairing. See the note under “If you live in the building.”","{0} infracción abierta está marcada como “rent-impairing”. Vea la nota en “Si vive en el edificio”."],
 ["Common area, floor {0}","Área común, piso {0*}"],
 ["No open violations listed for apartment {0}.","No aparecen infracciones abiertas para el apartamento {0*}."],
-["No open violations listed for apartment {0} in this class.","No aparecen infracciones abiertas de esta clase para el apartamento {0*}."]
+["No open violations listed for apartment {0} in this class.","No aparecen infracciones abiertas de esta clase para el apartamento {0*}."],
+["Apt {0}, floor {1}","Apto. {0*}, piso {1*}"],
+["Apt {0}, cellar","Apto. {0*}, sótano"],
+["Common area, cellar","Área común, sótano"],
+["Opened {0}. Judgment entered","Abierto el {0}. Hay sentencia"],
+["Opened. Judgment entered","Abierto (sin fecha). Hay sentencia"],
+["Opened . Judgment entered","Abierto (sin fecha). Hay sentencia"]
 ];
