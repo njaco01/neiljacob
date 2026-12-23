@@ -37,30 +37,30 @@
   /* ---------- looking lines up ---------- */
   const exact = new Map(), lower = new Map(), pats = [];   // lower: words that show up in either case
   const MON = { jan: 'enero', feb: 'febrero', mar: 'marzo', apr: 'abril', may: 'mayo', jun: 'junio', jul: 'julio', aug: 'agosto', sep: 'septiembre', oct: 'octubre', nov: 'noviembre', dec: 'diciembre' };
+  const DAY = { Mon: 'lunes', Tue: 'martes', Wed: 'miércoles', Thu: 'jueves', Fri: 'viernes', Sat: 'sábado', Sun: 'domingo' };
   const M = '(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)';
-  const RX = { full: new RegExp(`\\b${M}\\.? (\\d{1,2}), (\\d{4})\\b`, 'g'), my: new RegExp(`^${M} (\\d{4})$`) };
-  const dates = s => s.replace(RX.full, (m, a, d, y) => `${+d} de ${MON[a.slice(0, 3).toLowerCase()]} de ${y}`).replace(RX.my, (m, a, y) => `${MON[a.slice(0, 3).toLowerCase()]} de ${y}`);
+  const RX = { full: new RegExp(`(?:\\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun), )?\\b${M}\\.? (\\d{1,2}), (\\d{4})\\b`, 'g'), my: new RegExp(`^${M} (\\d{4})$`) };
+  const dates = s => s.replace(RX.full, (m, w, a, d, y) => `${w ? DAY[w] + ', ' : ''}${+d} de ${MON[a.slice(0, 3).toLowerCase()]} de ${y}`).replace(RX.my, (m, a, y) => `${MON[a.slice(0, 3).toLowerCase()]} de ${y}`);
   const norm = s => s.replace(/\s+/g, ' ').trim();
   function load(list) {
     for (const [en, sp] of list) {
-      if (!/\{\d+\}/.test(en)) { if (!exact.has(en)) exact.set(en, sp); if (en === en.toLowerCase()) lower.set(en, sp); continue; }
+      if (!/\{\d+\}/.test(en)) { if (!exact.has(en)) exact.set(en, sp); if (/^[a-z]/.test(en)) lower.set(en.toLowerCase(), sp); continue; }
       const ids = []; const src = en.split(/\{(\d+)\}/).map((p, i) => i % 2 ? (ids.push(p), '(.*?)') : p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('');
       pats.push({ re: new RegExp(`^${src}$`), ids, sp, free: new Set([...sp.matchAll(/\{(\d+)\*\}/g)].map(x => x[1])), w: en.replace(/\{\d+\}/g, '').replace(/[^a-z]/gi, '').length });
     }
     pats.sort((a, b) => b.w - a.w);
   }
   const BREAK = /[.!?]”? ["“(]?[A-Z$\d]/;                    // a sentence ends and another begins
-  const PLAIN = /^[\s\d.,:;$%£°()\/+×#-]*(?:st|nd|rd|th|M|K|x|s)?$|^[A-Z]$/;  // numbers, money, percentages
+  const PLAIN = /^[\s\d.,:;$%£°()\/+×#-]*(?:st|nd|rd|th|M|K|x|s)?$|^[A-Z]$|^(?=.*\d)[A-Z\d\/-]{1,8}$/;  // numbers, money, percentages, apartment numbers
   // Fill in a matched pattern. Gives up (null) rather than mixing two languages in one line.
   function fill(p, m, deep) {
     const val = {};
-    const ENG = /\b(the|and|of|to|for|with|is|are|will|must|by|this|that)\b/i;
     for (let i = 0; i < p.ids.length; i++) {
       const id = p.ids[i], v = m[i + 1];
       if (p.free.has(id) || !v || PLAIN.test(v)) { val[id] = (v || '').replace(/^(\d+)(st|nd|rd|th)$/, '$1'); continue; }
       const t = deep > 4 ? null : look(v, deep + 1);
       if (t != null) val[id] = v.match(/^\s*/)[0] + t + v.match(/\s*$/)[0];
-      else if (p.w < 9 || BREAK.test(v) || ENG.test(v)) return null;
+      else if (p.w < 9 || BREAK.test(v) || /(^|[\s(])[a-z]{3,}/.test(v)) return null;  // lowercase words left over are English
       else val[id] = v;                                     // a name or address: leave it
     }
     return p.sp.replace(/\{(\d+)\?([^}]*)\}/g, (x, id, s) => val[id] ? s : '').replace(/\{(\d+)\*?\}/g, (x, id) => val[id] ?? '');
@@ -96,7 +96,8 @@
     // a known phrase wrapped in punctuation, like ": which laws apply."
     const w = n.match(/^([:;,.(]?\s*)(.+?)([.:;,)]?)$/);
     if (w && (w[1] || w[3])) { t = whole(w[2], deep) ?? (w[1].trim() ? whole(w[1] + w[2], deep) : null); if (t != null) return exact.has(w[2]) || !w[1].trim() ? w[1] + t + w[3] : t + w[3]; }
-    const d = dates(n); return d !== n ? d : null;
+    // a bare date, or one that starts a line of the user's own notes; never a date inside an English sentence
+    const d = dates(n); return d !== n && (!/[A-Za-z]/.test(n.replace(RX.full, '').replace(RX.my, '')) || new RegExp(`^${M}\\.? \\d{1,2}, \\d{4}[:,]`).test(n)) ? d : null;
   }
   function keep(s) { const t = look(s); return t == null ? s : s.match(/^\s*/)[0] + t + s.match(/\s*$/)[0]; }
   window.tr = s => String(s).split('\n').map(x => keep(x)).join('\n');

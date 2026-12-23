@@ -399,12 +399,12 @@
 ["internet","internet"],
 [". The Landlord’s consent may depend on these conditions: {0}",". El consentimiento del dueño puede depender de estas condiciones: {0}"],
 ["The Landlord and the Tenant each will {0}.","El dueño y el inquilino, cada uno, se comprometen a: {0*}."],
-["check, money order, or electronic transfer","cheque, giro postal o transferencia electrónica"],
 ["Add a term and it will appear here.","Agregue un término y aparecerá aquí."],
 ["The Landlord gives the Tenant the use of {0} for {1} per month, due with the rent.","El dueño permite al inquilino usar {0*} por {1} al mes, junto con la renta."],
 ["The Landlord gives the Tenant the use of {0} at no additional charge.","El dueño permite al inquilino usar {0*} sin cargo adicional."],
 ["The Landlord will {0}.","El dueño se compromete a: {0*}."],
 ["The Tenant will {0}.","El inquilino se compromete a: {0*}."],
 ["The Landlord will {0} by {1}.","El dueño se compromete a: {0*}, antes del {1}."],
-["The Tenant will {0} by {1}.","El inquilino se compromete a: {0*}, antes del {1}."]
+["The Tenant will {0} by {1}.","El inquilino se compromete a: {0*}, antes del {1}."],
+["This reads like legalese ({0}){1}.","Esto suena a jerga legal ({0*}){1}."]
 ];

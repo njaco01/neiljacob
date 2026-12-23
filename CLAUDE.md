@@ -82,6 +82,7 @@ This is Neil's personal site: a hub for small side projects that run in the brow
   A line must be all Spanish or all English, never mixed. Use usted, and the agency names New York uses in its own Spanish materials.
   Mark things that must stay English with data-i18n="off" (the lease draft and lawyer notes, pasted contracts, HPD's violation notes).
   To check: open each page with ?lang=es, use every option, and look for leftover English; check that numbers match in every pair.
+  Test Know Your Building with a real building that has hundreds of violations (2201 Davidson Avenue, Bronx): small ones hide problems.
   Not translated: Deep Dicta and Sufficient Depth (answers are typed in English, and the LSAT is in English).
   Published Dec 23, 2026 at Neil's request BEFORE a fluent speaker reviewed it, so every Spanish page shows a "Traducción en revisión" note.
   Keep the note until a page is reviewed, then add that page's name to REVIEWED in i18n.js.
