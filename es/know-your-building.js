@@ -159,7 +159,7 @@
 ["No open violations listed for apartment {0}{1}.","No aparecen infracciones abiertas para el apartamento {0}{1}."],
 ["None in this class.","Ninguna en esta clase."],
 ["Show more ({0} left)","Mostrar más (quedan {0})"],
-["no open violations","ninguna infracción abierta"],
+["no open violations","cero infracciones abiertas"],
 ["Apartment {0}: {1}.","Apartamento {0}: {1}."],
 ["Checking complaints from this apartment…","Buscando quejas de este apartamento…"],
 ["{0} No complaints to the city on record from this apartment.","{0} No hay quejas a la ciudad registradas de este apartamento."],
@@ -197,7 +197,7 @@
 ["Case","Caso"],
 ["Open","Abierto"],
 [". Judgment entered",". Hay sentencia"],
-["Opened {2}{3}","Abierto {2}{3}"],
+["Opened {2}{3}","Abierto el {2}{3}"],
 ["Show all {0}","Mostrar los {0}"],
 ["{0} since {1}. The most common: {2}.","{0} desde {1}. Los más comunes: {2}."],
 ["No marshal evictions recorded here since 2017.","No hay desalojos por alguaciles registrados aquí desde 2017."],
@@ -316,5 +316,6 @@
 [", about {0} for every apartment, and {1} of them are immediately hazardous.",", unas {0} por cada apartamento, y {1} de ellas son de peligro inmediato."],
 ["{0} {1} to the city from this apartment since {2}, most recently on {3} ({4} still open), mostly about {5}.","{0} {1} a la ciudad desde este apartamento desde {2}, la más reciente el {3} ({4} todavía abiertas), sobre todo por {5}."],
 ["Issued {0}.","Emitida el {0}."],
-["{0}-story {1}","{1} de {0} pisos"]
+["{0}-story {1}","{1} de {0} pisos"],
+["none","ninguna"]
 ];
