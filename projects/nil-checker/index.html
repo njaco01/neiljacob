@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NIL Deal Checker · Neil Jacob</title>
+  <meta name="description" content="Paste in a college athlete’s NIL deal and see the terms worth pushing back on, the rules that apply now, and what the new federal college sports bill would change.">
+  <link rel="stylesheet" href="../../styles.css?v=20261223a">
+  <link rel="stylesheet" href="../law-tools.css?v=20261223a">
+  <style>
+    :root { --stop: #a63d2a; --cap: #8a5a0c; --ask: #1f5f8b; --info: #2e6a5d; --sun: #f2b84b; --rule: #c9d7d1; --field: #fbfdfc; --turf: #2f6b5c; }
+    .tool .wrap { max-width: 1120px; }
+    .tool .lede, .notice, .ck-sum { max-width: 72ch; }
+    .linkbtn { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--sun); outline-offset: 2px; }
+    .ic { flex: none; display: block; }
+
+    /* ---------- where the bill is: a drive down the field ---------- */
+    .drive { margin: 4px 0 34px; max-width: 860px; }
+    .drive h2 { margin: 0 0 4px; font-size: 1.3rem; }
+    .drive > p { margin: 0 0 16px; font-size: .95rem; max-width: 72ch; }
+    .field-line { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--turf); color: #fff; border-radius: 6px; overflow: hidden; }
+    .field-line li { position: relative; padding: 13px 14px 15px; border-left: 2px solid rgba(255, 255, 255, .55); font-size: .86rem; line-height: 1.4; }
+    .field-line li:first-child { border-left: 0; }
+    .field-line li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .6) 0 2px, transparent 2px 14px); }
+    .field-line b { display: block; font-size: .95rem; }
+    .field-line .wait { background: #123f48; }
+    .field-line .wait b::before { content: ""; display: inline-block; width: 13px; height: 8px; margin-right: 7px; border-radius: 50%; background: var(--sun); transform: rotate(-24deg); }
+    @media (max-width: 640px) { .field-line { grid-template-columns: 1fr 1fr; } .field-line li:nth-child(3) { border-left: 0; } .field-line li:nth-child(n+3) { border-top: 2px solid rgba(255, 255, 255, .55); } }
+
+    /* ---------- the form ---------- */
+    .f { display: block; min-width: 0; }
+    .f > span { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 4px; }
+    .f small { display: block; color: var(--muted); font-size: .8rem; margin-top: 4px; line-height: 1.4; }
+    .f input, .f select, textarea.big { width: 100%; font: inherit; font-size: 16px; padding: 9px 11px; border-radius: 7px; border: 1px solid #b4c7bf; background: var(--field); color: var(--ink); }
+    .f input:hover, .f select:hover, textarea.big:hover { border-color: #8fa9a0; }
+    .about { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 18px; max-width: 860px; margin: 0 0 18px; }
+    @media (max-width: 760px) { .about { grid-template-columns: 1fr 1fr; } .about .f:first-child { grid-column: 1 / -1; } }
+    .ck-input { max-width: 860px; }
+    textarea.big { min-height: 210px; resize: vertical; font-family: "Caslon", Georgia, serif; line-height: 1.6; background: #fff; }
+    .check-row { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; margin: 14px 0 0; }
+    .go { font: inherit; font-weight: 600; padding: 10px 22px; border-radius: 7px; border: 0; background: var(--navy); color: #fff; cursor: pointer; }
+    .go:hover { background: #1b4866; }
+
+    /* ---------- results ---------- */
+    #ckOut h2 { margin-top: 40px; }
+    .ck-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: start; margin-top: 18px; }
+    .marked-col { position: sticky; top: 16px; }
+    @media (max-width: 980px) { .ck-grid { grid-template-columns: 1fr; gap: 22px; } .marked-col { position: static; } }
+    .mk-h { font-family: "Public Sans", sans-serif; font-size: .88rem; font-weight: 600; color: var(--muted); margin: 0 0 8px; }
+    .marked { background: #fff; border: 1px solid #cfdcd6; border-radius: 3px; box-shadow: 0 12px 28px rgba(10, 34, 52, .08); padding: 22px 24px; font-family: "Caslon", Georgia, serif; line-height: 1.8; max-height: calc(100vh - 80px); overflow: auto; overflow-wrap: anywhere; }
+    @media (max-width: 980px) { .marked { max-height: 60vh; } }
+    .marked p { margin: 0 0 12px; } .marked p:last-child { margin: 0; }
+    mark.hl { color: inherit; padding: 1px; border-radius: 2px; transition: background-color .3s ease; }
+    mark.hl.stop { background: rgba(166, 61, 42, .12); box-shadow: inset 0 -2px 0 var(--stop); }
+    mark.hl.cap { background: rgba(138, 90, 12, .12); box-shadow: inset 0 -2px 0 var(--cap); }
+    mark.hl.ask { background: rgba(31, 95, 139, .11); box-shadow: inset 0 -2px 0 var(--ask); }
+    mark.hl.info { background: rgba(63, 125, 112, .11); box-shadow: inset 0 -2px 0 var(--info); }
+    mark.hl.flash { background: rgba(242, 184, 75, .55); }
+    mark sup { font-family: "Public Sans", sans-serif; font-size: .68rem; font-weight: 700; margin-left: 2px; }
+    mark sup a { color: #17496e; text-decoration: none; padding: 0 1px; }
+    .findings { list-style: none; margin: 0; padding: 0; }
+    .finding { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 0 10px; border-top: 1px solid var(--rule); padding: 16px 0 18px; scroll-margin-top: 12px; }
+    .finding:first-child { border-top: 0; padding-top: 0; }
+    .f-num { font-family: "Caslon Display", "Caslon", Georgia, serif; font-size: 1.8rem; line-height: 1; color: var(--glass); }
+    .f-lvl { display: flex; align-items: center; gap: 6px; margin: 0 0 2px; font-size: .84rem; font-weight: 700; }
+    .stop .f-lvl { color: var(--stop); } .cap .f-lvl { color: var(--cap); } .ask .f-lvl { color: var(--ask); } .info .f-lvl { color: var(--info); }
+    .finding h3 { font-weight: 400; font-size: 1.25rem; color: var(--navy); margin: 0 0 8px; }
+    .finding p { margin: 0 0 9px; }
+    .finding dl { margin: 0; } .finding dt { font-weight: 600; font-size: .9rem; } .finding dd { margin: 0 0 10px; }
+    .finding dd.next { background: #fdf4e0; border-left: 3px solid var(--sun); padding: 7px 12px; }
+    .cites { display: block; font-size: .8rem; color: var(--muted); }
+    .show { font-size: .88rem; margin-top: 8px; display: inline-block; }
+
+    /* ---------- the must-have list ---------- */
+    .must { list-style: none; margin: 14px 0 0; padding: 0; max-width: 860px; border-bottom: 1px solid var(--rule); }
+    .must li { display: grid; grid-template-columns: 22px minmax(0, 1fr) 150px; gap: 0 12px; padding: 11px 0; border-top: 1px solid var(--rule); align-items: start; }
+    .must .ic { margin-top: 3px; }
+    .must b { font-weight: 600; } .must small { display: block; color: var(--muted); font-size: .86rem; line-height: 1.45; }
+    .must .st { font-size: .88rem; font-weight: 600; }
+    .must .yes .ic, .must .yes .st { color: var(--info); } .must .no .ic, .must .no .st { color: var(--stop); } .must .chk .ic, .must .chk .st { color: var(--ask); }
+    @media (max-width: 640px) { .must li { grid-template-columns: 22px minmax(0, 1fr); } .must .st { grid-column: 2; } }
+    .after { max-width: 72ch; padding-left: 20px; } .after li { margin-bottom: 10px; }
+    @media (min-width: 760px) { .sources { columns: 2; column-gap: 40px; } .sources li { break-inside: avoid; } }
+    @media (prefers-reduced-motion: reduce) { mark.hl { transition: none; } }
+    @media print {
+      .drive, .ck-input, .about, .show, .no-print { display: none !important; }
+      .ck-grid { display: block; } .marked-col { position: static; margin-bottom: 18pt; } .marked { max-height: none; overflow: visible; box-shadow: none; }
+      .finding, .must li { break-inside: avoid; }
+    }
+  </style>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <script src="../../analytics.js?v=20261223a" defer></script>
+  <meta property="og:title" content="NIL Deal Checker · Neil Jacob">
+  <meta property="og:description" content="Paste in a college athlete’s NIL deal and see the terms worth pushing back on, the rules that apply now, and what the new federal college sports bill would change.">
+  <meta property="og:image" content="https://njaco01.github.io/neiljacob/og.png">
+  <meta property="og:url" content="https://njaco01.github.io/neiljacob/projects/nil-checker/">
+  <link rel="canonical" href="https://njaco01.github.io/neiljacob/projects/nil-checker/">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="tool">
+  <main class="wrap">
+    <a class="back" href="../../">← All projects</a>
+    <h1>NIL Deal Checker</h1>
+    <p class="lede">Paste in a name, image, and likeness deal. You’ll get it back marked up, with what each flagged part means, the rules that touch it, and what to ask for before anyone signs.</p>
+
+    <div class="notice"><b>General information, not legal advice.</b> This looks for common wording and can miss things or misread them. Have a lawyer read any deal before you sign it. What you paste stays in your browser: it isn’t sent anywhere or saved.</div>
+
+    <section class="drive" aria-labelledby="driveH">
+      <h2 id="driveH">The rules are about to change</h2>
+      <p id="driveP"></p>
+      <ol class="field-line" id="driveL"></ol>
+    </section>
+
+    <section class="ck-input" aria-labelledby="dealH">
+      <h2 id="dealH">About the deal</h2>
+      <div class="about">
+        <label class="f"><span>Who is the deal with?</span><select id="payer">
+          <option value="brand">A business with no tie to the school</option>
+          <option value="assoc">A collective, booster, or business tied to the school</option>
+          <option value="school">The school itself</option>
+          <option value="agent">An agent or marketing company that would represent the athlete</option>
+        </select></label>
+        <label class="f"><span>Where does the athlete play?</span><select id="div">
+          <option value="d1">Division I</option>
+          <option value="other">Division II, III, or elsewhere</option>
+          <option value="recruit">Not enrolled in college yet</option>
+        </select></label>
+        <label class="f"><span>Is the school in New York?</span><select id="state"><option value="other">No</option><option value="ny">Yes</option></select></label>
+        <label class="f"><span>Total value ($, optional)</span><input type="text" inputmode="decimal" id="value" autocomplete="off"><small>Count free products too</small></label>
+        <label class="f"><span>Years of eligibility left</span><select id="elig"><option value="">Not sure</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
+      </div>
+      <label class="f"><span>Deal text</span><textarea class="big" id="ckText" placeholder="Paste the contract, or just the part you’re unsure about"></textarea></label>
+      <div class="check-row">
+        <button type="button" class="go" id="ckGo">Check it</button>
+        <button type="button" class="linkbtn" id="ckEx">Try an example</button>
+        <button type="button" class="linkbtn" id="ckClear">Clear</button>
+      </div>
+    </section>
+
+    <div id="ckOut" aria-live="polite"></div>
+
+    <h2>Sources</h2>
+    <ul class="sources" id="sourceList"></ul>
+    <p class="updated">Rules last checked December 23, 2026. New York is the only state whose NIL law is checked here. Other states have their own.</p>
+  </main>
+  <script src="checker.js?v=20261223a"></script>
+</body>
+</html>

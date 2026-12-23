@@ -7,7 +7,7 @@ This is Neil's personal site: a hub for small side projects that run in the brow
 - Add each new project to the homepage list with a one-line description.
 - Shared look lives in `/styles.css`; homepage-only styles live in `/home.css`; project-specific styles go inside the project.
 - Homepage: projects are grouped by category (Games, Law stuff). Law stuff is split by practice area (h4.sub-title + its own
-  ul.index, no description lines): Employment, Discrimination and civil rights, Wage and hour, Housing, Administrative law.
+  ul.index, no description lines): Employment, Discrimination and civil rights, Wage and hour, Housing, Sports, Administrative law.
   Add new tools to the right practice area, or add a new one. The homepage tab title is just "NJ"; link previews still say Neil Jacob.
 - The projects section is underwater: light rays, kelp, fish, jellyfish, bubbles from the kelp beds, and bubbles that rise
   from a project on hover or focus. All of it lives in .ocean-deco and is skipped for reduced motion.
@@ -32,6 +32,12 @@ This is Neil's personal site: a hub for small side projects that run in the brow
   Look: the draft is a stapled sheet over the lease, with margin flags; editing a term highlights it in the draft (sun accent).
   Terms are a numbered, collapsible list with "What the landlord gets / What the tenant gets" for each (keep it neutral);
   the checker returns the pasted text marked up with numbered highlights tied to the findings.
+- NIL Deal Checker (projects/nil-checker/, logic in checker.js) marks up a pasted college athlete deal and shows today's rules next to
+  what S. 4668 (Protect College Sports Act of 2026) would change. Congress passed it Dec 20, 2026; as of Dec 23 it was NOT signed.
+  WHEN IT'S SIGNED: set ACT.signed in checker.js to the date, re-read each "act"/"now" note, the drive strip and must-have wording
+  ("would"), and change the homepage fact line. Text was read on GovInfo (Senate-passed text plus House amendments); check it
+  against the enrolled bill or public law once posted. New York is the only state covered. Nothing pasted is saved or sent: keep it so.
+  Findings: Get help before signing / Runs into the rules / Push back on this / Good to know. Rules last checked Dec 23, 2026.
 - Use RELATIVE links only (`projects/x/`, `../../styles.css`), never ones starting with `/`.
   The site is currently served from a subpath (njaco01.github.io/neiljacob/) and will later move
   to a custom domain at the root; relative links work in both places.
