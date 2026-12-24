@@ -66,6 +66,15 @@ This is Neil's personal site: a hub for small side projects that run in the brow
   ring sun and crescent moon (.neon-only inside #sun/#moon), a grid floor and light pulses animated by one rAF loop that runs
   only while 2099 is showing and on screen, and a short power-up (.n-boot) when opened. Keep it original: no light cycles,
   discs, logos, or anything else from the TRON films. Reduced motion gets a still frame.
+- Churchill Downs is painter's order: buildDerby draws each structure whole, back to front, and colors come from the --d-* CSS
+  variables in DERBY (day, night) that paintDerby sets. NEVER group shapes by color there: that is what made the end towers' windows
+  show through the grandstand. TOWERS places the light towers and the pools under them; fitStand slides both on tall screens (and only
+  then shows the middle tower, which would otherwise stand behind the name). The race is one rAF loop that runs only during a race;
+  the finish pole's disc takes the winner's silks. Rain makes the track sloppy (--d-wet), snow covers roof and turf (--d-snow).
+  Horses run right to left, which is correct seen from the infield. Reduced motion gets a still pack.
+- Sky details shared by all scenes: the beach's night tint is an SVG rect in the sea's own frame (so its edge is the horizon on any
+  screen shape); stars and clouds are anchored to the top (YMin); the sun and moon arc is fitted to the visible area and stays above the
+  name; text turns light at tint > .2. A gradient must live in an SVG that is showing: one inside a hidden scene won't paint.
 - Live weather comes from Open-Meteo (free, no key, attribution required: keep the footer credit). It is per scene,
   cached 15 minutes in sessionStorage, and fails quietly to just the time. Preview with ?wx=clear|cloudy|overcast|fog|drizzle|rain|heavy|snow|storm.
 - 404.html is the message-in-a-bottle page. It is self-contained and sets <base> by script so links work at any depth.

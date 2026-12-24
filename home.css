@@ -22,19 +22,14 @@ html { scroll-behavior: smooth; }
   transition: background 2s;
 }
 /* darkens sea + sand at night/twilight; sky colors come from the keyframes */
-.tint {
-  position: absolute; inset: 0; opacity: 0; pointer-events: none;
-  background: linear-gradient(transparent 0%, transparent 57%, #0a1535 58%, #0a1535 100%);
-  mix-blend-mode: multiply;
-  transition: opacity 2s;
-}
+.tint { opacity: 0; mix-blend-mode: multiply; transition: opacity 2s; }
 .clock {
   position: absolute; left: 20px; top: 18px; z-index: 2;
   font-size: .78rem; letter-spacing: .06em; color: #1f4a66;
   padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.35); backdrop-filter: blur(4px);
 }
 .hero.dark .hero-text, .hero.dark .hero-text p { color: #eef3ff; }
-.hero.dark .hero-text h1 { text-shadow: 0 2px 30px rgba(120,150,255,.35); }
+.hero.dark .hero-text h1 { text-shadow: 0 0 14px rgba(10,18,48,.55), 0 2px 30px rgba(120,150,255,.35); }
 .hero.dark .hero-links a { color: #eef3ff; }
 .hero.dark .clock { color: #dfe7ff; background: rgba(255,255,255,.1); }
 .hero.dark .scroll-hint { color: #eef3ff; background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.3); }
@@ -98,7 +93,6 @@ html { scroll-behavior: smooth; }
 .hero:not([data-scene="beach"]) .beach-only,
 .hero:not([data-scene="city"]) .city-only,
 .hero:not([data-scene="derby"]) .derby-only,
-.hero:not([data-scene="beach"]) .tint,
 .hero:not([data-scene="neon"]) .neon-only,
 .hero[data-scene="neon"] #sun > :not(.neon-only),
 .hero[data-scene="neon"] #moon > :not(.neon-only) { display: none; }
@@ -115,6 +109,19 @@ html { scroll-behavior: smooth; }
 .hero.dark .scene-toggle { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.25); }
 .hero.dark .scene-toggle button { color: #dfe7ff; }
 .hero.dark .scene-toggle button.on { background: rgba(255,255,255,.22); color: #fff; }
+#clouds g { fill: var(--cloud, #fff); }
+/* ---------- Churchill Downs (drawn by script; colors are the --d-* variables it sets) ---------- */
+.d-night { opacity: var(--d-n, 0); }
+.d-lit { opacity: calc(var(--d-n, 0) * 1.1 - .1); }
+.d-crowd { opacity: calc(1 - var(--d-n, 0) * .3); }
+.d-shine { opacity: calc(1 - var(--d-n, 0) * .75); }
+.d-dim { opacity: calc(1 - var(--d-n, 0) * .25); }
+.d-wet { opacity: var(--d-wet, 0); transition: opacity 2s; }
+.d-snow { opacity: calc(var(--d-snow, 0) * (.82 - var(--d-n, 0) * .4)); transition: opacity 2s; }
+#dDisc { transform-box: fill-box; transform-origin: center; }
+.d-flag { transform-box: fill-box; transform-origin: 0 50%; animation: dflag 1.5s ease-in-out infinite; }
+@keyframes dflag { 0%, 100% { transform: skewY(-7deg) scaleX(1); } 50% { transform: skewY(8deg) scaleX(.86); } }
+@media (prefers-reduced-motion: reduce) { .d-flag { animation: none; } }
 /* ---------- 2099: neon ---------- */
 .hero[data-scene="neon"] .hero-text h1 { color: #effcff; text-shadow: 0 0 2px rgba(191,246,255,.9), 0 0 22px rgba(63,232,255,.55), 0 0 64px rgba(63,232,255,.28); }
 .hero[data-scene="neon"] .hero-links a { color: #bff6ff; }

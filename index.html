@@ -7,10 +7,10 @@
   <meta name="description" content="Neil Jacob: games, law stuff, and other things built for the browser.">
   <link rel="preload" href="fonts/libre-caslon-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261223g">
-  <link rel="stylesheet" href="home.css?v=20261223g">
+  <link rel="stylesheet" href="styles.css?v=20261223h">
+  <link rel="stylesheet" href="home.css?v=20261223h">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <script src="analytics.js?v=20261223g" defer></script>
+  <script src="analytics.js?v=20261223h" defer></script>
   <meta property="og:title" content="Neil Jacob">
   <meta property="og:description" content="Law student at Hofstra Law. Games, law tools, and other things built for the browser, plus an interactive resume.">
   <meta property="og:image" content="https://njaco01.github.io/neiljacob/og.png">
@@ -18,7 +18,7 @@
   <link rel="canonical" href="https://njaco01.github.io/neiljacob/">
   <link rel="alternate" hreflang="en" href="https://njaco01.github.io/neiljacob/">
   <link rel="alternate" hreflang="es" href="https://njaco01.github.io/neiljacob/?lang=es">
-  <script src="i18n.js?v=20261223g" data-page="home"></script>
+  <script src="i18n.js?v=20261223h" data-page="home"></script>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta property="og:type" content="website">
@@ -55,7 +55,7 @@
     <div class="sky"></div>
     <!-- stars (visible at night) -->
     <div class="layer" data-speed="0.9">
-      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
         <g id="stars" fill="#fff"></g>
       </svg>
     </div>
@@ -68,6 +68,7 @@
             <stop offset="0%" stop-color="#fff4d6" stop-opacity=".9"/>
             <stop offset="100%" stop-color="#ffd98a" stop-opacity="0"/>
           </radialGradient>
+          <radialGradient id="moonGlow"><stop offset="0" stop-color="#dfe6ff" stop-opacity=".42"/><stop offset=".4" stop-color="#cfd9ff" stop-opacity=".16"/><stop offset="1" stop-color="#cfd9ff" stop-opacity="0"/></radialGradient>
           <radialGradient id="nSunGlow" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stop-color="#f2b84b" stop-opacity=".42"/>
             <stop offset="100%" stop-color="#f2b84b" stop-opacity="0"/>
@@ -90,7 +91,7 @@
           </g>
         </g>
         <g id="moon" style="display:none">
-          <circle cx="0" cy="0" r="120" fill="#dfe6ff" opacity=".08"/>
+          <circle cx="0" cy="0" r="150" fill="url(#moonGlow)"/>
           <circle cx="0" cy="0" r="42" fill="#f1efe4"/>
           <circle cx="-12" cy="-8" r="7" fill="#dcd8c8"/>
           <circle cx="10" cy="12" r="5" fill="#dcd8c8"/>
@@ -106,7 +107,7 @@
 
     <!-- clouds -->
     <div class="layer" data-speed="0.55" id="clouds">
-      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
         <g fill="#fff" opacity=".85" class="drift">
           <ellipse cx="260" cy="200" rx="110" ry="26"/>
           <ellipse cx="320" cy="182" rx="70" ry="30"/>
@@ -125,7 +126,7 @@
 
     <!-- weather: heavier cloud deck and a grey veil, shown when it's cloudy or wet -->
     <div class="layer wx-clouds" data-speed="0.5" id="clouds2">
-      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
         <g id="clouds2Fill" fill="#ffffff">
           <g class="drift slow"><ellipse cx="120" cy="110" rx="190" ry="44"/><ellipse cx="210" cy="86" rx="120" ry="48"/><ellipse cx="40" cy="96" rx="90" ry="36"/></g>
           <g class="drift"><ellipse cx="520" cy="70" rx="210" ry="40"/><ellipse cx="610" cy="52" rx="130" ry="44"/></g>
@@ -253,6 +254,7 @@
     </div>
     <div class="layer city-only" data-speed="0">
       <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs><radialGradient id="lampGlow"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".8"/><stop offset=".35" stop-color="#ffd98a" stop-opacity=".26"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>
         <rect id="walk" x="0" y="800" width="1440" height="100" fill="#8f9aa3"/>
         <rect id="walkEdge" x="0" y="796" width="1440" height="8" fill="#6c7882"/>
         <g id="rail" stroke="#33414d" stroke-width="3" fill="none">
@@ -270,53 +272,25 @@
     <div class="layer derby-only" data-speed="0.32">
       <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <defs>
-          <radialGradient id="spireGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#ffe6b0" stop-opacity=".75"/>
-            <stop offset="100%" stop-color="#ffe6b0" stop-opacity="0"/>
-          </radialGradient>
+          <radialGradient id="spireGlow"><stop offset="0" stop-color="#ffdf9e" stop-opacity=".62"/><stop offset=".45" stop-color="#ffdf9e" stop-opacity=".16"/><stop offset="1" stop-color="#ffdf9e" stop-opacity="0"/></radialGradient>
+          <radialGradient id="lampHalo"><stop offset="0" stop-color="#fff3cf" stop-opacity=".85"/><stop offset=".3" stop-color="#ffeab8" stop-opacity=".22"/><stop offset="1" stop-color="#ffeab8" stop-opacity="0"/></radialGradient>
+          <linearGradient id="dgGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--d-glass)"/><stop offset="1" style="stop-color:var(--d-glassLo)"/></linearGradient>
         </defs>
-        <g id="dStand">
-        <g id="dTowers"></g>
-        <ellipse id="dGlow" cx="1005" cy="478" rx="170" ry="110" fill="url(#spireGlow)" opacity="0"/>
-        <g id="dGlass"></g>
-        <g id="dWall"></g>
-        <g id="dSeat"></g>
-        <g id="dCrowd"></g>
-        <g id="dTrim"></g>
-        <g id="dSpireWall"></g>
-        <g id="dSpireRoof"></g>
-        <g id="dSpireFacet"></g>
-        <g id="dDark"></g>
-        <g id="dWinLit" fill="#ffd98a"></g>
-        <g id="dLamps"></g>
-        </g>
+        <g id="dStand"></g>
       </svg>
     </div>
     <div class="layer derby-only" data-speed="0.2">
       <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <defs>
-          <radialGradient id="poolGrad" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#ffe9b0" stop-opacity=".9"/>
-            <stop offset="100%" stop-color="#ffe9b0" stop-opacity="0"/>
-          </radialGradient>
+          <radialGradient id="poolGrad"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".5"/><stop offset=".5" stop-color="#ffe9b8" stop-opacity=".22"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/></radialGradient>
+          <linearGradient id="dgDirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--d-dirt)"/><stop offset="1" style="stop-color:var(--d-dirtLo)"/></linearGradient>
         </defs>
-        <g id="dDirt"></g>
-        <g id="dDirtLines" fill="none" stroke-width="1.2"></g>
-        <g id="dCones"></g>
-        <g id="dHorses"></g>
-        <g id="dRail"></g>
-        <g id="dTurf"></g>
-        <g id="dTurfStripe"></g>
-        <g id="dRail2"></g>
-        <g id="dPole"></g>
+        <g id="dTrack"></g>
+        <g id="dNear"></g>
       </svg>
     </div>
     <div class="layer derby-only" data-speed="0">
-      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <g id="dGrass"></g>
-        <g id="dHedge"></g>
-        <g id="dRoses"></g>
-      </svg>
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g id="dGarden"></g></svg>
     </div>
 
     <!-- ===== 2099: a neon New York of the future (drawn by script) ===== -->
@@ -368,7 +342,9 @@
       </svg>
     </div>
 
-    <div class="tint" id="tint"></div>
+    <div class="layer tint beach-only" id="tint" data-speed="0.38">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect x="0" y="520" width="1440" height="380" fill="#0a1535"/></svg>
+    </div>
     <canvas class="precip" id="precip" aria-hidden="true"></canvas>
     <div class="fog" id="fog" aria-hidden="true"></div>
     <div class="flash" id="flash" aria-hidden="true"></div>
@@ -770,7 +746,7 @@
       const posts = document.getElementById('posts'), lamps = document.getElementById('lamps');
       for (let x = 110; x < 1440; x += 240) {
         el('line', { x1: x, y1: 798, x2: x, y2: 722 }, posts);
-        el('circle', { cx: x, cy: 716, r: 26, fill: '#ffd98a', class: 'lampglow' }, lamps);
+        el('circle', { cx: x, cy: 717, r: 46, fill: 'url(#lampGlow)', class: 'lampglow' }, lamps);
         el('circle', { cx: x, cy: 718, r: 6, fill: '#f3e6c4', class: 'lampbulb' }, lamps);
       }
       for (let x = 0; x < 1440; x += 30) el('line', { x1: x, y1: 770, x2: x, y2: 798 }, posts);
@@ -786,151 +762,295 @@
       document.getElementById('riverLights').style.opacity = n * .8;
       document.getElementById('walk').setAttribute('fill', mix('#9aa4ac', '#2b3038', n));
       document.getElementById('walkEdge').setAttribute('fill', mix('#76828c', '#1e232a', n));
-      document.querySelectorAll('.lampglow').forEach(c => c.style.opacity = n * .35);
+      document.querySelectorAll('.lampglow').forEach(c => c.style.opacity = n * .9);
       document.querySelectorAll('.lampbulb').forEach(c => c.setAttribute('fill', n > .3 ? '#ffe7a8' : '#d9dde0'));
     }
 
 
-    // ---- Churchill Downs (generated once, recolored with the time of day) ----
+    // ---- Churchill Downs. Every structure is drawn whole, back to front, so nothing shows through what stands in front of it.
+    // Colors are CSS variables (--d-*) that paintDerby sets for the time of day: never group shapes by color here. ----
     const D = id => document.getElementById(id);
+    const DERBY = { // name: [day, night]
+      hill: ['#a9c3a4', '#1a2646'], tree: ['#4c7a49', '#101d1c'], treeLt: ['#639257', '#182925'],
+      wall: ['#f5f2e9', '#7b7c96'], wallSh: ['#dcd8cc', '#5a5c78'], trim: ['#c9c6bb', '#474a64'], roof: ['#5b6972', '#262c40'], roofLt: ['#7b8a93', '#3b425a'],
+      seat: ['#4b515b', '#252a3b'], row: ['#6b727c', '#3a4056'], dark: ['#2c343d', '#10131f'], arch: ['#39424c', '#8a6a3f'],
+      glass: ['#9cc0d3', '#22304f'], glassLo: ['#6f97ad', '#141c32'], slab: ['#e8edee', '#535c7a'],
+      spire: ['#faf7ef', '#f0e0b8'], spireSh: ['#d6d3c8', '#c0ab82'], cone: ['#566770', '#4a5268'], coneDk: ['#3f4e56', '#2f364a'], coneLt: ['#74868e', '#6f7890'],
+      pole: ['#69727a', '#262c3d'], lamp: ['#d3d8dc', '#fff4cf'],
+      dirt: ['#bb8659', '#664c3b'], dirtLo: ['#a36c42', '#432f24'], harrow: ['#cf9c70', '#7d604b'], rail: ['#ffffff', '#b4bbcc'], railSh: ['#7f5434', '#2b1e18'],
+      turf: ['#5f9b4c', '#22402b'], turfLt: ['#70ae5a', '#2a4d34'], turfSh: ['#4c8240', '#182d20'], grass: ['#4b8a3d', '#152a1b'],
+      hedge: ['#36652f', '#0f1f15'], hedgeLt: ['#4f8644', '#1a3222'], rose: ['#c21f3b', '#6d1a2e'], roseLt: ['#e8506a', '#a03049'],
+    };
+    const TOWERS = [38, 446, 850, 1160, 1404]; // light towers; the pools on the dirt line up with these
+    const bays = [];                            // crowd sections, so they can jump as the field goes by
     (function buildDerby() {
-      const r = seeded(1875);
-      const G = 642; // ground line at the far side of the track
-      // tree line behind the grandstand
-      for (let x = -40; x < 1480; x += 26 + r() * 16) el('ellipse', { cx: x, cy: G - 18 - r() * 14, rx: 24 + r() * 16, ry: 20 + r() * 16 }, D('dTrees'));
-      // light towers for night racing
-      [60, 430, 1110, 1400].forEach(x => {
-        el('rect', { x: x - 2, y: 430, width: 4, height: G - 430 }, D('dTowers'));
-        el('rect', { x: x - 15, y: 420, width: 30, height: 12, rx: 2 }, D('dTowers'));
-        for (let i = 0; i < 4; i++) el('rect', { x: x - 12 + i * 6.5, y: 423, width: 4.5, height: 6, class: 'dlamp' }, D('dLamps'));
-      });
-      // modern suite towers at each end (glass), with window bands
-      [[110, 300, 488], [1180, 1340, 476]].forEach(([a, b, top]) => {
-        el('rect', { x: a, y: top, width: b - a, height: G - top }, D('dGlass'));
-        for (let y = top + 8; y < G - 6; y += 13) {
-          el('rect', { x: a + 6, y, width: b - a - 12, height: 5 }, D('dDark'));
-          for (let x = a + 8; x < b - 14; x += 9) if (r() < .45) el('rect', { x, y: y + .5, width: 7, height: 4 }, D('dWinLit'));
-        }
-      });
-      // main grandstand: seating deck, roof, facade with arches, press box
-      el('rect', { x: 160, y: 564, width: 1120, height: 34 }, D('dSeat'));
-      const crowd = ['#d8b07a', '#b0563f', '#e8e0d0', '#5c7fa3', '#c9a0b8', '#e6c34a', '#7a9a6e', '#f2f0ea', '#a3463a'];
-      for (let y = 570; y < 596; y += 5) for (let x = 166; x < 1276; x += 5 + r() * 3) if (r() < .72) el('circle', { cx: x, cy: y + r() * 2, r: 1.7, fill: crowd[Math.floor(r() * crowd.length)] }, D('dCrowd'));
-      for (let x = 190; x < 1280; x += 62) el('rect', { x, y: 565, width: 4, height: 33 }, D('dWall'));
-      el('rect', { x: 150, y: 556, width: 1140, height: 9 }, D('dTrim'));
-      el('rect', { x: 140, y: 598, width: 1160, height: G - 598 }, D('dWall'));
-      el('rect', { x: 140, y: 596, width: 1160, height: 4 }, D('dTrim'));
-      for (let x = 150; x < 1290; x += 30) el('path', { d: `M${x} ${G} V616 a8 8 0 0 1 16 0 V${G}Z` }, D('dDark'));
-      el('rect', { x: 330, y: 540, width: 820, height: 17 }, D('dWall'));
-      for (let x = 338; x < 1140; x += 14) { el('rect', { x, y: 544, width: 10, height: 7 }, D('dDark')); if (r() < .6) el('rect', { x: x + 1, y: 545, width: 8, height: 5 }, D('dWinLit')); }
-      // the twin spires
-      const spire = cx => {
-        el('rect', { x: cx - 17, y: 500, width: 34, height: 41 }, D('dSpireWall'));
-        el('path', { d: `M${cx - 7} 532 V514 a7 7 0 0 1 14 0 V532Z` }, D('dDark'));
-        el('rect', { x: cx - 21, y: 495, width: 42, height: 6 }, D('dTrim'));
-        el('polygon', { points: `${cx - 21},496 ${cx},420 ${cx + 21},496` }, D('dSpireRoof'));
-        el('polygon', { points: `${cx},420 ${cx + 21},496 ${cx},496` }, D('dSpireFacet'));
-        el('polygon', { points: `${cx - 5},478 ${cx},466 ${cx + 5},478` }, D('dDark'));
-        el('rect', { x: cx - 1, y: 400, width: 2, height: 22 }, D('dTrim'));
-        el('path', { d: `M${cx + 1} 401 L${cx + 15} 405 L${cx + 1} 409Z`, fill: '#c8243a' }, D('dSpireWall'));
+      const r = seeded(1875), G = 642;          // G: ground line at the far side of the track
+      const c = (name, o) => ({ style: `fill:var(--d-${name})`, ...o });
+      const box = (p, x, y, width, height, name, o) => el('rect', { x, y, width, height, ...c(name, o) }, p);
+      const shape = (p, d, name, o) => el('path', { d, ...c(name, o) }, p);
+      const line = (p, d, name, w, o) => el('path', { d, style: `fill:none;stroke:var(--d-${name})`, 'stroke-width': w, ...o }, p);
+      const cell = (x, y, w, h) => `M${x.toFixed(1)} ${y.toFixed(1)}h${w}v${h}h-${w}z`;
+      const dots = (p, list, size) => { // round dots of one color as a single path
+        const by = {};
+        list.forEach(([x, y, col]) => { by[col] = (by[col] || '') + `M${x.toFixed(1)} ${y.toFixed(1)}h.01`; });
+        Object.entries(by).forEach(([col, d]) => el('path', { d, stroke: col, 'stroke-width': size, 'stroke-linecap': 'round', fill: 'none' }, p));
       };
-      spire(960); spire(1050);
-      el('polygon', { points: '977,541 1005,514 1033,541' }, D('dSpireWall'));
-      el('rect', { x: 977, y: 530, width: 56, height: 11 }, D('dSpireWall'));
+      const group = (p, o = {}) => el('g', o, p);
 
-      // the track: dirt course, rails, turf course
-      el('rect', { x: 0, y: 646, width: 1440, height: 82 }, D('dDirt'));
-      for (let y = 658; y < 726; y += 12) el('path', { d: `M0 ${y} Q 360 ${y - 3} 720 ${y} T 1440 ${y}` }, D('dDirtLines'));
-      [60, 430, 1110, 1400].forEach(x => el('ellipse', { cx: x, cy: 686, rx: 150, ry: 34, fill: 'url(#poolGrad)' }, D('dCones')));
-      el('rect', { x: 0, y: 643, width: 1440, height: 3 }, D('dRail'));
-      for (let x = 10; x < 1440; x += 34) el('rect', { x, y: 646, width: 2, height: 8 }, D('dRail'));
-      el('rect', { x: 0, y: 728, width: 1440, height: 64 }, D('dTurf'));
-      for (let x = -40; x < 1480; x += 120) el('polygon', { points: `${x},728 ${x + 60},728 ${x + 30},792 ${x - 30},792` }, D('dTurfStripe'));
-      el('rect', { x: 0, y: 724, width: 1440, height: 5 }, D('dRail2'));
-      for (let x = 6; x < 1440; x += 30) el('rect', { x, y: 728, width: 3, height: 14 }, D('dRail2'));
-      el('rect', { x: 0, y: 788, width: 1440, height: 5 }, D('dRail2'));
-      for (let x = 14; x < 1440; x += 26) el('rect', { x, y: 792, width: 3, height: 14 }, D('dRail2'));
-      // finish-line pole on the inner rail
-      el('rect', { x: 548, y: 600, width: 5, height: 126, fill: '#f6f4ee' }, D('dPole'));
-      el('circle', { cx: 550.5, cy: 598, r: 10, fill: '#f6f4ee' }, D('dPole'));
-      el('circle', { cx: 550.5, cy: 598, r: 5, fill: '#c8243a' }, D('dPole'));
+      // hills and the tree line behind everything
+      shape(D('dTrees'), 'M-40 660V600Q120 572 300 590T640 584T980 592T1260 574T1500 596V660Z', 'hill');
+      for (let x = -40; x < 1490; x += 24 + r() * 14) {
+        const rx = 24 + r() * 14, ry = 20 + r() * 15, cy = G - 16 - r() * 14;
+        el('ellipse', { cx: x, cy, rx, ry, ...c('tree') }, D('dTrees'));
+        el('ellipse', { cx: x + 5, cy: cy - ry * .35, rx: rx * .55, ry: ry * .4, ...c('treeLt') }, D('dTrees'));
+      }
+      box(D('dTrees'), -40, G - 14, 1520, 60, 'tree');
 
-      // infield foreground: grass, hedge, and a bed of roses
-      el('rect', { x: 0, y: 800, width: 1440, height: 100 }, D('dGrass'));
-      for (let x = -20; x < 1460; x += 22 + r() * 10) el('ellipse', { cx: x, cy: 826 + r() * 6, rx: 22 + r() * 8, ry: 18 + r() * 6 }, D('dHedge'));
-      for (let x = -10; x < 1450; x += 9 + r() * 9) el('circle', { cx: x, cy: 812 + r() * 26, r: 3 + r() * 2.5 }, D('dRoses'));
+      const S = D('dStand');
+      // light in the air at night, behind every building
+      el('ellipse', { cx: 1005, cy: 470, rx: 250, ry: 150, fill: 'url(#spireGlow)', class: 'd-night' }, S);
+      el('ellipse', { cx: 720, cy: 600, rx: 820, ry: 130, fill: 'url(#spireGlow)', class: 'd-night', 'fill-opacity': .3 }, S);
+
+      // light towers
+      TOWERS.forEach(x => {
+        const g = group(S, x === 850 ? { id: 'dMidTower' } : {});
+        el('ellipse', { cx: x, cy: 424, rx: 62, ry: 48, fill: 'url(#lampHalo)', class: 'd-night' }, g);
+        shape(g, `M${x - 3.4} ${G}L${x - 1.6} 420h3.2L${x + 3.4} ${G}z`, 'pole');
+        box(g, x - 20, 414, 40, 9, 'pole', { rx: 2 }); box(g, x - 16, 427, 32, 8, 'pole', { rx: 2 });
+        let d = ''; for (let i = 0; i < 5; i++) d += cell(x - 17.5 + i * 7.2, 416, 5, 5); for (let i = 0; i < 4; i++) d += cell(x - 13.5 + i * 7.2, 429, 5, 4);
+        shape(g, d, 'lamp');
+      });
+
+      // glass suite towers at each end
+      [[104, 292, 486], [1166, 1338, 474]].forEach(([a, b, top]) => {
+        const g = group(S), w = b - a; let lit = '', mull = '', slabs = '';
+        box(g, a + w * .3, top - 17, w * .36, 18, 'roof'); box(g, a + w * .3 - 3, top - 19, w * .36 + 6, 3, 'roofLt');
+        el('rect', { x: a, y: top, width: w, height: G - top, fill: 'url(#dgGlass)' }, g);
+        for (let y = top + 3, f = 0; y < G - 4; y += 14, f++) {
+          slabs += cell(a - 3, y + 10, w + 6, 3.4);
+          for (let x = a + 4; x < b - 12; x += 17.4) if (r() < .42) lit += cell(x + 1, y + 1.5, 14.6, 7.6);
+        }
+        for (let x = a + 4; x < b; x += 17.4) mull += `M${x} ${top + 2}V${G}`;
+        el('path', { d: `M${a + w * .12} ${G}L${a + w * .42} ${top}h${w * .13}L${a + w * .25} ${G}zM${a + w * .5} ${G}L${a + w * .8} ${top}h${w * .05}L${a + w * .55} ${G}z`, fill: '#fff', 'fill-opacity': .16, class: 'd-shine' }, g);
+        el('path', { d: lit, fill: '#ffd98a', class: 'd-lit' }, g);
+        line(g, mull, 'slab', 1, { opacity: .45 }); shape(g, slabs, 'slab');
+        el('rect', { x: b - 16, y: top, width: 16, height: G - top, fill: '#0b1430', opacity: .16 }, g);
+        box(g, a - 5, top - 5, w + 10, 8, 'slab');
+      });
+
+      // the old grandstand: press level, slate roof, seats, balcony, arcade
+      const st = group(S);
+      box(st, 352, 522, 786, 34, 'wall');
+      let pd = '', pl = ''; for (let x = 362; x < 1126; x += 16) { pd += cell(x, 529, 11, 9); if (r() < .7) pl += cell(x + 1, 530, 9, 7); }
+      shape(st, pd, 'dark'); el('path', { d: pl, fill: '#ffd98a', class: 'd-lit' }, st);
+      box(st, 344, 517, 802, 6, 'roof');
+      // seating deck sits under the roof
+      box(st, 152, 560, 1136, 46, 'seat');
+      let rows = ''; for (let y = 573; y < 604; y += 6.4) rows += `M152 ${y.toFixed(1)}H1288`;
+      line(st, rows, 'row', 1.2, { opacity: .7 });
+      const crowd = ['#e0bb86', '#c8573d', '#f4eedf', '#6f97bd', '#dba9c6', '#f0cf56', '#8bb07d', '#fffaf0', '#b04a55'];
+      const seats = group(st, { class: 'd-crowd' });
+      for (let bx = 156; bx < 1284; bx += 62) {
+        const list = [];
+        for (let y = 571; y < 603; y += 6.4) for (let x = bx + 4; x < bx + 60 && x < 1284; x += 4.6 + r() * 3.4) if (r() < .8) list.push([x, y + r() * 1.6, crowd[Math.floor(r() * crowd.length)]]);
+        const g = group(seats); dots(g, list, 3.9); bays.push({ g, x: bx + 31, on: false });
+      }
+      el('rect', { x: 152, y: 560, width: 1136, height: 13, fill: '#0b1020', opacity: .34 }, st); // shade under the roof
+      el('rect', { x: 156, y: 565, width: 1128, height: 1.8, fill: '#ffe2a0', class: 'd-lit' }, st);
+      let posts = ''; for (let x = 154; x < 1290; x += 62) posts += cell(x, 562, 3.6, 46) + cell(x - 3, 562, 9.6, 3);
+      shape(st, posts, 'wall');
+      shape(st, 'M184 542H1256L1306 562H134Z', 'roof');
+      let seams = ''; for (let x = 200; x < 1250; x += 26) seams += `M${x} 542L${(720 + (x - 720) * 1.093).toFixed(1)} 562`;
+      line(st, seams, 'roofLt', 1, { opacity: .55 });
+      el('path', { d: 'M184 542H1256L1306 562H134Z', fill: '#fff', class: 'd-snow' }, st);
+      box(st, 134, 561, 1172, 4.5, 'wall');
+      box(st, 134, 610, 1172, G - 608, 'wallSh');
+      let arches = ''; for (let x = 148; x < 1290; x += 31) arches += `M${x} ${G + 1}V629a8.5 8.5 0 0 1 17 0V${G + 1}Z`;
+      shape(st, arches, 'arch');
+      box(st, 134, 603, 1172, 8, 'wall'); box(st, 134, 610, 1172, 1.6, 'trim');
+      let swag = '', swag2 = ''; for (let x = 156, i = 0; x < 1284; x += 31, i++) { const d = `M${x} 605q15.5 14 31 0z`; if (i % 2) swag += d; else swag2 += d; }
+      shape(st, swag, 'rose'); shape(st, swag2, 'wall'); line(st, swag2, 'rose', 1.2);
+      // people at the rail in front of the arcade
+      const apron = group(st, { class: 'd-crowd' }), bodies = [], heads = [];
+      for (let x = 140; x < 1302; x += 6 + r() * 7) if (r() < .82) { const y = 634 + r() * 2.5; bodies.push([x, y + 5, crowd[Math.floor(r() * crowd.length)]]); heads.push([x, y, ['#f1cfae', '#c98f63', '#8a5a3c', '#e3b48c'][Math.floor(r() * 4)]]); }
+      dots(apron, bodies, 6.2); dots(apron, heads, 3.6);
+
+      // the twin spires, standing on the press level
+      const sp = group(S);
+      shape(sp, 'M972 523V508L1005 484L1038 508V523Z', 'spire'); shape(sp, 'M966 511L1005 482L1044 511L1041 515L1005 488L969 515Z', 'cone');
+      el('circle', { cx: 1005, cy: 507, r: 6.5, ...c('dark') }, sp); line(sp, 'M1005 500.5v13M998.500 507h13', 'spire', 1.3);
+      [960, 1050].forEach(x => {
+        const g = group(sp);
+        box(g, x - 19, 484, 38, 39, 'spire'); box(g, x - 19, 484, 9, 39, 'spireSh'); box(g, x + 12, 484, 7, 39, 'spireSh');
+        shape(g, `M${x - 6.5} 517V501a7 7 0 0 1 14 0V517Z`, 'dark');
+        let lou = ''; for (let y = 502; y < 517; y += 3.6) lou += `M${x - 5} ${y.toFixed(1)}h11`; line(g, lou, 'spireSh', 1.1, { opacity: .8 });
+        box(g, x - 22, 480, 44, 5, 'trim'); box(g, x - 21, 519, 42, 4, 'trim');
+        // eight-sided roof with a flared foot, lit from the right
+        shape(g, `M${x - 25} 481Q${x - 15} 474 ${x - 12} 458L${x} 398L${x + 12} 458Q${x + 15} 474 ${x + 25} 481Z`, 'cone');
+        shape(g, `M${x - 25} 481Q${x - 15} 474 ${x - 12} 458L${x} 398L${x - 4} 458Q${x - 5} 474 ${x - 8} 481Z`, 'coneDk');
+        shape(g, `M${x + 25} 481Q${x + 15} 474 ${x + 12} 458L${x} 398L${x + 4} 458Q${x + 5} 474 ${x + 8} 481Z`, 'coneLt');
+        line(g, `M${x - 13} 461H${x + 13}M${x - 9} 444H${x + 9}M${x - 5.500} 427H${x + 5.500}`, 'coneDk', 1, { opacity: .6 });
+        shape(g, `M${x - 5.5} 476V467L${x} 460L${x + 5.5} 467V476Z`, 'spire'); shape(g, `M${x - 2.6} 476V469L${x} 465.500L${x + 2.6} 469V476Z`, 'dark');
+        box(g, x - .9, 376, 1.8, 24, 'pole'); el('circle', { cx: x, cy: 397, r: 3, fill: '#e9b949' }, g); el('circle', { cx: x, cy: 375, r: 1.8, fill: '#e9b949' }, g);
+        el('path', { d: `M${x + 1} 377Q${x + 7} 375 ${x + 11} 379T${x + 21} 382.500Q${x + 12} 384 ${x + 9} 385T${x + 1} 387Z`, fill: '#d02a43', class: 'd-flag', style: `animation-delay:-${x % 7 / 10}s` }, g);
+      });
+      const fl = group(S, { id: 'dFlash' }); for (let i = 0; i < 6; i++) el('circle', { r: 3.4, fill: '#fff', opacity: 0 }, fl);
+
+      // the track, far side to near side: dirt course, turf course, then the infield
+      const T = D('dTrack');
+      el('rect', { x: 0, y: 642, width: 1440, height: 90, fill: 'url(#dgDirt)' }, T);
+      let hl = ''; for (let i = 0, y = 653; y < 724; i++, y += 4 + i * 1.1) hl += `M0 ${y.toFixed(1)}Q360 ${(y - 2).toFixed(1)} 720 ${y.toFixed(1)}T1440 ${y.toFixed(1)}`;
+      line(T, hl, 'harrow', 1.1, { opacity: .6 });
+      let marks = ''; for (let i = 0; i < 260; i++) { const y = 652 + r() * 72; marks += `M${(r() * 1440).toFixed(0)} ${y.toFixed(1)}h${(2 + (y - 650) / 18).toFixed(1)}`; }
+      line(T, marks, 'dirtLo', 1.6, { opacity: .55, 'stroke-linecap': 'round' });
+      const pools = group(T, { id: 'dPools', class: 'd-night' });
+      TOWERS.forEach(x => el('ellipse', { cx: x, cy: 686, rx: 235, ry: 44, fill: 'url(#poolGrad)' }, pools));
+      const wet = group(T, { class: 'd-wet' }); // rain: a sealed, shiny track
+      el('rect', { x: 0, y: 646, width: 1440, height: 82, fill: '#22150f', opacity: .34 }, wet);
+      for (let i = 0; i < 26; i++) { const y = 655 + r() * 66, w = 26 + r() * 80; el('ellipse', { cx: r() * 1440, cy: y, rx: w, ry: 1.2 + (y - 650) / 38, fill: '#dbe8f2', opacity: (.14 + r() * .2).toFixed(2) }, wet); }
+      let far = cell(0, 641, 1440, 3.6); for (let x = 8; x < 1440; x += 30) far += cell(x, 643, 2.4, 9);
+      el('rect', { x: 0, y: 651, width: 1440, height: 2.4, ...c('railSh', { opacity: .5 }) }, T); shape(T, far, 'rail');
+      ['dHorses', 'dDust'].forEach(id => group(T, { id }));
+
+      const N = D('dNear');
+      el('rect', { x: 0, y: 726, width: 1440, height: 70, ...c('turf') }, N);
+      const px = (x, y) => (720 + (x - 720) * (1 + (y - 728) / 190)).toFixed(1); // mowing stripes fan out toward you
+      let mow = ''; for (let x = -60; x < 1500; x += 116) mow += `M${px(x, 728)} 728H${px(x + 58, 728)}L${px(x + 58, 792)} 792H${px(x, 792)}Z`;
+      shape(N, mow, 'turfLt'); el('rect', { x: 0, y: 730, width: 1440, height: 5, ...c('turfSh', { opacity: .55 }) }, N);
+      // distance poles: green and white marks an eighth, black and white a sixteenth
+      const mark = (x, a) => { const g = group(N); for (let i = 0; i < 6; i++) el('rect', { x: x - 2.6, y: 672 + i * 9, width: 5.2, height: 9, fill: i % 2 ? '#f6f4ee' : a, class: 'd-dim' }, g); el('circle', { cx: x, cy: 670, r: 4, fill: '#e9b949', class: 'd-dim' }, g); };
+      mark(1000, '#20242c'); mark(1352, '#2e7d4f');
+      let near = cell(0, 723, 1440, 5.4); for (let x = 6; x < 1440; x += 30) near += cell(x, 727, 3.4, 15);
+      shape(N, near, 'rail');
+      // finish pole: its disc takes the winner's colors
+      const fp = group(N, { class: 'd-dim' });
+      el('rect', { x: 547.6, y: 606, width: 5.6, height: 122, fill: '#f6f4ee' }, fp); el('rect', { x: 547.6, y: 606, width: 1.8, height: 122, fill: '#0b1430', opacity: .2 }, fp);
+      const disc = group(fp, { id: 'dDisc' }); el('circle', { cx: 550.4, cy: 596, r: 13, fill: '#e9b949' }, disc); el('circle', { id: 'dWinA', cx: 550.4, cy: 596, r: 11, fill: '#f6f4ee' }, disc); el('circle', { id: 'dWinB', cx: 550.4, cy: 596, r: 5.4, fill: '#c8243a' }, disc);
+      box(N, 0, 790, 1440, 110, 'grass'); // runs on under the garden, so no sky shows between them
+      el('rect', { x: 0, y: 790, width: 1440, height: 110, fill: '#fff', class: 'd-snow' }, N); el('rect', { x: 0, y: 729, width: 1440, height: 61, fill: '#fff', class: 'd-snow' }, N);
+      let inner = cell(0, 787, 1440, 6); for (let x = 14; x < 1440; x += 38) inner += cell(x, 792, 4.2, 20);
+      shape(N, inner, 'rail');
+
+      // infield garden: boxwood, roses, and a winner's circle horseshoe
+      const F = D('dGarden');
+      box(F, 0, 818, 1440, 82, 'grass');
+      for (let x = -20; x < 1470; x += 20 + r() * 9) { const cy = 829 + r() * 5, rx = 22 + r() * 7, ry = 19 + r() * 5; el('ellipse', { cx: x, cy, rx, ry, ...c('hedge') }, F); el('ellipse', { cx: x + 3, cy: cy - ry * .45, rx: rx * .6, ry: ry * .32, ...c('hedgeLt') }, F); }
+      const bloom = (list, p) => { // each rose: a dark bloom, a lighter heart, and a curl
+        const disk = (x, y, q) => `M${(x - q).toFixed(1)} ${y.toFixed(1)}a${q.toFixed(1)} ${q.toFixed(1)} 0 1 0 ${(q * 2).toFixed(1)} 0a${q.toFixed(1)} ${q.toFixed(1)} 0 1 0 -${(q * 2).toFixed(1)} 0z`;
+        shape(p, list.map(([x, y, q]) => disk(x, y, q)).join(''), 'rose'); shape(p, list.map(([x, y, q]) => disk(x + q * .12, y - q * .16, q * .6)).join(''), 'roseLt');
+        line(p, list.map(([x, y, q]) => `M${(x - q * .3).toFixed(1)} ${(y - q * .05).toFixed(1)}q${(q * .3).toFixed(1)} ${(-q * .55).toFixed(1)} ${(q * .62).toFixed(1)} 0`).join(''), 'rose', 1, { 'stroke-linecap': 'round' });
+      };
+      const bed = []; for (let x = -10; x < 1455; x += 8 + r() * 8) bed.push([x, 818 + r() * 26, 4 + r() * 2.6]); bed.sort((a, b) => a[1] - b[1]); bloom(bed, F);
+      const hs = group(F), cx = 214, cy = 786, shoe = [];
+      line(hs, `M${cx} ${cy + 20}L${cx - 24} 858M${cx} ${cy + 20}L${cx + 24} 858`, 'pole', 3.4, { 'stroke-linecap': 'round' });
+      line(hs, `M${cx - 27} ${cy - 30}C${cx - 46} ${cy + 6} ${cx - 26} ${cy + 36} ${cx} ${cy + 36}S${cx + 46} ${cy + 6} ${cx + 27} ${cy - 30}`, 'hedge', 21, { 'stroke-linecap': 'round' });
+      const bez = (t, a, b, c1, d1) => { const u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c1 + t * t * t * d1; };
+      for (let i = 0; i <= 26; i++) { const t = i / 13, left = t <= 1, k = left ? t : 2 - t, s = left ? -1 : 1, x = cx + s * bez(k, 27, 46, 26, 0), y = cy + bez(k, -30, 6, 36, 36); shoe.push([x + (i % 2 ? 4 : -4) * (.6 + r() * .4), y + (r() - .5) * 5, 4.6 + r() * 1.4]); }
+      bloom(shoe, hs);
+      el('path', { d: `M${cx} ${cy + 40}l-17 -8v16zM${cx} ${cy + 40}l17 -8v16zM${cx - 2} ${cy + 42}l-9 22 7 -3 4 -18zM${cx + 2} ${cy + 42}l9 22 -7 -3 -4 -18z`, fill: '#e9b949', class: 'd-dim' }, hs); el('circle', { cx, cy: cy + 40, r: 4.2, fill: '#f7d27a', class: 'd-dim' }, hs);
     })();
 
-    function fill(id, c) { D(id).setAttribute('fill', c); }
+    let derbyN = 0, standShift = 0;
     function paintDerby(n) {
-      fill('dTrees', mix('#4c7a49', '#122019', n));
-      fill('dWall', mix('#f2eee4', '#3a3f55', n));
-      fill('dSeat', mix('#3e4852', '#0f131d', n));
-      D('dCrowd').style.opacity = 1 - n * .55;
-      fill('dTrim', mix('#56626b', '#1a1f2c', n));
-      fill('dSpireWall', mix('#f7f4ec', '#e4d6b2', n));
-      fill('dSpireRoof', mix('#4a5960', '#33394a', n));
-      fill('dSpireFacet', mix('#6b7b82', '#4a5064', n));
-      fill('dDark', mix('#2c343d', '#0b0e16', n));
-      fill('dGlass', mix('#9db4c2', '#1b2337', n));
-      D('dWinLit').style.opacity = Math.max(0, n * 1.1 - .1);
-      D('dGlow').setAttribute('opacity', (n * .9).toFixed(2));
-      fill('dTowers', mix('#5b636b', '#1a1e28', n));
-      D('dLamps').setAttribute('fill', n > .3 ? '#fff1c4' : '#c9ced3');
-      fill('dDirt', mix('#b37d52', '#3c2b22', n));
-      D('dDirtLines').setAttribute('stroke', mix('#c99467', '#4c392d', n));
-      D('dCones').style.opacity = n * .45;
-      fill('dRail', mix('#ffffff', '#9aa2b4', n));
-      fill('dRail2', mix('#ffffff', '#9aa2b4', n));
-      fill('dTurf', mix('#5f9b4c', '#1c3122', n));
-      fill('dTurfStripe', mix('#6dab58', '#22392a', n));
-      fill('dGrass', mix('#4b8a3d', '#132519', n));
-      fill('dHedge', mix('#3b6b33', '#0f1d14', n));
-      fill('dRoses', mix('#cf2440', '#5c1626', n));
-      D('dPole').style.opacity = 1 - n * .35;
+      for (const k in DERBY) hero.style.setProperty('--d-' + k, mix(DERBY[k][0], DERBY[k][1], n));
+      hero.style.setProperty('--d-n', n.toFixed(3));
       derbyN = n;
     }
-    let derbyN = 0;
-
-    // On tall, narrow screens, slide the grandstand left so both spires stay in view.
-    function fitStand() { D('dStand').setAttribute('transform', innerWidth / innerHeight < .8 ? 'translate(-250 22)' : ''); }
+    // On tall, narrow screens, slide the grandstand so the spires stand under the name; the light pools go with it.
+    function fitStand() {
+      standShift = innerWidth / innerHeight < .8 ? -285 : 0;
+      ['dStand', 'dPools'].forEach(id => D(id).setAttribute('transform', `translate(${standShift} 0)`));
+      D('dMidTower').style.display = standShift ? '' : 'none';
+    }
     addEventListener('resize', fitStand); fitStand();
 
-    // A field of horses breezes past every so often.
-    const SILKS = [['#c8243a', '#f6f4ee'], ['#1f5f8b', '#f2b84b'], ['#2e7d4f', '#f6f4ee'], ['#6b3fa0', '#e6c34a'], ['#e07b2a', '#1a1a1a'], ['#f6f4ee', '#c8243a']];
-    function horse(parent, silk) {
-      const g = el('g', {}, parent), b = el('g', { class: 'gallop' }, g);
-      const coat = mix('#4a2c1d', '#20150f', derbyN);
-      el('path', { d: 'M20 -2 Q 31 -7 35 2', fill: 'none', stroke: coat, 'stroke-width': 3, 'stroke-linecap': 'round' }, b);
-      [['-13,4', '-29,12'], ['-11,5', '-22,16'], ['13,4', '29,10'], ['11,5', '24,16']].forEach(([a, c]) => {
-        const [x1, y1] = a.split(','), [x2, y2] = c.split(',');
-        el('line', { x1, y1, x2, y2, stroke: coat, 'stroke-width': 3.2, 'stroke-linecap': 'round' }, b);
-      });
-      el('ellipse', { cx: 0, cy: 0, rx: 20, ry: 8, fill: coat }, b);
-      el('polygon', { points: '-14,-4 -25,-17 -19,-21 -7,-6', fill: coat }, b);
-      el('ellipse', { cx: -27, cy: -19, rx: 8, ry: 4.2, fill: coat, transform: 'rotate(-22 -27 -19)' }, b);
-      el('ellipse', { cx: -3, cy: -12, rx: 7.5, ry: 4, fill: silk[0], transform: 'rotate(-18 -3 -12)' }, b);
-      el('circle', { cx: -11, cy: -16, r: 3.2, fill: silk[1] }, b);
-      return g;
-    }
+    // ---- The race: six horses, a late kick, and a crowd that gets up as they pass. Runs one animation loop, only during a race. ----
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const SILKS = [['#c8243a', '#f6f4ee'], ['#1f5f8b', '#f2b84b'], ['#2e7d4f', '#f6f4ee'], ['#6b3fa0', '#e6c34a'], ['#e07b2a', '#1a1a1a'], ['#f3e9ef', '#d94a86']];
+    const COATS = ['#5a3420', '#3b2417', '#7a4526', '#6b3a22', '#4a3a34', '#8d8580'];
+    const race = { on: false, raf: null, last: 0, t: 0, field: [], dust: [], won: false, seen: true };
     let raceTimer = null;
+    function makeHorse(silk, coat, lane, sc) {
+      const dk = v => mix(v, '#0d0a12', derbyN * .42), day = mix(coat, '#0d0a12', derbyN * .42);
+      const hx6 = s => '#' + s.match(/\d+/g).map(v => (+v).toString(16).padStart(2, '0')).join(''), shade = mix(hx6(day), '#120b08', .38);
+      const g = el('g', {}, D('dHorses'));
+      el('ellipse', { cx: 0, cy: 1, rx: 30, ry: 3.4, fill: '#1a0f0a', opacity: .3 }, g);
+      const leg = (color, w) => el('path', { fill: 'none', stroke: color, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+      const farLegs = leg(shade, 3.4), body = el('g', {}, g), nearLegs = leg(day, 3.8);
+      const p = (d, fill, o) => el('path', { d, fill, ...o }, body);
+      p('M20 -37C28 -42 37 -39 45 -34C37 -33 30 -31 21 -31Z', shade);
+      p('M-20 -33C-19 -40 -8 -39 0 -37C8 -36 16 -41 22 -36C27 -31 24 -23 18 -21C8 -19 -8 -18 -15 -21C-20 -24 -21 -29 -20 -33Z', day);
+      p('M-11 -38C-18 -45 -26 -51 -33 -53L-35.500 -57.500L-37 -52.500C-42 -50 -47 -45 -49 -42C-50 -39 -47 -37.500 -44.500 -38.500C-40 -40.500 -36 -41.500 -33 -41C-28 -37 -23 -30 -19 -24Z', day);
+      p('M-11 -38C-18 -45 -26 -51 -33 -53.500C-29 -54 -20 -49 -9 -40Z', shade);
+      p('M-8 -39L6 -38L8 -29L-6 -30Z', dk(silk[1]));                                        // saddlecloth
+      p('M4 -40L-4 -39L-2 -31L-6 -27L-3 -25.500L2 -31Z', dk('#f8f6ef'));                     // breeches
+      p('M6 -40C5 -49 -7 -54 -16 -50C-15 -45 -9 -42 -5 -38Z', dk(silk[0]));                  // silks
+      el('path', { d: 'M-12 -47L-15 -42L-22 -43', fill: 'none', stroke: dk(silk[0]), 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, body);
+      el('circle', { cx: -20.5, cy: -51.5, r: 2.8, fill: dk('#c99069') }, body); p('M-15.500 -52A4.600 4.600 0 0 0 -24.500 -53L-26 -52Z', dk(silk[1]));
+      return { g, body, farLegs, nearLegs, silk, lane, sc, ph: Math.random() };
+    }
+    // where a hoof is, and the two-bone leg that reaches it (facing left, so forward is -x)
+    function legPath(hx, hy, f, bend) {
+      f = ((f % 1) + 1) % 1; let x, y;
+      if (f < .36) { x = hx - 15 + 30 * f / .36; y = 0; } else { const u = (f - .36) / .64; x = hx + 15 - 30 * (u * u * (3 - 2 * u)); y = -13 * Math.sin(Math.PI * u); }
+      let dx = x - hx, dy = y - hy, m = Math.hypot(dx, dy); const a = 13, b = 14.5; if (m > a + b - .3) { dx *= (a + b - .3) / m; dy *= (a + b - .3) / m; m = a + b - .3; }
+      const k = Math.acos(Math.max(-1, Math.min(1, (a * a + m * m - b * b) / (2 * a * m)))), t = Math.atan2(dy, dx) + k * bend;
+      return `M${hx.toFixed(1)} ${hy.toFixed(1)}L${(hx + Math.cos(t) * a).toFixed(1)} ${(hy + Math.sin(t) * a).toFixed(1)}L${(hx + dx).toFixed(1)} ${(hy + dy).toFixed(1)}`;
+    }
+    function poseHorse(h) {
+      const w = Math.sin(h.ph * 6.283), lift = -2.2 - 2 * w, tip = 2.4 * Math.cos(h.ph * 6.283);
+      h.body.setAttribute('transform', `translate(0 ${lift.toFixed(2)}) rotate(${tip.toFixed(2)} 0 -30)`);
+      const hind = [15, -25 + lift], fore = [-13, -24 + lift];
+      h.farLegs.setAttribute('d', legPath(hind[0] - 1, hind[1], h.ph + .1, -1) + legPath(fore[0] - 1, fore[1], h.ph + .6, 1));
+      h.nearLegs.setAttribute('d', legPath(hind[0], hind[1], h.ph, -1) + legPath(fore[0], fore[1], h.ph + .48, 1));
+      h.g.setAttribute('transform', `translate(${h.x.toFixed(1)} ${h.lane}) scale(${h.sc})`);
+    }
+    function fillField(place) {
+      D('dHorses').textContent = ''; const order = SILKS.slice().sort(() => Math.random() - .5), coats = COATS.slice().sort(() => Math.random() - .5);
+      race.field = order.map((silk, i) => { const h = makeHorse(silk, coats[i], 680 + i * 8, .78 + i * .044); Object.assign(h, place(i)); poseHorse(h); return h; });
+    }
     function runRace() {
       clearTimeout(raceTimer);
-      if (hero.dataset.scene !== 'derby' || reduceMotion) return;
-      if (!document.hidden && scrollY < hero.offsetHeight) {
-        const field = D('dHorses');
-        const order = SILKS.slice().sort(() => Math.random() - .5);
-        order.forEach((silk, i) => {
-          const g = horse(field, silk);
-          const lane = 668 + i * 8.5, sc = .82 + i * .035, x0 = 1520 + i * 26 + Math.random() * 40, dur = 6400 + Math.random() * 1400;
-          g.style.transform = `translate(${x0}px, ${lane}px) scale(${sc})`;
-          const a = g.animate([{ transform: `translate(${x0}px, ${lane}px) scale(${sc})` }, { transform: `translate(-160px, ${lane}px) scale(${sc})` }], { duration: dur, easing: 'linear' });
-          a.onfinish = () => g.remove();
-        });
-      }
-      raceTimer = setTimeout(runRace, 16000 + Math.random() * 10000);
+      if (hero.dataset.scene !== 'derby') return;
+      if (reduceMotion) { fillField(i => ({ x: 640 + (i * 97) % 260 })); return; } // a still frame, mid-stretch
+      if (race.on) return;
+      if (document.hidden || !race.seen) { raceTimer = setTimeout(runRace, 3000); return; }
+      fillField(() => ({ x: 1500 + Math.random() * 90, v: 226 + Math.random() * 16, kick: Math.random() * 9 }));
+      Object.assign(race, { on: true, t: 0, won: false, last: performance.now() });
+      race.raf = requestAnimationFrame(raceFrame);
     }
+    function endRace() {
+      cancelAnimationFrame(race.raf); race.on = false; D('dHorses').textContent = ''; D('dDust').textContent = ''; race.field = []; race.dust = [];
+      bays.forEach(b => { b.g.removeAttribute('transform'); b.on = false; }); D('dFlash').querySelectorAll('circle').forEach(c => c.setAttribute('opacity', 0));
+      raceTimer = setTimeout(runRace, 9000 + Math.random() * 8000);
+    }
+    function raceFrame(now) {
+      if (hero.dataset.scene !== 'derby') { endRace(); clearTimeout(raceTimer); return; }
+      const dt = Math.min(.05, (now - race.last) / 1000); race.last = now; race.t += dt;
+      let lead = 1e9, tail = -1e9;
+      race.field.forEach(h => {
+        h.x -= (h.v + h.kick * Math.max(0, race.t - 2.2)) * dt; h.ph += dt * 2.25; poseHorse(h);
+        const nose = h.x - 49 * h.sc; if (nose < lead) lead = nose; if (h.x > tail) tail = h.x;
+        if (!race.won && nose < 550) {
+          race.won = true; D('dWinA').setAttribute('fill', h.silk[0]); D('dWinB').setAttribute('fill', h.silk[1]);
+          D('dDisc').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.45)' }, { transform: 'scale(1)' }], { duration: 600, easing: 'ease-out' });
+        }
+        if (Math.random() < dt * 16 && h.x < 1470 && race.dust.length < 60) { const c = el('circle', { cx: 0, cy: 0, r: 1 }, D('dDust')); race.dust.push({ c, x: h.x + 16 * h.sc, y: h.lane - 1, t: 0, r: 2 + Math.random() * 3, v: 10 + Math.random() * 26 }); }
+      });
+      const wet = window.__wet, col = wet ? '#c9d6e2' : mix('#dcb48c', '#8a705c', derbyN);
+      race.dust = race.dust.filter(q => {
+        q.t += dt; const u = q.t / (wet ? .4 : .8); if (u >= 1) { q.c.remove(); return false; }
+        q.c.setAttribute('transform', `translate(${(q.x + q.v * u).toFixed(1)} ${(q.y - (wet ? 16 * Math.sin(u * 3.1) : 11 * u)).toFixed(1)})`); q.c.setAttribute('r', (wet ? q.r * .45 : q.r * (1 + u * 1.7)).toFixed(1)); q.c.setAttribute('fill', col); q.c.setAttribute('opacity', (.42 * (1 - u)).toFixed(2)); return true;
+      });
+      const at = (lead + tail) / 2 - standShift; // the pack, in the grandstand's coordinates
+      bays.forEach((b, i) => {
+        const amp = Math.exp(-(((b.x - at) / 190) ** 2));
+        if (amp > .04) { b.on = true; b.g.setAttribute('transform', `translate(0 ${(-3.6 * amp * Math.abs(Math.sin(race.t * 9 + i * 1.7))).toFixed(2)})`); } else if (b.on) { b.on = false; b.g.removeAttribute('transform'); }
+      });
+      D('dFlash').querySelectorAll('circle').forEach(c => { if (Math.random() < dt * 5 && at > 150 && at < 1290) { c.setAttribute('cx', Math.max(160, Math.min(1280, at + (Math.random() - .5) * 420))); c.setAttribute('cy', 572 + Math.random() * 28); c.setAttribute('opacity', .95); } else c.setAttribute('opacity', Math.max(0, c.getAttribute('opacity') - dt * 9)); });
+      if (tail < -80) endRace(); else race.raf = requestAnimationFrame(raceFrame);
+    }
+    new IntersectionObserver(es => { race.seen = es[0].isIntersecting; }).observe(hero);
 
     // ---- 2099: a neon New York of the future (generated once; the floor and light pulses animate) ----
     const NH = 612, NEON = '#3fe8ff', NEON_SOFT = '#9ff6ff', AMBER = '#f2b84b';
@@ -1060,7 +1180,7 @@
       try { localStorage.setItem('nj-scene', sc); } catch (e) {}
       if (typeof paintSky === 'function' && window.__skyReady) paintSky();
       if (window.__loadWeather) window.__loadWeather();
-      if (sc === 'derby') { clearTimeout(raceTimer); raceTimer = setTimeout(runRace, 1200); }
+      if (sc === 'derby') { clearTimeout(raceTimer); raceTimer = setTimeout(runRace, 500); }
       if (sc === 'neon') neonBoot();
       neonKick();
     }
@@ -1090,16 +1210,20 @@
       hero.style.setProperty('--sky-mid', k.mid);
       hero.style.setProperty('--sky-hor', k.hor);
       tint.style.opacity = k.tint;
-      document.getElementById('clouds').style.filter = neon ? 'brightness(.16)' : `brightness(${1 - k.tint * .9})`;
-      document.getElementById('clouds').style.opacity = neon ? 0 : '';
+      const night = Math.min(1, k.tint / .55);
+      hero.style.setProperty('--cloud', mix('#ffffff', '#46558a', night));
+      document.getElementById('clouds').style.opacity = neon ? 0 : 1 - night * .4;
       starsG.style.opacity = neon ? Math.max(.55, k.stars) : k.stars;
-      hero.classList.toggle('dark', neon || k.tint > .25);
+      hero.classList.toggle('dark', neon || k.tint > .2); // light text once the sky behind the name is darker than mid-tone
       paintCity(Math.min(1, k.tint / .55));
       paintDerby(Math.min(1, k.tint / .55));
       window.__night = neon ? 1 : Math.min(1, k.tint / .55);
 
       // sun arc from sunrise to sunset; moon arc across the night
-      const arc = t => ({ x: 160 + t * 1120, y: 560 - Math.sin(Math.PI * t) * 420 });
+      // (fitted to the part of the drawing this screen shows, and flat-topped so they pass over the name, not through it)
+      const vw = hero.clientWidth, vh = hero.clientHeight, sc = Math.max(vw / 1440, vh / 900), seen = vh / sc, half = vw / sc / 2;
+      const x0 = Math.max(160, 720 - half + 24), x1 = Math.min(1280, 720 + half - 24), peak = 900 - seen + seen * (vw < 560 ? .165 : .11);
+      const arc = t => { const s = Math.sin(Math.PI * t), g = (s + 1.6 * s ** 3 * (1 - s) + .1 * s ** 4) / 1.1, f = vh > vw ? 1 - (1 - g) ** 2 : g; return { x: x0 + t * (x1 - x0), y: 560 - (560 - peak) * f }; };
       if (up) {
         const p = arc((h - rise) / (set - rise));
         sunG.setAttribute('transform', `translate(${p.x} ${p.y})`);
@@ -1129,6 +1253,7 @@
     window.__skyReady = true;
     paintSky();
     setInterval(paintSky, 60 * 1000);
+    addEventListener('resize', paintSky);
 
 
     // ---- Live weather (Open-Meteo, no key needed). Preview with ?wx=rain|snow|fog|storm|cloudy|overcast|clear ----
@@ -1179,12 +1304,13 @@
         veil.style.opacity = veilOp;
         const cloudy = k !== 'clear' && !(k === 'partly' && W.level === 0);
         c2.style.opacity = cloudy ? (k === 'partly' ? .75 : 1) : 0;
-        c2f.setAttribute('fill', neon ? '#0f2a3b' : k === 'partly' ? '#ffffff' : k === 'snow' ? '#e9edf1' : '#c4cbd2');
-        c2.style.filter = neon ? 'none' : `brightness(${1 - n * .8})`;
+        c2f.setAttribute('fill', neon ? '#0f2a3b' : mix(k === 'partly' ? '#ffffff' : k === 'snow' ? '#e9edf1' : '#c4cbd2', '#2a3352', n));
         if (neon && cloudy) c2.style.opacity = k === 'partly' ? .5 : .8;
         document.getElementById('sun').style.opacity = { clear: 1, partly: .95, overcast: .3, fog: .35, rain: .15, snow: .3, storm: .1 }[k] ?? 1;
         document.getElementById('moon').style.opacity = { clear: 1, partly: .9, overcast: .25, fog: .3, rain: .15, snow: .3, storm: .1 }[k] ?? 1;
         document.getElementById('stars').style.visibility = (k === 'clear' || k === 'partly') ? 'visible' : 'hidden';
+        window.__wet = k === 'rain' || k === 'storm';
+        hero.style.setProperty('--d-wet', window.__wet ? 1 : 0); hero.style.setProperty('--d-snow', k === 'snow' ? 1 : 0);
         fogEl.style.opacity = k === 'fog' ? 1 : 0;
         fogEl.style.setProperty('--fog', neon ? '#14485a' : mix('#dfe5ea', '#3a4458', n));
       }
