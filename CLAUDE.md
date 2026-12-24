@@ -38,6 +38,14 @@ This is Neil's personal site: a hub for small side projects that run in the brow
   ("would"), and change the homepage fact line. Text was read on GovInfo (Senate-passed text plus House amendments); check it
   against the enrolled bill or public law once posted. New York is the only state covered. Nothing pasted is saved or sent: keep it so.
   Findings: Get help before signing / Runs into the rules / Push back on this / Good to know. Rules last checked Dec 23, 2026.
+- Good Service (projects/good-service/) is a canvas parkour game: a process server chases a defendant over rooftops in five levels.
+  physics.js (movement, runs in the page and in Node), levels.js (level builder), ghosts.js (bot inputs the defendant and title screen
+  replay), art.js (all drawing, five themes), audio.js (synthesized, off by default), game.js (loop, camera, menus, results).
+  AFTER ANY CHANGE to physics.js or levels.js run `node projects/good-service/bot.js`: it proves every level can be finished, with all
+  three seals and at the slowest speed, then rewrites ghosts.js. Old ghosts break if movement changes.
+  Days: 60 or under = 308(1), 90 or under = 308(2), under 120 = 308(4), then dismissed under 306-b. Falls cost 5 days, seals give back 4.
+  Results live in localStorage only (good-service-v1). ?debug exposes GSDebug for testing. Characters and cases are made up: keep them so.
+  Legal facts (CPLR 306-b, 308, GBL 11, 6 RCNY 2-233b) last checked Dec 23, 2026.
 - Use RELATIVE links only (`projects/x/`, `../../styles.css`), never ones starting with `/`.
   The site is currently served from a subpath (njaco01.github.io/neiljacob/) and will later move
   to a custom domain at the root; relative links work in both places.
@@ -83,6 +91,7 @@ This is Neil's personal site: a hub for small side projects that run in the brow
   Mark things that must stay English with data-i18n="off" (the lease draft and lawyer notes, pasted contracts, HPD's violation notes).
   To check: open each page with ?lang=es, use every option, and look for leftover English; check that numbers match in every pair.
   Test Know Your Building with a real building that has hundreds of violations (2201 Davidson Avenue, Bronx): small ones hide problems.
-  Not translated: Deep Dicta and Sufficient Depth (answers are typed in English, and the LSAT is in English).
+  Not translated: Deep Dicta and Sufficient Depth (answers are typed in English, and the LSAT is in English),
+  and Good Service (not done yet).
   Published Dec 23, 2026 at Neil's request BEFORE a fluent speaker reviewed it, so every Spanish page shows a "Traducción en revisión" note.
   Keep the note until a page is reviewed, then add that page's name to REVIEWED in i18n.js.

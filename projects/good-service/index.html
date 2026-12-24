@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Good Service · Neil Jacob</title>
+  <meta name="description" content="A rooftop parkour game about serving legal papers in New York before day 120.">
+  <link rel="stylesheet" href="../../styles.css?v=20261223g">
+  <style>
+    html, body { height: 100%; background: #0a2234; }
+    body { overflow: hidden; color: #12324a; overscroll-behavior: none; }
+    [hidden] { display: none !important; }
+    #game { position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; display: block; outline: none; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid #f2b84b; outline-offset: 2px; }
+    .btn { border: 0; border-radius: 6px; padding: 12px 20px; font-weight: 650; background: #12324a; color: #fffdf6; }
+    .btn:hover { background: #1c4a69; }
+    .btn.plain { background: transparent; color: #12324a; box-shadow: inset 0 0 0 1.5px rgba(18, 50, 74, .4); }
+    .btn.plain:hover { background: rgba(18, 50, 74, .07); }
+
+    /* title: the case list is a court docket laid over the running game */
+    .title { position: fixed; inset: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .sheet { width: min(500px, 100%); min-height: 100%; background: #fbf8ef; padding: max(22px, env(safe-area-inset-top)) 30px 34px max(30px, env(safe-area-inset-left)); box-shadow: 0 0 50px rgba(6, 20, 32, .45); }
+    .sheet .back { color: #3f7d70; margin-bottom: 20px; }
+    .sheet h1 { font-size: clamp(2.9rem, 9vw, 3.9rem); line-height: .95; margin: 0 0 12px; letter-spacing: -.02em; }
+    .lede { margin: 0 0 18px; max-width: 34ch; line-height: 1.45; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .docket { list-style: none; margin: 24px 0 0; padding: 0; border-top: 2px solid #12324a; }
+    .docket li { border-bottom: 1px solid rgba(18, 50, 74, .2); }
+    .docket button { display: grid; gap: 1px; width: 100%; text-align: left; background: none; border: 0; padding: 11px 8px 12px; margin: 0 -8px; width: calc(100% + 16px); border-radius: 5px; line-height: 1.35; }
+    .docket button:hover { background: #f4e3b8; }
+    .docket .cap { font-family: "Caslon", Georgia, serif; font-size: 1.12rem; }
+    .docket .who { font-size: .92rem; color: #405a6c; }
+    .docket .res { font-size: .86rem; color: #5c7180; }
+    .docket .res.done { color: #2c6a5d; font-weight: 600; }
+    details { margin-top: 16px; font-size: .95rem; line-height: 1.5; }
+    summary { cursor: pointer; font-weight: 600; padding: 3px 0; }
+    details p, details ul { margin: 8px 0; } details ul { padding-left: 1.1em; } details a, .fact a { color: #1f5f8b; }
+    kbd { font: 600 .84em "Public Sans", sans-serif; border: 1px solid rgba(18, 50, 74, .35); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: #fff; white-space: nowrap; }
+
+    /* in play */
+    .hud { position: fixed; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); pointer-events: none; color: #fffdf6; }
+    .clock { background: rgba(10, 34, 52, .78); border-radius: 8px; padding: 8px 14px 10px; min-width: 216px; }
+    .clock b { font: 400 1.7rem/1 "Caslon Display", Georgia, serif; font-variant-numeric: tabular-nums; }
+    .clock .of { font-size: .92rem; opacity: .85; }
+    .track { position: relative; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .2); margin: 7px 0 8px; overflow: hidden; }
+    .track i { position: absolute; inset: 0; transform-origin: 0 0; background: #8fd4c2; }
+    .hud[data-zone=b] .track i { background: #f2b84b; } .hud[data-zone=c] .track i { background: #ff8a6b; }
+    .track::before, .track::after { content: ""; position: absolute; top: 0; bottom: 0; width: 2px; background: rgba(10, 34, 52, .9); z-index: 1; } .track::before { left: 50%; } .track::after { left: 75%; }
+    .meters { display: flex; justify-content: space-between; align-items: center; }
+    .flow { display: flex; gap: 4px; } .flow i { width: 17px; height: 7px; transform: skewX(-24deg); background: rgba(255, 255, 255, .2); } .flow i.on { background: #f2b84b; }
+    .seals { display: flex; gap: 5px; } .seals i { width: 13px; height: 13px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .45); } .seals i.on { background: #f2b84b; border-color: #ffe3a3; }
+    .tools { display: flex; gap: 8px; pointer-events: auto; }
+    .tools button { background: rgba(10, 34, 52, .78); color: #fffdf6; border: 0; border-radius: 8px; padding: 10px 13px; font-size: .88rem; font-weight: 600; } .tools button:hover { background: #12324a; }
+    .hint { position: fixed; left: 50%; bottom: max(8vh, 28px); transform: translateX(-50%); width: max-content; max-width: min(92vw, 560px); background: #fffdf6; color: #12324a; border-radius: 8px; padding: 10px 18px; font-weight: 600; text-align: center; line-height: 1.35; pointer-events: none; box-shadow: 0 6px 24px rgba(6, 20, 32, .35); margin: 0; }
+    .zones { position: fixed; inset: auto 0 0 0; height: 34%; display: grid; grid-template-columns: 42fr 58fr; pointer-events: none; color: #fffdf6; font-weight: 600; font-size: .95rem; }
+    .zones span { display: flex; align-items: flex-end; padding: 0 max(20px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); opacity: .75; text-shadow: 0 1px 6px rgba(6, 20, 32, .9); } #zoneR { justify-content: flex-end; }
+    .zones span.hit { animation: hit .35s ease-out; } @keyframes hit { from { background: radial-gradient(closest-side at 50% 100%, rgba(255, 255, 255, .35), transparent); } }
+
+    /* paused, and the paper you get at the end */
+    .veil { position: fixed; inset: 0; display: grid; place-items: center; overflow-y: auto; padding: 20px; background: rgba(6, 20, 32, .5); }
+    .card { background: #fbf8ef; border-radius: 6px; padding: 26px 30px 28px; width: min(400px, 100%); } .card h2 { margin: 0 0 16px; font-size: 1.8rem; }
+    .paper { position: relative; background: #fffdf6; width: min(520px, 100%); padding: 30px 34px 26px 52px; box-shadow: 0 18px 60px rgba(4, 14, 24, .55); animation: drop .32s cubic-bezier(.2, .9, .3, 1.15); }
+    .paper::before { content: ""; position: absolute; top: 0; bottom: 0; left: 34px; border-left: 3px double #d98a7a; }
+    @keyframes drop { from { transform: translateY(-26px) rotate(-1.6deg); opacity: 0; } }
+    .paper h2 { font: 400 2.1rem/1.05 "Caslon Display", Georgia, serif; margin: 0 0 4px; } .paper .pcap { font-family: "Caslon", Georgia, serif; font-style: italic; margin: 0 0 16px; max-width: 30ch; line-height: 1.35; }
+    .paper dl { display: grid; grid-template-columns: 76px 1fr; gap: 6px 14px; margin: 0; line-height: 1.4; } .paper dt { color: #5c7180; } .paper dd { margin: 0; font-weight: 600; } .paper dd em { font-weight: 400; } .paper p { line-height: 1.45; }
+    .stampmark { position: absolute; top: 22px; right: 22px; transform: rotate(9deg); border: 3px solid currentColor; border-radius: 5px; padding: 3px 12px 4px; font: 400 1.45rem/1.1 "Caslon Display", Georgia, serif; color: #2c6a5d; mix-blend-mode: multiply; animation: thunk .3s .28s cubic-bezier(.3, 1.4, .5, 1) backwards; }
+    [data-how=mail] .stampmark { color: #a06d0e; } [data-how=nail] .stampmark, [data-how=none] .stampmark { color: #b23b2e; }
+    @keyframes thunk { from { transform: rotate(9deg) scale(2.1); opacity: 0; } }
+    .fact { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid rgba(18, 50, 74, .2); font-size: .93rem; color: #35505f; } .fact a { white-space: nowrap; } .goal { margin: 14px 0 0; font-size: .95rem; } .goal:empty { display: none; }
+    .paper .row { margin-top: 18px; }
+    @media (max-width: 520px) { .paper { padding: 24px 20px 20px 40px; } .paper::before { left: 24px; } .paper h2 { font-size: 1.75rem; max-width: 7em; } .stampmark { font-size: 1.15rem; right: 14px; top: 16px; } .clock { min-width: 178px; } .sheet { padding-left: 22px; padding-right: 22px; } }
+    @media (max-width: 760px) and (min-height: 600px) { .title { padding-top: 33vh; padding-top: 33dvh; } .sheet { width: 100%; min-height: 67vh; } }
+    @media (max-width: 520px) { .flow { gap: 3px; } .flow i { width: 12px; } .seals { gap: 4px; } .seals i { width: 11px; height: 11px; } }
+    @media (max-height: 460px) and (min-width: 640px) {
+      .paper { width: min(800px, 100%); padding: 18px 24px 18px 48px; display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: auto auto 1fr auto; column-gap: 30px; }
+      .paper h2, .paper .pcap, .paper #p-body { grid-column: 1; } .paper #p-body { grid-row: 3 / span 2; } .paper h2 { font-size: 1.7rem; } .paper .pcap { margin-bottom: 10px; }
+      .goal { grid-column: 2; grid-row: 1 / span 2; margin: 48px 0 0; } .fact { grid-column: 2; grid-row: 3; margin-top: 10px; padding-top: 10px; font-size: .88rem; } .paper .row { grid-column: 2; grid-row: 4; margin-top: 12px; } .paper .btn { padding: 9px 14px; }
+    }
+    @media (max-height: 460px) { .hint { bottom: 12px; font-size: .92rem; } .clock { padding: 5px 12px 7px; } .veil { place-items: start center; padding: 10px; } }
+    @media (prefers-reduced-motion: reduce) { .paper, .stampmark, .zones span.hit { animation: none; } }
+  </style>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <script src="../../analytics.js?v=20261223g" defer></script>
+  <meta property="og:title" content="Good Service · Neil Jacob">
+  <meta property="og:description" content="A rooftop parkour game about serving legal papers in New York before day 120.">
+  <meta property="og:image" content="https://njaco01.github.io/neiljacob/og.png">
+  <meta property="og:url" content="https://njaco01.github.io/neiljacob/projects/good-service/">
+  <link rel="canonical" href="https://njaco01.github.io/neiljacob/projects/good-service/">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+</head>
+<body data-mode="title">
+  <canvas id="game" tabindex="-1" role="img" aria-label="Rooftop chase. This is a timing game played on sight."></canvas>
+
+  <main class="title" id="title">
+    <div class="sheet">
+      <a class="back" href="../../">Back to Neil’s site</a>
+      <h1>Good Service</h1>
+      <p class="lede">You’re a process server. The defendant has seen you and gone up to the roof. Catch up and hand over the papers before day 120.</p>
+      <div class="row"><button class="btn" id="start" type="button">Take the first case</button><button class="btn plain snd" type="button" aria-pressed="false">Sound off</button></div>
+      <ol class="docket" id="docket" aria-label="Cases"></ol>
+      <details>
+        <summary>How to play</summary>
+        <p>You run on your own. You only decide when to jump and when to get low.</p>
+        <ul>
+          <li><strong>Jump:</strong> <kbd>Space</kbd> or <kbd>↑</kbd>, or tap the right side of the screen. Hold to go farther.</li>
+          <li><strong>Slide or roll:</strong> hold <kbd>↓</kbd>, or hold the left side of the screen.</li>
+          <li><strong>Also:</strong> <kbd>R</kbd> restarts, <kbd>P</kbd> pauses, <kbd>M</kbd> turns sound on and off. A game controller works too.</li>
+        </ul>
+        <p>Vaults, wall jumps, rolls and other clean moves build speed. Tripping loses it. A fall costs five days, and each gold seal gives four back.</p>
+      </details>
+      <details>
+        <summary>Is any of this real?</summary>
+        <p>The plaintiffs and defendants are made up. The rules about serving papers are real New York law:</p>
+        <ul>
+          <li>The 120-day limit and extensions for good cause: <a href="https://www.nysenate.gov/legislation/laws/CVP/306-B" target="_blank" rel="noopener">CPLR 306-b</a></li>
+          <li>Personal delivery, deliver and mail, and nail and mail: <a href="https://www.nysenate.gov/legislation/laws/CVP/308" target="_blank" rel="noopener">CPLR 308</a></li>
+          <li>No service on Sundays: <a href="https://www.nysenate.gov/legislation/laws/GBS/11" target="_blank" rel="noopener">General Business Law § 11</a></li>
+          <li>GPS records for New York City process servers: <a href="https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCrules/0-0-0-134642" target="_blank" rel="noopener">6 RCNY § 2-233b</a></li>
+        </ul>
+        <p>Last checked December 23, 2026. This is a game and general information, not legal advice. Please use the stairs.</p>
+      </details>
+    </div>
+  </main>
+
+  <div class="hud" id="hud" hidden>
+    <div class="clock"><span class="of">Day </span><b id="day">1</b><span class="of"> of 120</span><div class="track"><i id="bar"></i></div><div class="meters"><div class="flow" id="flow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="seals" id="seals" aria-hidden="true"><i></i><i></i><i></i></div></div></div>
+    <div class="tools"><button class="snd" type="button" aria-pressed="false">Sound off</button><button id="pauseBtn" type="button">Pause</button></div>
+  </div>
+  <p class="hint" id="hint" hidden></p>
+  <div class="zones" id="zones" hidden aria-hidden="true"><span id="zoneL">Slide</span><span id="zoneR">Jump</span></div>
+
+  <div class="veil" id="pause" hidden><div class="card" role="dialog" aria-label="Paused"><h2>Paused</h2><div class="row"><button class="btn" id="resume" type="button">Keep running</button><button class="btn plain" id="again" type="button">Restart</button><button class="btn plain" id="quit" type="button">Docket</button></div></div></div>
+
+  <div class="veil" id="paper" hidden><div class="paper" role="dialog" aria-labelledby="p-title"><div class="stampmark" id="p-stamp" aria-hidden="true">Served</div><h2 id="p-title"></h2><p class="pcap" id="p-cap"></p><div id="p-body"></div><p class="goal" id="goal"></p><p class="fact" id="p-fact"></p><div class="row"><button class="btn" id="next" type="button">Next case</button><button class="btn plain" id="retry" type="button">Try again</button><button class="btn plain" id="docketBtn" type="button">Docket</button></div></div></div>
+
+  <script src="physics.js?v=20261223g"></script>
+  <script src="levels.js?v=20261223g"></script>
+  <script src="ghosts.js?v=20261223g"></script>
+  <script src="audio.js?v=20261223g"></script>
+  <script src="art.js?v=20261223g"></script>
+  <script src="game.js?v=20261223g"></script>
+</body>
+</html>

@@ -7,6 +7,8 @@
 ["Contact","Contacto"],
 ["Scroll to projects","Bajar a los proyectos"],
 ["Games","Juegos"],
+["You have 120 days","Tiene 120 días"],
+["Rooftop parkour with legal papers. Run, slide, and wall-jump across New York to serve a defendant who won’t come to the door.","Parkour por las azoteas con documentos legales. Corra, deslícese y salte de pared en pared por Nueva York para notificar a un demandado que no quiere abrir la puerta. En inglés."],
 ["Today’s dive is #1","La inmersión de hoy es la n.º 1"],
 ["Seven law school prompts a day. The rarer your answer, the deeper you dive.","Siete preguntas de la facultad de derecho al día. Cuanto menos común sea su respuesta, más profundo bucea. En inglés."],
 ["The LSAT edition, set on a coral reef: 25 prompts, six drill decks with a review pile, and a logbook of every answer.","La edición del LSAT, en un arrecife de coral: 25 preguntas, seis mazos de práctica con pila de repaso y un registro de cada respuesta. En inglés."],

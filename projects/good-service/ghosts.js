@@ -1,0 +1,9 @@
+/* Bot inputs that finish each level: n = nothing, j = jump, d = down, then a count of 1/15 s steps.
+   The defendant follows these paths, and the title screen plays them. Written by bot.js. */
+window.GSGhosts = {
+ "orchard": "d1j3d4j3d5j4d5j3n1d3j10d1j11d1j9d2j1d3j1d1j9d4n2d1j8d1j1d2n6j9n1j6d3j8d2j10d1j10d1j16d1j9d1j5d6n1j11d2j7d2j1d1n12d5j5n4d1j3d2j21d1j1d1j3d1j1n7d1j1n2d1j13d1j5d1j3d1",
+ "ninth": "j3d4j4d3j2d1j5n1d4j7d3j6d2j7d2n1d2j1d2j2d3n5j2n5j1d3j2d3j3d2n1d1j3d3j3n1j3n18j8n1j4d1j9d4j4d4j18d1j3n1d1j2d1n9d3j9d1j12n1j8d1j1d1n9d1j4n1j1d2j4d1n2d1j4d3j1d2n18j6d3j4n1j2d2j4n6j5d5j3d3j6d3j5n1d1j1d2",
+ "broadway": "j3d4j4d4j1d2j6d3j20d3j8d2j22d1j5d5j2d1j4d1j5d1j1d6j25d4j13d3j4d3j1n4j11d1j11d1j1d3j24d4j3d4j3n2j3n1j7d1j7d1j2n21j8d2j1n2d2j10n1j1d3j1n9j9d3j1d3j9d2j2d2j7d4j4n1d1n1d2",
+ "lic": "d1j3d4j5d4j3n2d3j8d3j8d1j4d24j6d1j22d1j2d2j18d1j9d1j5n1j3n1j7d1j3d4j4n9d1j3n1j2d1j26d1j5d2j25d4n1j2n15j20n1j7d2j4n3j7d2j1d7j6d3j1n4j1d2j5d1j2d1n7j10d5j7d2j7d4",
+ "wall": "j3d4j5d4j4d4j3n3j21d3j1d2j1d4j4n1j8d1j3n1j4n7d2j6n1j21d3j5n1j2n20j7d1j7d4j4d4j1n5j4n1j7d1j4n1j20n1d3j31d1j7d3n4j1d4j33n1j7d1j11d1j12d1j3n1j3n1j8d1j4n1j2n17j23n1j8n1j8n1j7d2j2n3d2j6d4"
+};
